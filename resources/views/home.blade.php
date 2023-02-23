@@ -55,11 +55,11 @@
                             src="{{ asset('sonner/resources/template/assets/img/brand/LOGO_NAABOL_0.jpg') }}"></a>
                     <ul class="side-menu">
                         <li>
-                            <a class="side-menu__item" href="#"><i
+                            <a class="side-menu__item" href="#" ><i
                                     class="side-menu__icon fa fa-home"></i><span
                                     class="side-menu__label">Inicio</span></a>
                         </li><li>
-                            <a class="side-menu__item" href="#" onclick=""><i
+                            <a class="side-menu__item" href="#" onclick="showViewMenu('tarifa')"><i
                                     class="side-menu__icon fa fa-th"></i><span
                                     class="side-menu__label">Facturar</span></a>
                         </li>
@@ -159,7 +159,7 @@
                         <!-- Top navbar-->
 
                         <!-- Page content -->
-                        <div class="container-fluid pt-8">
+                        <div class="container-fluid pt-8" id="containerSis">
                             <div class="row row-deck">
                                 <div class="col-xl-12">
                                     <div class="card shadow">
@@ -265,6 +265,7 @@
     <script src="{{ asset('sonner/resources/template/assets/js/custom.js') }}"></script>
 	<!-- App funciones -->
 	<script src="{{ asset('sonner/resources/js/inicio.js')}}"></script>
+	<script src="{{ asset('sonner/resources/js/tarifa_1.js')}}"></script>
 
 </body>
 

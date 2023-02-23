@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\TarifaController;
 use App\Http\Controllers\VehiculoController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,4 +18,15 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('home');
 })->name('home');
-Route::get('test' , [VehiculoController::class, 'store']);
+
+Route::get('test', [VehiculoController::class, 'store']);
+
+Route::prefix('tarifa')->group(function () {
+    Route::get('home', [TarifaController::class, 'inicio']);
+});
+Route::prefix('EstPosPag')->group(function () {
+});
+Route::prefix('Reportes')->group(function () {
+});
+Route::prefix('Parametros')->group(function () {
+});
