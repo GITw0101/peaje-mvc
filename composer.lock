@@ -1312,16 +1312,16 @@
         },
         {
             "name": "laravel/passport",
-            "version": "v11.8.0",
+            "version": "v11.8.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/passport.git",
-                "reference": "2008d86244297a9fa291faf63f59d0949bddf91e"
+                "reference": "d60300185cfd066190b7842982cce314f779f9dd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/passport/zipball/2008d86244297a9fa291faf63f59d0949bddf91e",
-                "reference": "2008d86244297a9fa291faf63f59d0949bddf91e",
+                "url": "https://api.github.com/repos/laravel/passport/zipball/d60300185cfd066190b7842982cce314f779f9dd",
+                "reference": "d60300185cfd066190b7842982cce314f779f9dd",
                 "shasum": ""
             },
             "require": {
@@ -1346,6 +1346,7 @@
             "require-dev": {
                 "mockery/mockery": "^1.0",
                 "orchestra/testbench": "^7.0|^8.0",
+                "phpstan/phpstan": "^1.10",
                 "phpunit/phpunit": "^9.3"
             },
             "type": "library",
@@ -1385,7 +1386,7 @@
                 "issues": "https://github.com/laravel/passport/issues",
                 "source": "https://github.com/laravel/passport"
             },
-            "time": "2023-02-17T09:08:51+00:00"
+            "time": "2023-03-01T15:56:44+00:00"
         },
         {
             "name": "laravel/sanctum",

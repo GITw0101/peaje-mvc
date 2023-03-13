@@ -11,8 +11,8 @@ class homeController extends Controller
     {
         $this->middleware('auth');
     }
-    public function home():Response
+    public function home()
     {
-        return response()->view('')
+        return view('home');
     }
 }

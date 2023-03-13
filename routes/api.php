@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -17,3 +18,13 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
+
+Route::post('login', [UserController::class, 'login']);
+Route::get('detalleUser', [UserController::class, 'detalleUser'])->middleware('auth:api');
+Route::get('logout', [UserController::class, 'logout'])->middleware('auth:api');
+Route::get('text', [UserController::class, 'index'])->middleware('auth:api');
+// Route::controller(UserController::class)->group(function () {
+//     Route::get('detalleUser', 'detalleUser');
+//     Route::get('logout', 'logout');
+//     Route::get('text', 'index');
+// })->middleware('auth');

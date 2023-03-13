@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\LoginController;
 use App\Http\Controllers\TarifaController;
 use App\Http\Controllers\VehiculoController;
 use Illuminate\Support\Facades\Route;
@@ -15,12 +16,11 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('home');
-})->name('home');
+Route::view('/', 'login')->name('login')->middleware('guest');
+Route::post('login', [LoginController::class, 'Login'])->middleware('guest');
+Route::post('logout', [LoginController::class, 'logout'])->name('logout')->middleware('auth');
 
-Route::get('test', [VehiculoController::class, 'store']);
-
+Route::view('home', 'home')->middleware('auth');
 Route::prefix('tarifa')->group(function () {
     Route::get('home', [TarifaController::class, 'inicio']);
 });

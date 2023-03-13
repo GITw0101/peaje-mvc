@@ -1,273 +1,321 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
-
+<!doctype html>
+<html lang="es" class="semi-dark">
 
 <head>
+    <!-- Required meta tags -->
     <meta charset="utf-8">
-    <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
-    <meta content="Start your development with a Dashboard for Bootstrap 4." name="description">
-    <meta content="Spruko" name="author">
-
-    <!-- Title -->
-    <title>Ansta - Responsive Multipurpose Admin Dashboard Template</title>
-
-    <!-- Favicon -->
-    <link href="assets/img/brand/favicon.png" rel="icon" type="image/png">
-
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css?family=Nunito:300,400,600,700,800" rel="stylesheet">
-
-    <!-- Icons -->
-    <link href="{{ asset('sonner/resources/template/assets/css/icons.css') }}" rel="stylesheet">
-
-    <!--Bootstrap.min css-->
-    <link rel="stylesheet"
-        href="{{ asset('sonner/resources/template/assets/plugins/bootstrap/css/bootstrap.min.css') }}">
-
-    <!-- Dashboard CSS -->
-    <link href="{{ asset('sonner/resources/template/assets/css/dashboard.css') }}" rel="stylesheet" type="text/css">
-
-    <!-- Tabs CSS -->
-    <link href="{{ asset('sonner/resources/template/assets/plugins/tabs/style.css') }}" rel="stylesheet"
-        type="text/css">
-
-    <!-- Custom scroll bar css-->
-    <link href="{{ asset('sonner/resources/template/assets/plugins/customscroll/jquery.mCustomScrollbar.css') }}"
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!--favicon-->
+    <link rel="icon" href="{{ asset('sonner/resources/template/assets/images/favicon-32x32.png') }}"
+        type="image/png" />
+    <!--plugins-->
+    <link href="{{ asset('sonner/resources/template/assets/plugins/simplebar/css/simplebar.css') }}" rel="stylesheet" />
+    <link href="{{ asset('sonner/resources/template/assets/plugins/perfect-scrollbar/css/perfect-scrollbar.css') }}"
         rel="stylesheet" />
-
-    <!-- Sidemenu Css -->
-    <link href="{{ asset('sonner/resources/template/assets/plugins/toggle-sidebar/css/sidemenu.css') }}"
-        rel="stylesheet">
-
+    <link href="{{ asset('sonner/resources/template/assets/plugins/metismenu/css/metisMenu.min.css') }}"
+        rel="stylesheet" />
+    <!-- loader-->
+    <link href="{{ asset('sonner/resources/template/assets/css/pace.min.css') }}" rel="stylesheet" />
+    <script src="{{ asset('sonner/resources/template/assets/js/pace.min.js') }}"></script>
+    <!-- Bootstrap CSS -->
+    <link href="{{ asset('sonner/resources/template/assets/css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('sonner/resources/template/assets/css/bootstrap-extended.css') }}" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link href="{{ asset('sonner/resources/template/assets/css/app.css') }}" rel="stylesheet">
+    <link href="{{ asset('sonner/resources/template/assets/css/icons.css') }}" rel="stylesheet">
+    <!-- Theme Style CSS -->
+    <link rel="stylesheet" href="{{ asset('sonner/resources/template/assets/css/dark-theme.css') }}" />
+    <link rel="stylesheet" href="{{ asset('sonner/resources/template/assets/css/semi-dark.css') }}" />
+    <link rel="stylesheet" href="{{ asset('sonner/resources/template/assets/css/header-colors.css') }}" />
+    <title>SONNER</title>
 </head>
 
-<body class="app sidebar-mini rtl">
-    <div id="global-loader"></div>
-    <div class="page">
-        <div class="page-main">
-            <!-- Sidebar menu-->
-            <div class="app-sidebar__overlay" data-toggle="sidebar"></div>
-            <aside class="app-sidebar ">
-                <div class="sidebar-img">
-                    <a class="navbar-brand" href="#"><img alt="..." class="navbar-brand-img main-logo"
-                            src="{{ asset('sonner/resources/template/assets/img/brand/LOGO_NAABOL_0.jpg') }}"> <img
-                            alt="..." class="navbar-brand-img logo"
-                            src="{{ asset('sonner/resources/template/assets/img/brand/LOGO_NAABOL_0.jpg') }}"></a>
-                    <ul class="side-menu">
-                        <li>
-                            <a class="side-menu__item" href="#" ><i
-                                    class="side-menu__icon fa fa-home"></i><span
-                                    class="side-menu__label">Inicio</span></a>
-                        </li><li>
-                            <a class="side-menu__item" href="#" onclick="showViewMenu('tarifa')"><i
-                                    class="side-menu__icon fa fa-th"></i><span
-                                    class="side-menu__label">Facturar</span></a>
+<body>
+    <!--wrapper-->
+    <div class="wrapper">
+        <!--sidebar wrapper -->
+        <div class="sidebar-wrapper" data-simplebar="true">
+            <div class="sidebar-header">
+                <div>
+                    <img src="{{ asset('sonner/resources/template/assets/images/logo-icon.png') }}" class="logo-icon"
+                        alt="logo icon">
+                </div>
+                <div>
+                    <h4 class="logo-text">SONNER</h4>
+                </div>
+                <div class="toggle-icon ms-auto"><i class='bx bx-arrow-to-left'></i>
+                </div>
+            </div>
+            <!--navigation-->
+            <ul class="metismenu" id="menu">
+                <li hidden>
+                    <a href="javascript:;" class="has-arrow">
+                        <div class="parent-icon"><i class='bx bx-home-circle'></i>
+                        </div>
+                        <div class="menu-title">Dashboard</div>
+                    </a>
+                    <ul>
+                        <li> <a href="index.html"><i class="bx bx-right-arrow-alt"></i>Default</a>
                         </li>
-                        <li>
-                            <a class="side-menu__item" href="#"><i
-                                    class="side-menu__icon fas fa-torah"></i><span
-                                    class="side-menu__label">Estado PostPagos</span></a>
+                        <li> <a href="dashboard-eCommerce.html"><i class="bx bx-right-arrow-alt"></i>eCommerce</a>
                         </li>
-                        <li>
-                            <a class="side-menu__item" href="#"><i
-                                    class="side-menu__icon fas fa-signal"></i><span
-                                    class="side-menu__label">Reportes</span></a>
+                        <li> <a href="dashboard-analytics.html"><i class="bx bx-right-arrow-alt"></i>Analytics</a>
                         </li>
-                       
-                        <li class="slide">
-                            <a class="side-menu__item active" data-toggle="slide" href="#"><i
-                                    class="side-menu__icon  fas fa-cogs"></i><span
-                                    class="side-menu__label">Parametros</span><i class="angle fa fa-angle-right"></i></a>
-                            <ul class="slide-menu">
-                                <li>
-                                    <a class="slide-item" href="#">Empresas</a>
-                                </li>
-                                <li>
-                                    <a class="slide-item" href="#">Vehiculos</a>
-                                </li>
-                            </ul>
+                        <li> <a href="dashboard-digital-marketing.html"><i class="bx bx-right-arrow-alt"></i>Digital
+                                Marketing</a>
+                        </li>
+                        <li> <a href="dashboard-human-resources.html"><i class="bx bx-right-arrow-alt"></i>Human
+                                Resources</a>
                         </li>
                     </ul>
-                </div>
-            </aside>
-            <!-- Sidebar menu-->
-
-            <!-- app-content-->
-            <div class="app-content ">
-                <div class="side-app">
-                    <div class="main-content">
-                        <div class="p-2 d-block d-sm-none navbar-sm-search">
-                            <!-- Form -->
-                            <form class="navbar-search navbar-search-dark form-inline ml-lg-auto">
-                                <div class="form-group mb-0">
-                                    <div class="input-group input-group-alternative">
-                                        <div class="input-group-prepend">
-                                            <span class="input-group-text"><i class="fas fa-search"></i></span>
-                                        </div><input class="form-control" placeholder="Search" type="text">
-                                    </div>
-                                </div>
-                            </form>
+                </li>
+                <li class="menu-label">UI Elements</li>
+                <li>
+                    <a href="#">
+                        <div class="parent-icon"><i class="bx bx-diamond"></i>
                         </div>
-                        <!-- Top navbar -->
-                        <nav class="navbar navbar-top  navbar-expand-md navbar-dark" id="navbar-main">
-                            <div class="container-fluid">
-                                <a aria-label="Hide Sidebar" class="app-sidebar__toggle" data-toggle="sidebar"
-                                    href="#"></a>
-                                <!-- Brand -->
-                                <a class="navbar-brand pt-0 d-md-none" href="index-2.html">
-                                    <img src="assets/img/brand/logo-light.png" class="navbar-brand-img"
-                                        alt="...">
+                        <div class="menu-title">Inicio</div>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <div class="parent-icon"><i class="bx bx-diamond"></i>
+                        </div>
+                        <div class="menu-title">Peaje</div>
+                    </a>
+                </li>
+            </ul>
+            <!--end navigation-->
+        </div>
+        <!--end sidebar wrapper -->
+        <!--start header -->
+        <header>
+            <div class="topbar d-flex align-items-center">
+                <nav class="navbar navbar-expand">
+                    <div class="mobile-toggle-menu"><i class='bx bx-menu'></i>
+                    </div>
+
+                    <div class="top-menu ms-auto">
+                        <ul class="navbar-nav align-items-center">
+                            <li class="nav-item mobile-search-icon">
+                                <a class="nav-link" href="#"> <i class='bx bx-search'></i>
                                 </a>
-                                <!-- User -->
-                                <ul class="navbar-nav align-items-center ">
-                                    <li class="nav-item d-none d-md-flex">
-                                        <div class="dropdown d-none d-md-flex mt-2 ">
-                                            <a class="nav-link full-screen-link pl-0 pr-0"><i
-                                                    class="fe fe-maximize-2 floating " id="fullscreen-button"></i></a>
+                            </li>
+                            <li class="nav-item dropdown dropdown-large" hidden>
+                                <a class="nav-link dropdown-toggle dropdown-toggle-nocaret" href="#"
+                                    role="button" data-bs-toggle="dropdown" aria-expanded="false"> <i
+                                        class='bx bx-category'></i>
+                                </a>
+                                <div class="dropdown-menu dropdown-menu-end">
+                                    <div class="row row-cols-3 g-3 p-3">
+                                        <div class="col text-center">
+                                            <div class="app-box mx-auto bg-gradient-cosmic text-white"><i
+                                                    class='bx bx-group'></i>
+                                            </div>
+                                            <div class="app-title">Teams</div>
                                         </div>
-                                    </li>
-                                    <li class="nav-item dropdown">
-                                        <a aria-expanded="false" aria-haspopup="true" class="nav-link pr-md-0"
-                                            data-toggle="dropdown" href="#" role="button">
-                                            <div class="media align-items-center">
-                                                <span class="avatar avatar-sm rounded-circle"><img
-                                                        alt="Image placeholder"
-                                                        src="{{ asset('sonner/resources/template/assets/img/faces/female/33.png') }}"></span>
-                                                <div class="media-body ml-2 d-none d-lg-block">
-                                                    <span class="mb-0 ">Nombre Usuario</span>
-                                                </div>
+                                        <div class="col text-center">
+                                            <div class="app-box mx-auto bg-gradient-burning text-white"><i
+                                                    class='bx bx-atom'></i>
                                             </div>
-                                        </a>
-                                        <div class="dropdown-menu dropdown-menu-arrow dropdown-menu-right">
-                                            <div class=" dropdown-header noti-title">
-                                                <h6 class="text-overflow m-0">Bienvenido!</h6>
-                                            </div>
-                                            <a class="dropdown-item" href="#"><i class="ni ni-single-02"></i>
-                                                <span>Perfin</span></a>
-                                            <a class="dropdown-item" href="#"><i
-                                                    class="ni ni-settings-gear-65"></i> <span>Configuración</span></a>
-                                            <a class="dropdown-item" href="#"><i class="ni ni-support-16"></i>
-                                                <span>Soporte</span></a>
-                                            <div class="dropdown-divider"></div><a class="dropdown-item"
-                                                href="login.html"><i class="ni ni-user-run"></i>
-                                                <span>Salir</span></a>
+                                            <div class="app-title">Projects</div>
                                         </div>
-                                    </li>
-                                </ul>
-                            </div>
-                        </nav>
-                        <!-- Top navbar-->
-
-                        <!-- Page content -->
-                        <div class="container-fluid pt-8" id="containerSis">
-                            <div class="row row-deck">
-                                <div class="col-xl-12">
-                                    <div class="card shadow">
-                                        <div class="card-header bg-transparent">
-                                            <div class="row align-items-center">
-                                                <div class="col">
-                                                    {{-- <h6 class="text-uppercase text-light ls-1 mb-1">Details</h6> --}}
-                                                    <h2 class="mb-0">Resumen</h2>
-                                                </div>
+                                        <div class="col text-center">
+                                            <div class="app-box mx-auto bg-gradient-lush text-white"><i
+                                                    class='bx bx-shield'></i>
                                             </div>
+                                            <div class="app-title">Tasks</div>
                                         </div>
-                                        <div class="card-body">
-                                            <div class="row">
-
-                                                <div class="col-sm-6 col-lg-3 col-xl-3">
-                                                    <div class="card socailicons twitter1">
-                                                        <div class="card-body  mb-0">
-                                                            <small class="social-title">Usuarios</small>
-                                                            <h3 class="text-xxl text-white  mb-0">21,754</h3>
-                                                            <i class="fab fe fe-user-plus"></i>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="col-sm-6 col-lg-3 col-xl-3">
-                                                    <div class="card socailicons google-plus1">
-                                                        <div class="card-body  mb-0">
-                                                            <small class="social-title">Empresas</small>
-                                                            <h3 class="text-xxl text-white  mb-0">3,256</h3>
-                                                            <i class="fab fas fa-city"></i>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="col-sm-6 col-lg-3 col-xl-3">
-                                                    <div class="card socailicons facebook-like1 mb-sm-0">
-                                                        <div class="card-body  mb-0">
-                                                            <small class="social-title">Peaje</small>
-                                                            <h3 class="text-xxl text-white  mb-0">86,258</h3>
-                                                            <i class="fab fe fe-chevrons-right"></i>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="col-sm-6 col-lg-3 col-xl-3">
-                                                    <div class="card socailicons pinterest1 mb-0">
-                                                        <div class="card-body  mb-0">
-                                                            <small class="social-title">Vehiculos</small>
-                                                            <h3 class="text-xxl text-white mb-0">2,175</h3>
-                                                            <i class="fab fas fa-car-side"></i>
-                                                        </div>
-                                                    </div>
-                                                </div>
+                                        <div class="col text-center">
+                                            <div class="app-box mx-auto bg-gradient-kyoto text-dark"><i
+                                                    class='bx bx-notification'></i>
                                             </div>
+                                            <div class="app-title">Feeds</div>
+                                        </div>
+                                        <div class="col text-center">
+                                            <div class="app-box mx-auto bg-gradient-blues text-dark"><i
+                                                    class='bx bx-file'></i>
+                                            </div>
+                                            <div class="app-title">Files</div>
+                                        </div>
+                                        <div class="col text-center">
+                                            <div class="app-box mx-auto bg-gradient-moonlit text-white"><i
+                                                    class='bx bx-filter-alt'></i>
+                                            </div>
+                                            <div class="app-title">Alerts</div>
                                         </div>
                                     </div>
                                 </div>
+                            </li>
+                            <li class="nav-item dropdown dropdown-large" hidden>
+                                <a class="nav-link dropdown-toggle dropdown-toggle-nocaret position-relative"
+                                    href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <span class="alert-count">7</span>
+                                    <i class='bx bx-bell'></i>
+                                </a>
+                                <div class="dropdown-menu dropdown-menu-end">
+                                    <a href="javascript:;">
+                                        <div class="msg-header">
+                                            <p class="msg-header-title">Notifications</p>
+                                            <p class="msg-header-clear ms-auto">Marks all as read</p>
+                                        </div>
+                                    </a>
+                                    <div class="header-notifications-list">
+                                    </div>
+                                    <a href="javascript:;">
+                                        <div class="text-center msg-footer">View All Notifications</div>
+                                    </a>
+                                </div>
+                            </li>
+                            <li class="nav-item dropdown dropdown-large" hidden>
+                                <a class="nav-link dropdown-toggle dropdown-toggle-nocaret position-relative"
+                                    href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <span class="alert-count">8</span>
+                                    <i class='bx bx-comment'></i>
+                                </a>
+                                <div class="dropdown-menu dropdown-menu-end">
+                                    <a href="javascript:;">
+                                        <div class="msg-header">
+                                            <p class="msg-header-title">Mensajes</p>
+                                        </div>
+                                    </a>
+                                    <div class="header-message-list" hidden>
+                                    </div>
+                                    <a href="javascript:;">
+                                        <div class="text-center msg-footer">View All Messages</div>
+                                    </a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="user-box dropdown">
+                        <a class="d-flex align-items-center nav-link dropdown-toggle dropdown-toggle-nocaret"
+                            href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="{{ asset('sonner/resources/template/assets/images/avatars/avatar-2.png') }}"
+                                class="user-img" alt="user avatar">
+
+                            <div class="user-info ps-3">
+                                <p class="user-name mb-0">Usuario</p>
+                                <p class="designattion mb-0">Rol</p>
                             </div>
-                        </div>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="javascript:;"><i
+                                        class="bx bx-user"></i><span>Perfil</span></a>
+                            </li>
+                            <li>
+                                <div class="dropdown-divider mb-0"></div>
+                            </li>
+                            <li><a class="dropdown-item" href="#"
+                                    onclick="event.preventDefault();
+                                document.getElementById('logout-form').submit();"><i
+                                        class='bx bx-log-out-circle'></i><span>Salir</span>
+                                    <form id="logout-form" action="{{ route('logout') }}" method="POST"
+                                        style="display: none;">
+                                        {{ csrf_field() }}
+                                    </form>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </header>
+        <!--end header -->
+        <!--start page wrapper -->
+        <div class="page-wrapper" id="pag-content">
+            <div class="page-content">
+                <h1>HOLA MUINDO</h1>
+            </div>
+        </div>
+        <!--end page wrapper -->
+        <!--start overlay-->
+        <div class="overlay toggle-icon"></div>
+        <!--end overlay-->
+        <!--Start Back To Top Button--> <a href="javaScript:;" class="back-to-top"><i
+                class='bx bxs-up-arrow-alt'></i></a>
+        <!--End Back To Top Button-->
+        <footer class="page-footer">
+            <p class="mb-0">Sonner | Sistema para la gestion de datos en PEAJE</p>
+        </footer>
+    </div>
+    <!--end wrapper-->
+    <!--start switcher-->
+    <div class="switcher-wrapper">
+        <div class="switcher-btn"> <i class='bx bx-cog bx-spin'></i>
+        </div>
+        <div class="switcher-body">
+            <div class="d-flex align-items-center">
+                <h5 class="mb-0 text-uppercase">Configuración de Entorno</h5>
+                <button type="button" class="btn-close ms-auto close-switcher" aria-label="Close"></button>
+            </div>
+            <hr />
+            <h6 class="mb-0">Estilos</h6>
+            <hr />
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="flexRadioDefault" id="lightmode">
+                    <label class="form-check-label" for="lightmode">Luz</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="flexRadioDefault" id="darkmode">
+                    <label class="form-check-label" for="darkmode">Oscuco</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="flexRadioDefault" id="semidark" checked>
+                    <label class="form-check-label" for="semidark">50/50</label>
+                </div>
+            </div>
+            <hr />
+            <div class="form-check">
+                <input class="form-check-input" type="radio" id="minimaltheme" name="flexRadioDefault">
+                <label class="form-check-label" for="minimaltheme">Minimalista</label>
+            </div>
+            <hr />
+            <h6 class="mb-0">Color de Cabezera</h6>
+            <hr />
+            <div class="header-colors-indigators">
+                <div class="row row-cols-auto g-3">
+                    <div class="col">
+                        <div class="indigator headercolor1" id="headercolor1"></div>
+                    </div>
+                    <div class="col">
+                        <div class="indigator headercolor2" id="headercolor2"></div>
+                    </div>
+                    <div class="col">
+                        <div class="indigator headercolor3" id="headercolor3"></div>
+                    </div>
+                    <div class="col">
+                        <div class="indigator headercolor4" id="headercolor4"></div>
+                    </div>
+                    <div class="col">
+                        <div class="indigator headercolor5" id="headercolor5"></div>
+                    </div>
+                    <div class="col">
+                        <div class="indigator headercolor6" id="headercolor6"></div>
+                    </div>
+                    <div class="col">
+                        <div class="indigator headercolor7" id="headercolor7"></div>
+                    </div>
+                    <div class="col">
+                        <div class="indigator headercolor8" id="headercolor8"></div>
                     </div>
                 </div>
             </div>
-            <!-- app-content-->
+
         </div>
     </div>
-    <!-- Back to top -->
-    <a href="#top" id="back-to-top"><i class="fa fa-angle-up"></i></a>
-
-    <!-- Ansta Scripts -->
-
-    <!-- Core -->
-    <script src="{{ asset('sonner/resources/template/assets/plugins/jquery/dist/jquery.min.js') }}"></script>
-    <script src="{{ asset('sonner/resources/template/assets/js/popper.js') }}"></script>
-    <script src="{{ asset('sonner/resources/template/assets/plugins/bootstrap/js/bootstrap.min.js') }}"></script>
-    <script src="{{ asset('sonner/resources/template/assets/plugins/chart-circle/circle-progress.min.js') }}"></script>
-
-    <!-- Optional JS -->
-    <script src="{{ asset('sonner/resources/template/assets/plugins/chart.js/dist/Chart.min.js') }}"></script>
-    <script src="{{ asset('sonner/resources/template/assets/plugins/chart.js/dist/Chart.extension.js') }}"></script>
-
-    <!-- Fullside-menu Js-->
-    <script src="{{ asset('sonner/resources/template/assets/plugins/toggle-sidebar/js/sidemenu.js') }}"></script>
-
-    <!-- Custom scroll bar Js-->
-    <script
-        src="{{ asset('sonner/resources/template/assets/plugins/customscroll/jquery.mCustomScrollbar.concat.min.js') }}">
+    <!--end switcher-->
+    <!-- Bootstrap JS -->
+    <script src="{{ asset('sonner/resources/template/assets/js/bootstrap.bundle.min.js') }}"></script>
+    <!--plugins-->
+    <script src="{{ asset('sonner/resources/template/assets/js/jquery.min.js') }}"></script>
+    <script src="{{ asset('sonner/resources/template/assets/plugins/simplebar/js/simplebar.min.js') }}"></script>
+    <script src="{{ asset('sonner/resources/template/assets/plugins/metismenu/js/metisMenu.min.js') }}"></script>
+    <script src="{{ asset('sonner/resources/template/assets/plugins/perfect-scrollbar/js/perfect-scrollbar.js') }}">
     </script>
-
-    <!-- flot JS -->
-    <script src="{{ asset('sonner/resources/template/assets/plugins/chart-flot/jquery.flot.js') }}"></script>
-    <script src="{{ asset('sonner/resources/template/assets/plugins/chart-flot/jquery.flot.fillbetween.js') }}"></script>
-    <script src="{{ asset('sonner/resources/template/assets/plugins/chart-flot/jquery.flot.pie.js') }}"></script>
-
-    <!-- Highcharts JS -->
-    <script src="{{ asset('sonner/resources/template/assets/plugins/highcharts/highcharts.js') }}"></script>
-    <script src="{{ asset('sonner/resources/template/assets/plugins/highcharts/exporting.js') }}"></script>
-    <script src="{{ asset('sonner/resources/template/assets/plugins/highcharts/export-data.js') }}"></script>
-    <script src="{{ asset('sonner/resources/template/assets/plugins/highcharts/boost.js') }}"></script>
-
-    <!-- peitychart -->
-    <script src="{{ asset('sonner/resources/template/assets/plugins/peitychart/jquery.peity.min.js') }}"></script>
-    <script src="{{ asset('sonner/resources/template/assets/plugins/peitychart/peitychart.init.js') }}"></script>
-
-    <!-- Ansta JS -->
-    <script src="{{ asset('sonner/resources/template/assets/js/dashboard-social.js') }}"></script>
-    <script src="{{ asset('sonner/resources/template/assets/js/custom.js') }}"></script>
-	<!-- App funciones -->
-	<script src="{{ asset('sonner/resources/js/inicio.js')}}"></script>
-	<script src="{{ asset('sonner/resources/js/tarifa_1.js')}}"></script>
-
+    <!--app JS-->
+    <script src="{{ asset('sonner/resources/template/assets/js/app.js') }}"></script>
 </body>
-
 
 </html>
