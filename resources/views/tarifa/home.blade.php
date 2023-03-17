@@ -1,143 +1,157 @@
-<div class="row">
-    <div class="col-lg-9">
-        <div class="card shadow ">
-            <div class="card-header ">
-                <h2 class="mb-0">Order Summery</h2>
+<div class="page-content">
+    <!--breadcrumb-->
+    <h6 class="mb-0 text-uppercase">Esto de Pases</h6>
+    <hr />
+    <div class="row">
+        <div class="col-sm-8 col-md-8 col-xl-8">
+            <div class="row row-cols- row-cols-md-2 row-cols-xl-3">
+                <div class="col">
+                    <div class="card radius-10 border-4 border-start border-0 border-danger">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div>
+                                    <p class="mb-0 text-secondary">RESTANTES</p>
+                                    <h4 class="my-1">56M</h4>
+                                </div>
+                                <div class="text-danger ms-auto font-35"><i class='bx bxl-microsoft'></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card radius-10 border-4 border-start border-0 border-primary">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div>
+                                    <p class="mb-0 text-secondary">USADOS</p>
+                                    <h4 class="my-1">42K</h4>
+                                </div>
+                                <div class="text-primary ms-auto font-35"><i class='bx bxl-apple'></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card radius-10 radius-10 border-4 border-start border-0 border-success">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div>
+                                    <p class="mb-0 text-secondary">LIBRES</p>
+                                    <h4 class="my-1">42M</h4>
+                                </div>
+                                <div class="text-success ms-auto font-35"><i class='bx bxl-python'></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="card-body">
-                <div class="row">
-                    <div class=" col-lg-12">
-                        <div class="card shadow overflow-hidden">
-                            <div class="">
-                                <div class="row">
-                                    <div class="col-xl-3 col-lg-6 col-md-6 col-sm-6 stats">
-                                        <div class="text-center">
-                                            <p class="text-light">
-                                                <i class="fas ion-asterisk mr-2 "></i>
-                                                LIBRES
-                                            </p>
-                                            <h2 class="text-primary text-xxl">1235</h2>
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-3 col-lg-6 col-md-6 col-sm-6 stats">
-                                        <div class="text-center">
-                                            <p class="text-light">
-                                                <i class="fas ion-asterisk mr-2"></i>
-                                                USADOS
-                                            </p>
-                                            <h2 class="text-yellow text-xxl">523</h2>
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-3 col-lg-6 col-md-6 col-sm-6 stats">
-                                        <div class="text-center">
-                                            <p class="text-light">
-                                                <i class="fas ion-asterisk mr-2"></i>
-                                                RESTANTES
-                                            </p>
-                                            <h2 class="text-warning text-xxl">785</h2>
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-3 col-lg-6 col-md-6 col-sm-6 stats text-md-center">
-                                        <button class="btn btn-warning" style="width: 80%; height:100%">
-                                            REPORTAR</button>
+            <h6 class="mb-0 text-uppercase">Informacion Vehiculas</h6>
+            <hr />
+            <div class="row">
 
+                <div class="col-12 col-lg-12 mx-auto">
+                    <div class="row row-cols-1 row-cols-md-1 row-cols-lg-2 row-cols-xl-1">
+                        <div class="col">
+                            <div class="card">
+                                <div class="row g-1">
+                                    <div class="col-md-4">
+                                        <img src="{{ asset('sonner/resources/template/assets/images/gallery/v1.jpg') }}"
+                                            alt="..." class="card-img">
+                                    </div>
+                                    <div class="col-md-8">
+                                        <div class="card-body">
+                                            <table class="table table-sm mb-0">
+                                                <thead>
+                                                    <tr>
+                                                        <th style="text-align: right" width="10%" scope="col">
+                                                            Empresa</th>
+                                                        <th scope="col">NAABOL</th>
+                                                    </tr>
+                                                    <tr>
+                                                        <th style="text-align: right" width="10%" scope="col">
+                                                            PLACA</th>
+                                                        <th scope="col">12RT</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <th style="text-align: right" width="10%" scope="row">
+                                                            Propietario</th>
+                                                        <td>Mark</td>
+
+                                                    </tr>
+                                                    <tr>
+                                                        <th style="text-align: right" width="10%" scope="row">Tipo
+                                                        </th>
+                                                        <td>Jacob</td>
+
+                                                    </tr>
+                                                    <tr>
+                                                        <th style="text-align: right" width="10%" scope="row">
+                                                            Marca</th>
+                                                        <td colspan="2">Larry the Bird</td>
+
+                                                    </tr>
+                                                    <tr>
+                                                        <th style="text-align: right" width="10%" scope="row">
+                                                            Modelo</th>
+                                                        <td colspan="2">Larry the Bird</td>
+
+                                                    </tr>
+                                                    <tr>
+                                                        <th style="text-align: right" width="10%" scope="row">
+                                                            Color</th>
+                                                        <td colspan="2">Larry the Bird</td>
+
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class=" col-lg-6">
-                                <h2>DETALLE VEHICULO</h2>
-                            </div>
-                            <div class=" col-lg-6">
-                                <input type="text" class=" form-control form-control-sm" id="inp_codBarras">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="col-sm-4 col-md-4 col-xl-4">
+            <div class="row row-cols-1 row-cols-md-2 row-cols-xl-1">
+                <div class="col">
+                    <div class="card radius-10 bg-gradient-burning">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div>
+                                    <p class="mb-0 text-white">2 Ruedas</p>
+                                    <h4 class="my-1 text-white">$89,245</h4>
+                                </div>
+                                <div class="text-white ms-auto font-35"><i class='bx bx-dollar'></i>
+                                </div>
                             </div>
                         </div>
-                        <div class="table-responsive">
-                            <table class="table table-bordered align-items-center">
-                                <tbody>
-                                    <tr>
-                                        <td style="font-size: 100%">Empresa</td>
-                                        <td class="text-right">
-                                            <h2 class="price text-right mb-0">$456.00</h2>
-                                        </td>
-                                        <td rowspan="3" width="40%"><img src="" alt=""></td>
-                                    </tr>
-                                    <tr>
-                                        <td style="font-size: 100%"><span>Propietario</span></td>
-                                        <td class="price text-right ">
-                                            <h2 class="price text-right mb-0">$456.00</h2>
-                                        </td>
+                    </div>
+                </div>
 
-                                    </tr>
-                                    <tr>
-                                        <td style="font-size: 100%"><span>Vehiculo Tipo</span></td>
-                                        <td>
-                                            <h2 class="price text-right mb-0">$456.00</h2>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td style="font-size: 100%"><span>Marca</span></td>
-                                        <td>
-                                            <h2 class="price text-right mb-0">$456.00</h2>
-                                        </td>
-                                        <td rowspan="3"><img src="" alt=""></td>
-
-                                    </tr>
-                                    <tr>
-                                        <td style="font-size: 100%"><span>Modelo</span></td>
-                                        <td>
-                                            <h2 class="price text-right mb-0">$456.00</h2>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td style="font-size: 100%"><span>Color</span></td>
-                                        <td>
-                                            <h2 class="price text-right mb-0">$456.00</h2>
-                                        </td>
-                                    </tr>
-
-                                </tbody>
-                            </table>
+                <div class="col">
+                    <div class="card radius-10 bg-gradient-moonlit">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div>
+                                    <p class="mb-0 text-white">4 Ruedas</p>
+                                    <h4 class="my-1 text-white">8569</h4>
+                                </div>
+                                <div class="text-white ms-auto font-35"><i class='bx bx-comment-detail'></i>
+                                </div>
+                            </div>
                         </div>
-                        <br>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <div class=" col-lg-3">
-        <div class="card shadow overflow-hidden">
-            <h2 style="text-align: center">FACTURACIÓN</h2>
-            <hr>
-            <div class="">
-                <div class="row">
-                    <div class="col-xl-12 col-lg-6 col-md-6 col-sm-6 stats">
-                        <div class="text-center">
-                            <p class="text-light">
-                                <i class="fas fa-chart-line mr-2"></i>
-                                TOTAL EMICIONES
-                            </p>
-                            <h2 class="text-primary text-xxl">1235</h2>
-                        </div>
-                    </div>
-                    <div class="col-xl-12 col-lg-6 col-md-6 col-sm-6 stats">
-                        <div class="text-center">
-                            <p class="text-light">
-                                <i class="fas fa-users mr-2"></i>
-                                TOTAL EN BS.
-                            </p>
-                            <h2 class="text-yellow text-xxl">523</h2>
-                        </div>
-                    </div>
-                    <div class="col-xl-12 col-lg-6 col-md-6 col-sm-6 stats text-md-center">
-                        <button class="btn btn-success" style="width: 80%; height:100%" accesskey="w"
-                            onclick="eventFacturar()">
-                            IMPRIMIR [ Alt + W]</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
+    <!--end row-->
 </div>

@@ -21,8 +21,8 @@ Route::post('login', [LoginController::class, 'Login'])->middleware('guest');
 Route::post('logout', [LoginController::class, 'logout'])->name('logout')->middleware('auth');
 
 Route::view('home', 'home')->middleware('auth');
-Route::prefix('tarifa')->group(function () {
-    Route::get('home', [TarifaController::class, 'inicio']);
+Route::prefix('peaje')->group(function () {
+    Route::get('', [TarifaController::class, 'viewHome']);
 });
 Route::prefix('EstPosPag')->group(function () {
 });

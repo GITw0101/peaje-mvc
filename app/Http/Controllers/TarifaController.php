@@ -13,7 +13,7 @@ class TarifaController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function inicio(): Response
+    public function viewHome(): Response
     {
         return response()->view('tarifa.home');
     }

@@ -71,14 +71,14 @@
                 </li>
                 <li class="menu-label">UI Elements</li>
                 <li>
-                    <a href="#">
+                    <a href="#" onclick="menuInicio('inicio')">
                         <div class="parent-icon"><i class="bx bx-diamond"></i>
                         </div>
                         <div class="menu-title">Inicio</div>
                     </a>
                 </li>
                 <li>
-                    <a href="#">
+                    <a href="#" onclick="menuInicio('peaje')">
                         <div class="parent-icon"><i class="bx bx-diamond"></i>
                         </div>
                         <div class="menu-title">Peaje</div>
@@ -316,6 +316,7 @@
     </script>
     <!--app JS-->
     <script src="{{ asset('sonner/resources/template/assets/js/app.js') }}"></script>
+    <script src="{{asset('sonner/resources/js/funInit.js')}}"></script>
 </body>
 
 </html>
