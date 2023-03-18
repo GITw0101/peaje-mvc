@@ -23,6 +23,7 @@ Route::post('logout', [LoginController::class, 'logout'])->name('logout')->middl
 Route::view('home', 'home')->middleware('auth');
 Route::prefix('peaje')->group(function () {
     Route::get('', [TarifaController::class, 'viewHome']);
+    Route::get('query_showVehi_1', [TarifaController::class, 'query_showVehi_1']);
 });
 Route::prefix('EstPosPag')->group(function () {
 });

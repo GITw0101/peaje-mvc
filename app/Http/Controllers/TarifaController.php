@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\tarifa;
 use App\Http\Requests\StoretarifaRequest;
 use App\Http\Requests\UpdatetarifaRequest;
+use App\Models\vehiculo;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
 class TarifaController extends Controller
@@ -21,9 +23,10 @@ class TarifaController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create(): Response
+    public function query_showVehi_1(Request $request): Response
     {
-        //
+        $vh = vehiculo::find('2');
+        return response(['data' => $vh], 200);
     }
 
     /**

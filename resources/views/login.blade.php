@@ -8,14 +8,16 @@
     <!--favicon-->
     <link rel="icon" href="assets/images/favicon-32x32.png" type="image/png" />
     <!-- loader-->
-    <link href="{{ asset('sonner/resources/template/assets/css/pace.min.css') }}" rel="stylesheet" />
-    <script src="{{ asset('sonner/resources/template/assets/js/pace.min.js') }}"></script>
+    <link href="plantilla/template/assets/css/pace.min.css"  />
+    <script src="js/pace.min.js"></script>
     <!-- Bootstrap CSS -->
-    <link href="{{ asset('sonner/resources/template/assets/css/bootstrap.min.css') }}" rel="stylesheet">
-    <link href="{{ asset('sonner/resources/template/assets/css/bootstrap-extended.css') }}" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/bootstrap-extended.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
-    <link href="{{ asset('sonner/resources/template/assets/css/app.css') }}" rel="stylesheet">
-    <link href="{{ asset('sonner/resources/template/assets/css/icons.css') }}" rel="stylesheet">
+    <link href="css/app.css" rel="stylesheet">
+    <link href="css/icons.css" rel="stylesheet">
+    <link href="css1/col/col.css" rel="stylesheet">
+    
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>SONNER - PEAJE</title>
 </head>
@@ -29,7 +31,7 @@
                     <form id="formLogin" onsubmit="event.preventDefault();Login()">
                         <div class="p-4 rounded  border">
                             <div class="text-center">
-                                <img src="{{ asset('sonner/resources/template/assets/images/icons/forgot-2.png') }}"
+                                <img src="{{ asset('images/icons/forgot-2.png') }}"
                                     width="120" alt="" />
                             </div>
                             <h4 class="mt-5 font-weight-bold">SONNER | PEAJE</h4>

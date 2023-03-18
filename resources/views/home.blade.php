@@ -6,27 +6,39 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!--favicon-->
-    <link rel="icon" href="{{ asset('sonner/resources/template/assets/images/favicon-32x32.png') }}"
+    {{-- <link rel="icon" href="{{ asset('sonner/resources/template/assets/images/favicon-32x32.png') }}" --}}
+    <link rel="icon" href="{{ asset('images/favicon-32x32.png') }}"
         type="image/png" />
     <!--plugins-->
-    <link href="{{ asset('sonner/resources/template/assets/plugins/simplebar/css/simplebar.css') }}" rel="stylesheet" />
-    <link href="{{ asset('sonner/resources/template/assets/plugins/perfect-scrollbar/css/perfect-scrollbar.css') }}"
+    <link href="{{ asset('plugins/simplebar/css/simplebar.css') }}" rel="stylesheet" />
+    {{-- <link href="{{ asset('sonner/resources/template/assets/plugins/perfect-scrollbar/css/perfect-scrollbar.css') }}" --}}
+    <link href="{{ asset('plugins/perfect-scrollbar/css/perfect-scrollbar.css') }}"
         rel="stylesheet" />
-    <link href="{{ asset('sonner/resources/template/assets/plugins/metismenu/css/metisMenu.min.css') }}"
+    {{-- <link href="{{ asset('sonner/resources/template/assets/plugins/metismenu/css/metisMenu.min.css') }}" --}}
+    <link href="{{ asset('plugins/metismenu/css/metisMenu.min.css') }}"
         rel="stylesheet" />
     <!-- loader-->
-    <link href="{{ asset('sonner/resources/template/assets/css/pace.min.css') }}" rel="stylesheet" />
-    <script src="{{ asset('sonner/resources/template/assets/js/pace.min.js') }}"></script>
+    {{-- <link href="{{ asset('sonner/resources/template/assets/css/pace.min.css') }}" rel="stylesheet" /> --}}
+    <link href="{{ asset('css/pace.min.css') }}" rel="stylesheet" />
+    {{-- <script src="{{ asset('sonner/resources/template/assets/js/pace.min.js') }}"></script> --}}
+    <script src="{{ asset('js/pace.min.js') }}"></script>
     <!-- Bootstrap CSS -->
-    <link href="{{ asset('sonner/resources/template/assets/css/bootstrap.min.css') }}" rel="stylesheet">
-    <link href="{{ asset('sonner/resources/template/assets/css/bootstrap-extended.css') }}" rel="stylesheet">
+    {{-- <link href="{{ asset('sonner/resources/template/assets/css/bootstrap.min.css') }}" rel="stylesheet"> --}}
+    <link href="{{ asset('css/bootstrap.min.css') }}" rel="stylesheet">
+    {{-- <link href="{{ asset('sonner/resources/template/assets/css/bootstrap-extended.css') }}" rel="stylesheet"> --}}
+    <link href="{{ asset('css/bootstrap-extended.css') }}" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
-    <link href="{{ asset('sonner/resources/template/assets/css/app.css') }}" rel="stylesheet">
-    <link href="{{ asset('sonner/resources/template/assets/css/icons.css') }}" rel="stylesheet">
+    {{-- <link href="{{ asset('sonner/resources/template/assets/css/app.css') }}" rel="stylesheet"> --}}
+    <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+    {{-- <link href="{{ asset('sonner/resources/template/assets/css/icons.css') }}" rel="stylesheet"> --}}
+    <link href="{{ asset('css/icons.css') }}" rel="stylesheet">
     <!-- Theme Style CSS -->
-    <link rel="stylesheet" href="{{ asset('sonner/resources/template/assets/css/dark-theme.css') }}" />
-    <link rel="stylesheet" href="{{ asset('sonner/resources/template/assets/css/semi-dark.css') }}" />
-    <link rel="stylesheet" href="{{ asset('sonner/resources/template/assets/css/header-colors.css') }}" />
+    {{-- <link rel="stylesheet" href="{{ asset('sonner/resources/template/assets/css/dark-theme.css') }}" /> --}}
+    <link rel="stylesheet" href="{{ asset('css/dark-theme.css') }}" />
+    {{-- <link rel="stylesheet" href="{{ asset('sonner/resources/template/assets/css/semi-dark.css') }}" /> --}}
+    <link rel="stylesheet" href="{{ asset('css/semi-dark.css') }}" />
+    {{-- <link rel="stylesheet" href="{{ asset('sonner/resources/template/assets/css/header-colors.css') }}" /> --}}
+    <link rel="stylesheet" href="{{ asset('css/header-colors.css') }}" />
     <title>SONNER</title>
 </head>
 
@@ -37,7 +49,7 @@
         <div class="sidebar-wrapper" data-simplebar="true">
             <div class="sidebar-header">
                 <div>
-                    <img src="{{ asset('sonner/resources/template/assets/images/logo-icon.png') }}" class="logo-icon"
+                    <img src="{{ asset('images/logo-icon.png') }}" class="logo-icon"
                         alt="logo icon">
                 </div>
                 <div>
@@ -191,7 +203,7 @@
                     <div class="user-box dropdown">
                         <a class="d-flex align-items-center nav-link dropdown-toggle dropdown-toggle-nocaret"
                             href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <img src="{{ asset('sonner/resources/template/assets/images/avatars/avatar-2.png') }}"
+                            <img src="{{ asset('images/avatars/avatar-2.png') }}"
                                 class="user-img" alt="user avatar">
 
                             <div class="user-info ps-3">
@@ -307,16 +319,17 @@
     </div>
     <!--end switcher-->
     <!-- Bootstrap JS -->
-    <script src="{{ asset('sonner/resources/template/assets/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
     <!--plugins-->
-    <script src="{{ asset('sonner/resources/template/assets/js/jquery.min.js') }}"></script>
-    <script src="{{ asset('sonner/resources/template/assets/plugins/simplebar/js/simplebar.min.js') }}"></script>
-    <script src="{{ asset('sonner/resources/template/assets/plugins/metismenu/js/metisMenu.min.js') }}"></script>
-    <script src="{{ asset('sonner/resources/template/assets/plugins/perfect-scrollbar/js/perfect-scrollbar.js') }}">
+    <script src="{{ asset('js/jquery.min.js') }}"></script>
+    <script src="{{ asset('plugins/simplebar/js/simplebar.min.js') }}"></script>
+    <script src="{{ asset('plugins/metismenu/js/metisMenu.min.js') }}"></script>
+    <script src="{{ asset('plugins/perfect-scrollbar/js/perfect-scrollbar.js') }}">
     </script>
     <!--app JS-->
-    <script src="{{ asset('sonner/resources/template/assets/js/app.js') }}"></script>
-    <script src="{{asset('sonner/resources/js/funInit.js')}}"></script>
+    <script src="{{ asset('js/app.js') }}"></script>
+    <script src="{{asset('Sys/js/funInit.js')}}"></script>
+    {{-- <script src="{{asset('sonner/resources/js/funInit.js')}}"></script> --}}
 </body>
 
 </html>

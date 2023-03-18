@@ -49,6 +49,7 @@
                 </div>
             </div>
             <h6 class="mb-0 text-uppercase">Informacion Vehiculas</h6>
+            <input type="text" class=" form-control" onkeyup="SearchVeiculo(event,this.value)">
             <hr />
             <div class="row">
 
@@ -58,12 +59,11 @@
                             <div class="card">
                                 <div class="row g-1">
                                     <div class="col-md-4">
-                                        <img src="{{ asset('sonner/resources/template/assets/images/gallery/v1.jpg') }}"
-                                            alt="..." class="card-img">
+                                        <img src="{{ asset('images/gallery/v1.jpg') }}" alt="..." class="card-img">
                                     </div>
                                     <div class="col-md-8">
                                         <div class="card-body">
-                                            <table class="table table-sm mb-0">
+                                            <table class="table table-sm mb-0" id="cont_detVehi">
                                                 <thead>
                                                     <tr>
                                                         <th style="text-align: right" width="10%" scope="col">
@@ -116,7 +116,6 @@
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
         <div class="col-sm-4 col-md-4 col-xl-4">
@@ -155,3 +154,4 @@
     </div>
     <!--end row-->
 </div>
+<script src="Sys/js/Peaje.js"></script>
