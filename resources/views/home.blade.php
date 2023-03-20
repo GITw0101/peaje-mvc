@@ -7,37 +7,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!--favicon-->
     {{-- <link rel="icon" href="{{ asset('sonner/resources/template/assets/images/favicon-32x32.png') }}" --}}
-    <link rel="icon" href="{{ asset('images/favicon-32x32.png') }}"
-        type="image/png" />
-    <!--plugins-->
-    <link href="{{ asset('plugins/simplebar/css/simplebar.css') }}" rel="stylesheet" />
     {{-- <link href="{{ asset('sonner/resources/template/assets/plugins/perfect-scrollbar/css/perfect-scrollbar.css') }}" --}}
-    <link href="{{ asset('plugins/perfect-scrollbar/css/perfect-scrollbar.css') }}"
-        rel="stylesheet" />
     {{-- <link href="{{ asset('sonner/resources/template/assets/plugins/metismenu/css/metisMenu.min.css') }}" --}}
-    <link href="{{ asset('plugins/metismenu/css/metisMenu.min.css') }}"
-        rel="stylesheet" />
-    <!-- loader-->
     {{-- <link href="{{ asset('sonner/resources/template/assets/css/pace.min.css') }}" rel="stylesheet" /> --}}
-    <link href="{{ asset('css/pace.min.css') }}" rel="stylesheet" />
     {{-- <script src="{{ asset('sonner/resources/template/assets/js/pace.min.js') }}"></script> --}}
+    {{-- <link href="{{ asset('sonner/resources/template/assets/css/bootstrap.min.css') }}" rel="stylesheet"> --}}
+    {{-- <link href="{{ asset('sonner/resources/template/assets/css/bootstrap-extended.css') }}" rel="stylesheet"> --}}
+    {{-- <link href="{{ asset('sonner/resources/template/assets/css/app.css') }}" rel="stylesheet"> --}}
+    {{-- <link href="{{ asset('sonner/resources/template/assets/css/icons.css') }}" rel="stylesheet"> --}}
+    {{-- <link rel="stylesheet" href="{{ asset('sonner/resources/template/assets/css/dark-theme.css') }}" /> --}}
+    {{-- <link rel="stylesheet" href="{{ asset('sonner/resources/template/assets/css/semi-dark.css') }}" /> --}}
+    {{-- <link rel="stylesheet" href="{{ asset('sonner/resources/template/assets/css/header-colors.css') }}" /> --}}
+    <link rel="icon" href="{{ asset('images/favicon-32x32.png') }}" type="image/png" />
+    <!--plugins-->
+    <link rel="stylesheet" href="plugins/notifications/css/lobibox.min.css" />
+    <link href="{{ asset('plugins/simplebar/css/simplebar.css') }}" rel="stylesheet" />
+    <link href="{{ asset('plugins/perfect-scrollbar/css/perfect-scrollbar.css') }}" rel="stylesheet" />
+    <link href="{{ asset('plugins/metismenu/css/metisMenu.min.css') }}" rel="stylesheet" />
+    <!-- loader-->
+    <link href="{{ asset('css/pace.min.css') }}" rel="stylesheet" />
     <script src="{{ asset('js/pace.min.js') }}"></script>
     <!-- Bootstrap CSS -->
-    {{-- <link href="{{ asset('sonner/resources/template/assets/css/bootstrap.min.css') }}" rel="stylesheet"> --}}
     <link href="{{ asset('css/bootstrap.min.css') }}" rel="stylesheet">
-    {{-- <link href="{{ asset('sonner/resources/template/assets/css/bootstrap-extended.css') }}" rel="stylesheet"> --}}
     <link href="{{ asset('css/bootstrap-extended.css') }}" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
-    {{-- <link href="{{ asset('sonner/resources/template/assets/css/app.css') }}" rel="stylesheet"> --}}
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
-    {{-- <link href="{{ asset('sonner/resources/template/assets/css/icons.css') }}" rel="stylesheet"> --}}
     <link href="{{ asset('css/icons.css') }}" rel="stylesheet">
     <!-- Theme Style CSS -->
-    {{-- <link rel="stylesheet" href="{{ asset('sonner/resources/template/assets/css/dark-theme.css') }}" /> --}}
     <link rel="stylesheet" href="{{ asset('css/dark-theme.css') }}" />
-    {{-- <link rel="stylesheet" href="{{ asset('sonner/resources/template/assets/css/semi-dark.css') }}" /> --}}
     <link rel="stylesheet" href="{{ asset('css/semi-dark.css') }}" />
-    {{-- <link rel="stylesheet" href="{{ asset('sonner/resources/template/assets/css/header-colors.css') }}" /> --}}
     <link rel="stylesheet" href="{{ asset('css/header-colors.css') }}" />
     <title>SONNER</title>
 </head>
@@ -49,8 +47,7 @@
         <div class="sidebar-wrapper" data-simplebar="true">
             <div class="sidebar-header">
                 <div>
-                    <img src="{{ asset('images/logo-icon.png') }}" class="logo-icon"
-                        alt="logo icon">
+                    <img src="{{ asset('images/logo-icon.png') }}" class="logo-icon" alt="logo icon">
                 </div>
                 <div>
                     <h4 class="logo-text">SONNER</h4>
@@ -203,8 +200,8 @@
                     <div class="user-box dropdown">
                         <a class="d-flex align-items-center nav-link dropdown-toggle dropdown-toggle-nocaret"
                             href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <img src="{{ asset('images/avatars/avatar-2.png') }}"
-                                class="user-img" alt="user avatar">
+                            <img src="{{ asset('images/avatars/avatar-2.png') }}" class="user-img"
+                                alt="user avatar">
 
                             <div class="user-info ps-3">
                                 <p class="user-name mb-0">Usuario</p>
@@ -324,11 +321,14 @@
     <script src="{{ asset('js/jquery.min.js') }}"></script>
     <script src="{{ asset('plugins/simplebar/js/simplebar.min.js') }}"></script>
     <script src="{{ asset('plugins/metismenu/js/metisMenu.min.js') }}"></script>
-    <script src="{{ asset('plugins/perfect-scrollbar/js/perfect-scrollbar.js') }}">
-    </script>
+    <script src="{{ asset('plugins/perfect-scrollbar/js/perfect-scrollbar.js') }}"></script>
+    <!--notification js -->
+    <script src="plugins/notifications/js/lobibox.min.js"></script>
+    <script src="plugins/notifications/js/notifications.min.js"></script>
+    <script src="plugins/notifications/js/notification-custom-script.js"></script>
     <!--app JS-->
     <script src="{{ asset('js/app.js') }}"></script>
-    <script src="{{asset('Sys/js/funInit.js')}}"></script>
+    <script src="{{ asset('Sys/js/funInit.js') }}"></script>
     {{-- <script src="{{asset('sonner/resources/js/funInit.js')}}"></script> --}}
 </body>
 

@@ -6,28 +6,28 @@
         <div class="col-sm-8 col-md-8 col-xl-8">
             <div class="row row-cols- row-cols-md-2 row-cols-xl-3">
                 <div class="col">
-                    <div class="card radius-10 border-4 border-start border-0 border-danger">
+                    <div class="card radius-10 border-4 border-start border-0 border-primary">
                         <div class="card-body">
                             <div class="d-flex align-items-center">
                                 <div>
-                                    <p class="mb-0 text-secondary">RESTANTES</p>
-                                    <h4 class="my-1">56M</h4>
+                                    <p class="mb-0 text-secondary">Asignación Diária</p>
+                                    <h4 class="my-1" id="rest_1">--</h4>
                                 </div>
-                                <div class="text-danger ms-auto font-35"><i class='bx bxl-microsoft'></i>
+                                <div class="text-primary ms-auto font-35"><i class='bx bxl-microsoft'></i>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="col">
-                    <div class="card radius-10 border-4 border-start border-0 border-primary">
+                    <div class="card radius-10 border-4 border-start border-0 border-danger">
                         <div class="card-body">
                             <div class="d-flex align-items-center">
                                 <div>
                                     <p class="mb-0 text-secondary">USADOS</p>
-                                    <h4 class="my-1">42K</h4>
+                                    <h4 class="my-1" id="rest_2">--</h4>
                                 </div>
-                                <div class="text-primary ms-auto font-35"><i class='bx bxl-apple'></i>
+                                <div class="text-danger ms-auto font-35"><i class='bx bxl-apple'></i>
                                 </div>
                             </div>
                         </div>
@@ -39,7 +39,7 @@
                             <div class="d-flex align-items-center">
                                 <div>
                                     <p class="mb-0 text-secondary">LIBRES</p>
-                                    <h4 class="my-1">42M</h4>
+                                    <h4 class="my-1" id="rest_3">--</h4>
                                 </div>
                                 <div class="text-success ms-auto font-35"><i class='bx bxl-python'></i>
                                 </div>
@@ -126,7 +126,7 @@
                             <div class="d-flex align-items-center">
                                 <div>
                                     <p class="mb-0 text-white">2 Ruedas</p>
-                                    <h4 class="my-1 text-white">$89,245</h4>
+                                    <h4 class="my-1  id=""text-white">$89,245</h4>
                                 </div>
                                 <div class="text-white ms-auto font-35"><i class='bx bx-dollar'></i>
                                 </div>
@@ -141,7 +141,7 @@
                             <div class="d-flex align-items-center">
                                 <div>
                                     <p class="mb-0 text-white">4 Ruedas</p>
-                                    <h4 class="my-1 text-white">8569</h4>
+                                    <h4 class="my-1  id=""text-white">8569</h4>
                                 </div>
                                 <div class="text-white ms-auto font-35"><i class='bx bx-comment-detail'></i>
                                 </div>
