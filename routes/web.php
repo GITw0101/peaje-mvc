@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\FacturacionController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\TarifaController;
 use App\Http\Controllers\VehiculoController;
@@ -25,6 +26,14 @@ Route::prefix('peaje')->group(function () {
     Route::get('', [TarifaController::class, 'viewHome']);
     Route::get('query_showVehi_1', [TarifaController::class, 'query_showVehi_1']);
 });
+
+Route::prefix('factura')->middleware('auth')->group(function () {
+    Route::get('emitir', [FacturacionController::class, 'emicionFac']);
+});
+
+
+
+
 Route::prefix('EstPosPag')->group(function () {
 });
 Route::prefix('Reportes')->group(function () {

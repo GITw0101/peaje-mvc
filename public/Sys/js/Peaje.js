@@ -58,10 +58,23 @@ viewDataVei = (data) => {
         notif(4, 'Sin Pases diario disponible');
         return
     }
-    
+
     console.log(data['data']['conteo']);
     notif(3, 'Pase Autorizado');
     $('#rest_1').text(data.data.contadores['rest_1']);
     $('#rest_2').text(data.data.contadores['rest_2']);
     $('#rest_3').text(data.data.contadores['rest_3']);
+}
+
+function btn_emFac(tipo) {
+    console.log(tipo);
+    fetch('factura/emitir')
+        .catch((error) => console.error(error))
+        .then((response) => response.json())
+        .then((data) => entFac_1(data))
+}
+entFac_1 = (data) => {
+    console.log(data
+        );
+    // $('#md_viewFact').modal('show');
 }
