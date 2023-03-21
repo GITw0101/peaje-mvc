@@ -81,31 +81,26 @@
                                                         <th style="text-align: right" width="10%" scope="row">
                                                             Propietario</th>
                                                         <td>Mark</td>
-
                                                     </tr>
                                                     <tr>
                                                         <th style="text-align: right" width="10%" scope="row">Tipo
                                                         </th>
                                                         <td>Jacob</td>
-
                                                     </tr>
                                                     <tr>
                                                         <th style="text-align: right" width="10%" scope="row">
                                                             Marca</th>
                                                         <td colspan="2">Larry the Bird</td>
-
                                                     </tr>
                                                     <tr>
                                                         <th style="text-align: right" width="10%" scope="row">
                                                             Modelo</th>
                                                         <td colspan="2">Larry the Bird</td>
-
                                                     </tr>
                                                     <tr>
                                                         <th style="text-align: right" width="10%" scope="row">
                                                             Color</th>
                                                         <td colspan="2">Larry the Bird</td>
-
                                                     </tr>
                                                 </tbody>
                                             </table>

@@ -8,11 +8,13 @@ use App\Http\Requests\UpdatetarifaRequest;
 use App\Models\suscevent;
 use App\Models\suscripcion;
 use App\Models\vehiculo;
+use Carbon\Carbon;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
+use stdClass;
 
 class TarifaController extends Controller
 {
@@ -30,45 +32,53 @@ class TarifaController extends Controller
     public function query_showVehi_1(Request $request): Response
     {
 
-        $vh = vehiculo::find('1');
-        $datVeh = unserialize($vh->vh_data);
-
-        $susc = suscripcion::where('ss_idVehiculo', $vh->id)->latest('id')->first();
-        $evenUsado = suscevent::where('ss_idSusc', $susc->id)->count('id');
-
-        // * Verificar pase disponible
-        $calRes = [
-            'rest_1' => $susc->ss_cantDia,
-            'rest_2' => $evenUsado,
-            'rest_3' => 0
-        ];
         $estado = false;
-        if ($susc->ss_cantDia > $evenUsado) {
-            // return response(['estado' => false, 'mensaje' => 'Limite Diario Superado'], 201);
-            // * insetar evento
-            $newEvento = new suscevent();
-            $newEvento->ss_idVehiculo = $vh->id;
-            $newEvento->ss_idSusc = $susc->id;
-            $newEvento->ss_nro = $evenUsado + 1;
-            $newEvento->ca_est = 1;
-            $newEvento->ca_idUsu = Auth::user()->id;
-            $newEvento->ca_tipo = 'create';
-            $est_newEvento = $newEvento->save();
-            $estado = true;
-            if (!$est_newEvento) {
-                return response(['estado' => false, 'tipo' => 'ErrorServer'], 400);
-            }
-            $calRes = [
-                'rest_1' => $susc->ss_cantDia,
-                'rest_2' => $evenUsado + 1,
-                'rest_3' => $susc->ss_cantDia - ($evenUsado + 1)
-            ];
+        $data = new stdClass();
+        $vh = vehiculo::find('1');
+        if ($vh == null) {
+            return response([
+                'estado' => 'warning_0',
+                'data' => $data,
+            ], 200);
         }
+        $data->detVh = $vh;
+        $vh->vh_data_1 = unserialize($vh->vh_data);
+        if ($vh == null) {
+            $estado = 'warning_1'; //no registrado
+        }
+        $susc = suscripcion::where('ss_idVehiculo', $vh->id)->latest('id')->first();
+        if ($susc == null) {
+            $estado = 'warning_2'; //sin suscripcion vigente
+        } else {
+            $evenUsado = suscevent::where('ss_idSusc', $susc->id)->whereDate('created_at',Carbon::now())->count('id');
+            if ($evenUsado >= $susc->ss_cantDia) {
+                $estado = 'warning_3';
+            } else {
+                // * insetar evento
+                $newEvento = new suscevent();
+                $newEvento->ss_idVehiculo = $vh->id;
+                $newEvento->ss_idSusc = $susc->id;
+                $newEvento->ss_nro = $evenUsado + 1;
+                $newEvento->ca_est = 1;
+                $newEvento->ca_idUsu = Auth::user()->id;
+                $newEvento->ca_tipo = 'create';
+                $est_newEvento = $newEvento->save();
+                $estado = true;
+                if (!$est_newEvento) {
+                    return response(['estado' => false, 'tipo' => 'ErrorServer'], 400);
+                }
+                $estado = true;
+                $data->contadores = [
+                    'rest_1' => $susc->ss_cantDia,
+                    'rest_2' => $evenUsado + 1,
+                    'rest_3' => $susc->ss_cantDia - ($evenUsado + 1)
+                ];
+            }
+        }
+
         return response([
             'estado' => $estado,
-            'data' => $vh,
-            'calRes' => $calRes,
-            'dataVh' => $datVeh,
+            'data' => $data,
         ], 200);
     }
 
