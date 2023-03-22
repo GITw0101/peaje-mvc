@@ -323,6 +323,7 @@
     </div>
     <!--end switcher-->
     <!-- Bootstrap JS -->
+
     <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
     <!--plugins-->
     <script src="{{ asset('js/jquery.min.js') }}"></script>
