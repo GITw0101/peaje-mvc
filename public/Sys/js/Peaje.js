@@ -66,15 +66,16 @@ viewDataVei = (data) => {
     $('#rest_3').text(data.data.contadores['rest_3']);
 }
 
-function btn_emFac(tipo) {
+btn_emFac = (tipo) => {
     console.log(tipo);
     fetch('factura/emitir')
         .catch((error) => console.error(error))
         .then((response) => response.json())
         .then((data) => entFac_1(data))
 }
-entFac_1 = (data) => {
-    console.log(data
-        );
-    // $('#md_viewFact').modal('show');
+function entFac_1(data) {
+    html = `<p>View del PDF</p>`;
+    $("#viewSrcPdf_fact1").html(html);
 }
+
+

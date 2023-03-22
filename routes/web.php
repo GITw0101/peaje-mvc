@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\FacturacionController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\SuscripcionController;
 use App\Http\Controllers\TarifaController;
 use App\Http\Controllers\VehiculoController;
 use Illuminate\Support\Facades\Route;
@@ -29,6 +30,10 @@ Route::prefix('peaje')->group(function () {
 
 Route::prefix('factura')->middleware('auth')->group(function () {
     Route::get('emitir', [FacturacionController::class, 'emicionFac']);
+});
+
+Route::prefix('suscripcion')->middleware('auth')->group(function () {
+    Route::get('/', [SuscripcionController::class, 'index']);
 });
 
 

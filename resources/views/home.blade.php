@@ -78,7 +78,7 @@
                         </li>
                     </ul>
                 </li>
-                <li class="menu-label">UI Elements</li>
+                <li class="menu-label">Menu</li>
                 <li>
                     <a href="#" onclick="menuInicio('inicio')">
                         <div class="parent-icon"><i class="bx bx-diamond"></i>
@@ -91,6 +91,13 @@
                         <div class="parent-icon"><i class="bx bx-diamond"></i>
                         </div>
                         <div class="menu-title">Peaje</div>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="menuInicio('suscripcion')">
+                        <div class="parent-icon"><i class="bx bx-diamond"></i>
+                        </div>
+                        <div class="menu-title">Suscripción</div>
                     </a>
                 </li>
             </ul>

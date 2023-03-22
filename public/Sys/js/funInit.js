@@ -5,15 +5,12 @@ menuInicio = (menu) => {
             break;
         case 'peaje':
             url = 'peaje'
-
+            break;
+        case 'suscripcion':
+            url = 'suscripcion'
             break;
         case value:
-
             break;
-        case value:
-
-            break;
-
         default:
             break;
     }

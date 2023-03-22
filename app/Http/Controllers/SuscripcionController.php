@@ -15,7 +15,8 @@ class SuscripcionController extends Controller
      */
     public function index(): Response
     {
-        //
+        $data = suscripcion::get();
+        return response()->view('suscripcion.home', $data);
     }
 
     /**
