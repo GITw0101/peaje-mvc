@@ -73,25 +73,7 @@ btn_emFac = (tipo) => {
         .then((response) => response.json())
         .then((data) => entFac_1(data))
 }
-async function imprimirTexto(texto) {
-    try {
-        // Abrir la conexión serial con la impresora térmica
-        const puerto = await navigator.serial.requestPort();
-        await puerto.open({ baudRate: USBPOS0 });
 
-        // Codificar el texto en el formato adecuado para la impresora térmica (por ejemplo, en UTF-8)
-        const enc = new TextEncoder();
-        const data = enc.encode(texto + "\n"); // Añadir un salto de línea al final
-
-        // Enviar los datos a la impresora térmica
-        await puerto.write(data);
-
-        // Cerrar la conexión serial con la impresora térmica
-        await puerto.close();
-    } catch (error) {
-        console.error(error);
-    }
-}
 
 function entFac_1(data) {
 

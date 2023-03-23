@@ -8,6 +8,7 @@ use App\Http\Requests\UpdatefacturacionRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Response;
 use GuzzleHttp\Client;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
 use stdClass;
 
@@ -88,13 +89,43 @@ class FacturacionController extends Controller
                 "detalle" => $det
             ]
         ];
-
-
         $response = Http::withToken(
             "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ3ZWJTZXJ2aWNlcyIsImlhdCI6MTY2Mjk4NzA4MSwiZXhwIjoyMjk0MTM5MDgxfQ.YEHBqciwMmQV2IKi5BbIEFo3xcHt2lbLswMII5GuxNo"
-        )
-            ->withOptions(["verify" => false])->post($urlClick, $data);
+        )->withOptions(["verify" => false])->post($urlClick, $data);
+        // return response(['estatus' => $response->status(), 'body' => json_decode($response->body())], 201);
 
+        if ($response->status() >= 200 || $response->status() <= 299) {
+            $facEmitida = json_decode($response->body());
+            dd(gettype($facEmitida));
+            $fac = new facturacion();
+            $fac->fc_codigo = $facEmitida->codigo;
+            $fac->fc_respuesta = $facEmitida->respuesta;
+            $fac->fc_mensaje = $facEmitida->mensaje;
+            $fac->fc_urlDoc = $facEmitida->urlDocumento;
+            $fac->fc_idDoc = $facEmitida->idDocumento;
+            $fac->fc_leyenda = $facEmitida->leyenda;
+            $fac->fc_tipoEmision = $facEmitida->tipoEmision;
+            $fac->fc_tipoEmiDesc = $facEmitida->tipoEmisionDescripcion;
+            $fac->fc_cuf = $facEmitida->cuf;
+            $fac->fc_cufd = $facEmitida->cufd;
+            $fac->fc_cuis = $facEmitida->cuis;
+            $fac->fc_numFac = $facEmitida->numeroFactura;
+            $fac->fc_fechaEmi = $facEmitida->fechaEmision;
+            $fac->fc_estDocFis = $facEmitida->estadoDocumentoFiscal;
+            $fac->fc_docRecepSin = $facEmitida->codigoRecepcionSin;
+            $fac->fc_codIntegracion = $facEmitida->codigoIntegracion;
+            $fac->urlSin = $facEmitida->urlSin;
+            $fac->fc_idCliente = null;
+            $fac->fc_idTurnos = null;
+            $fac->fc_data = serialize($response->body());
+            $fac->ca_est = 1;
+            $fac->ca_idUsu = Auth::user()->id;
+            $fac->ca_tipo = 'create';
+            $res = $fac->save();
+
+            $response = ["status" => $response->status(), "idFactura" => $fac->id];
+            return response($response, 201);
+        }
         return response(['estatus' => $response->status(), 'body' => json_decode($response->body())], 201);
     }
 
