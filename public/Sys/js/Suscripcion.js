@@ -1,1 +1,4 @@
-console.log('hola mundo');
+console.clear();
+function newSusc(param = 'dato') {
+    $('#md_newSusc').modal('show');
+}

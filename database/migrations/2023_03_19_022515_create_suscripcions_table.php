@@ -15,10 +15,8 @@ return new class extends Migration
             $table->id();
             $table->timestamps();
 
+            $table->integer('ss_idMainSusc');
             $table->integer('ss_idVehiculo');
-            $table->date('ss_fechIn');
-            $table->date('ss_fechFn');
-            $table->integer('ss_cantDia')->nullable();
             $table->integer('ss_cantUsado')->nullable();
             $table->string('ss_detRespaldo')->nullable();
             $table->boolean('ss_vigencia')->nullable();
