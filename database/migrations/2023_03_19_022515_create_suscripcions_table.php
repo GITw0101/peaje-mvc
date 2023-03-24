@@ -22,6 +22,7 @@ return new class extends Migration
             $table->integer('ss_cantUsado')->nullable();
             $table->string('ss_detRespaldo')->nullable();
             $table->boolean('ss_vigencia')->nullable();
+            $table->longText('ss_listVehiculos')->nullable();
 
             $table->boolean('ca_est')->nullable();
             $table->integer('ca_idUsu')->nullable();
