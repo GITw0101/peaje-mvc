@@ -69,9 +69,18 @@ viewDataVei = (data) => {
 btn_emFac = (tipo) => {
     console.log(tipo);
     fetch('factura/emitir')
-        .catch((error) => console.error(error))
-        .then((response) => response.json())
-        .then((data) => entFac_1(data))
+        .then(response => {
+            if (!response.ok) {
+                throw Error(response.statusText);
+            }
+            return response.json();
+        })
+        .then(data => {
+            console.log(data);
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        });
 }
 
 
