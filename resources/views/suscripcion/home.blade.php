@@ -70,13 +70,18 @@
                         <h5 class="mb-0 text-danger">Registrar Suscripción</h5>
                     </div>
                     <hr>
-                    <form class="row g-3">
+                    <form class="row g-3" onsubmit="event.preventDefault(); formCreateSusc(this.id)"
+                        id="form_createSuscripcion">
                         <div class="col-md-12">
                             <label for="inputLastName1" class="form-label">Empresa</label>
                             <div class="input-group"> <span class="input-group-text bg-transparent"><i
                                         class='bx bxs-business'></i></span>
-                                <input type="text" class="form-control border-start-0" id=""
-                                    placeholder="Seleccionar Empresa" />
+                                <select class="form form-control border-start-0" name="ms_idEmpresa" id="">
+                                    @foreach ($empresas as $emp)
+                                        <option value="{{ $emp->id }}">{{ $emp->em_codigo }} |
+                                            {{ $emp->em_nombre }}</option>
+                                    @endforeach
+                                </select>
                             </div>
                         </div>
 
@@ -84,7 +89,7 @@
                             <label for="inputPhoneNo" class="form-label">Costo Total (expresado en Bolivianos)</label>
                             <div class="input-group"> <span class="input-group-text bg-transparent"><i
                                         class='bx bx-money'></i></span>
-                                <input type="number" class="form-control border-start-0" id=""
+                                <input type="number" class="form-control border-start-0" name="ms_costo_total" id="ms_costo_total"
                                     placeholder="##" />
                             </div>
                         </div>
@@ -93,7 +98,7 @@
                                 Bolivianos)</label>
                             <div class="input-group"> <span class="input-group-text bg-transparent"><i
                                         class='bx bx-money'></i></span>
-                                <input type="number" class="form-control border-start-0" id=""
+                                <input type="number" class="form-control border-start-0" name="ms_costo_indiviaul" id="ms_costo_indiviaul"
                                     placeholder="##" />
                             </div>
                         </div>
@@ -101,24 +106,33 @@
                             <label for="inputEmailAddress" class="form-label">Pase por dia</label>
                             <div class="input-group"> <span class="input-group-text bg-transparent"><i
                                         class='bx bx-sticker'></i></span>
-                                <input type="number" class="form-control border-start-0" id=""
-                                    placeholder="Email Address" />
+                                <input type="number" class="form-control border-start-0" name="ms_paseDia"
+                                    id="ms_paseDia" placeholder="Email Address" />
                             </div>
-                        </div><br>
+                        </div>
+                        <div class="col-6">
+                            <label for="inputEmailAddress" class="form-label"># Factura</label>
+                            <div class="input-group"> <span class="input-group-text bg-transparent"><i
+                                        class='bx bx-sticker'></i></span>
+                                <input type="number" class="form-control border-start-0" name="ms_Respaldo"
+                                    id="ms_Respaldo" placeholder="F: ######" />
+                            </div>
+                        </div>
+                        <br>
                         <div class="col-12">
                             <label for="inputChoosePassword" class="form-label">Fecha Inicio</label>
                             <div class="input-group"> <span class="input-group-text bg-transparent"><i
                                         class='bx bx-calendar'></i></span>
-                                <input type="text" class="form-control border-start-0" id="inputChoosePassword"
-                                    placeholder="Choose Password" />
+                                <input type="date" class="form-control border-start-0" name="ms_fechaInicio"
+                                    id="ms_fechaInicio" placeholder="Choose Password" />
                             </div>
                         </div>
                         <div class="col-12">
                             <label for="inputConfirmPassword" class="form-label">Fecha Final</label>
                             <div class="input-group"> <span class="input-group-text bg-transparent"><i
                                         class='bx bx-calendar'></i></span>
-                                <input type="text" class="form-control border-start-0" id="inputConfirmPassword"
-                                    placeholder="Confirm Password" />
+                                <input type="date" class="form-control border-start-0" name="ms_fechaFinal"
+                                    id="ms_fechaFinal" placeholder="Confirm Password" />
                             </div>
                         </div>
                         <div class="col-12">
