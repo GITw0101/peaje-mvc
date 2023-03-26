@@ -11,19 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('mainsuscripcions', function (Blueprint $table) {
+        Schema::create('codvehis', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
 
-            $table->integer('ms_idEmpresa');
-            $table->string('ms_Respaldo');
-            $table->integer('ms_paseDia');
-            $table->date('ms_fechaInicio');
-            $table->date('ms_fechaFinal');
-            $table->longText('ms_costo');
-            $table->boolean('ms_estadoVigencia');
-
-            $table->longText('ms_dataVehiculos');
+            $table->integer('cv_idVehiculo');
+            $table->integer('cv_idSuscripcion');
+            $table->integer('cv_codigo');
 
             $table->boolean('ca_est')->nullable();
             $table->integer('ca_idUsu')->nullable();
@@ -36,6 +30,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('mainsuscripcions');
+        Schema::dropIfExists('codvehis');
     }
 };

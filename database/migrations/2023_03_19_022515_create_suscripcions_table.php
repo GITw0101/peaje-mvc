@@ -15,9 +15,15 @@ return new class extends Migration
             $table->id();
             $table->timestamps();
 
-            $table->integer('ss_idMainSusc');
-            $table->integer('ss_idVehiculo');
-            $table->integer('ss_cantUsado')->nullable();
+            $table->string('ms_Respaldo');
+            $table->integer('ms_paseDia');
+            $table->date('ms_fechaInicio');
+            $table->date('ms_fechaFinal');
+            $table->longText('ms_costo'); //['costoU'=>#,'costoT'=>#]
+            $table->boolean('ms_estadoVigencia');
+
+            $table->longText('ms_dataVehiculos');
+            $table->integer('ms_idEmpresa')->nullable();
 
             $table->boolean('ca_est')->nullable();
             $table->integer('ca_idUsu')->nullable();
