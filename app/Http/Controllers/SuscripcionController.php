@@ -2,11 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use stdClass;
+use App\Models\empresa;
 use App\Models\suscripcion;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Http\RedirectResponse;
 use App\Http\Requests\StoresuscripcionRequest;
 use App\Http\Requests\UpdatesuscripcionRequest;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Response;
+use App\Models\mainsuscripcion;
 
 class SuscripcionController extends Controller
 {
@@ -15,21 +19,26 @@ class SuscripcionController extends Controller
      */
     public function index(): Response
     {
-        $data = suscripcion::get();
+        $data = ["empresas" => empresa::orderBy('em_codigo', 'asc')->get(), "suscripcion" => suscripcion::get()];
         return response()->view('suscripcion.home', $data);
     }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create(): Response
+    public function create(Request $request): Response
     {
-        //
+        $newSus = new mainsuscripcion();
+        $newSus->ms_idEmpresa = $request->input('ms_idEmpresa');
+        $newSus->ms_Respaldo = $request->input('ms_Respaldo');
+        $newSus->ms_paseDia = $request->input('ms_paseDia');
+        $newSus->ms_fechaInicio = $request->input('ms_fechaInicio');
+        $newSus->ms_fechaFinal = $request->input('ms_fechaFinal');
+        $newSus->ms_costo = serialize(['costoTotal' => $request->input('ms_costo_total'), 'costoUnitario' => $request->input('ms_costo_indiviaul')]);
+        $newSus->ms_dataVehiculos = serialize([]);
+        $newSus->ms_estadoVigencia = true;
+        $res = $newSus->save();
+        if (!$res) {
+            return response(['estado' => true,], 500);
+        }
+        return response(['estado' => true,], 201);
     }
-
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(StoresuscripcionRequest $request): RedirectResponse
     {
         //

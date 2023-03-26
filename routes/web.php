@@ -34,6 +34,7 @@ Route::prefix('factura')->middleware('auth')->group(function () {
 
 Route::prefix('suscripcion')->middleware('auth')->group(function () {
     Route::get('/', [SuscripcionController::class, 'index']);
+    Route::post('create', [SuscripcionController::class, 'create']);
 });
 
 

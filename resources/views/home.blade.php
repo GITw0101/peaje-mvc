@@ -321,6 +321,9 @@
 
         </div>
     </div>
+    <script>
+        window.CSRF_TOKEN = '{{ csrf_token() }}';
+    </script>
     <!--end switcher-->
     <!-- Bootstrap JS -->
 
