@@ -15,15 +15,15 @@ return new class extends Migration
             $table->id();
             $table->timestamps();
 
-            $table->string('ms_Respaldo');
-            $table->integer('ms_paseDia');
-            $table->date('ms_fechaInicio');
-            $table->date('ms_fechaFinal');
-            $table->longText('ms_costo'); //['costoU'=>#,'costoT'=>#]
-            $table->boolean('ms_estadoVigencia');
+            $table->string('ss_Respaldo');
+            $table->integer('ss_paseDia');
+            $table->date('ss_fechaInicio');
+            $table->date('ss_fechaFinal');
+            $table->longText('ss_costo'); //['costoU'=>#,'costoT'=>#]
+            $table->boolean('ss_estadoVigencia');
 
-            $table->longText('ms_dataVehiculos');
-            $table->integer('ms_idEmpresa')->nullable();
+            $table->longText('ss_dataVehiculos');
+            $table->integer('ss_idEmpresa')->nullable();
 
             $table->boolean('ca_est')->nullable();
             $table->integer('ca_idUsu')->nullable();

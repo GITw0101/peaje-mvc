@@ -3,10 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\vehiculo;
-use App\Http\Requests\StorevehiculoRequest;
-use App\Http\Requests\UpdatevehiculoRequest;
-use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Http\RedirectResponse;
+use App\Http\Requests\UpdatevehiculoRequest;
 
 class VehiculoController extends Controller
 {
@@ -23,7 +23,6 @@ class VehiculoController extends Controller
      */
     public function create(): Response
     {
-        //
     }
 
     /**
@@ -37,9 +36,20 @@ class VehiculoController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(vehiculo $vehiculo): Response
+    public function query_searchVehiculo_1(Request $request): Response
     {
-        //
+
+        if ($request->input('tipo') == 1) {
+            $data = vehiculo::where('vehiculos.vh_Placa', 'iLike', '%' . $request->input('id') . '%')
+                ->join('codvehis as c', 'c.cv_idVehiculo', 'vehiculos.id')
+                ->get();
+        }
+
+
+        if ($data != null) {
+            return response(['mensaje' => true, 'data' => $data], 200);
+        }
+        return response(['mensaje' => false], 200);
     }
 
     /**

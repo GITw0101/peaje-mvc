@@ -60,20 +60,88 @@
     <!--end row-->
 </div>
 <div class="modal fade" id="md_newSusc" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-scrollable">
-        <div class="modal-content">
-            <div class="card border-top border-0 border-4 border-danger">
-                <div class="card-body p-5">
-                    <div class="card-title d-flex align-items-center">
-                        <div><i class="bx bxs-user me-1 font-22 text-danger"></i>
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content row">
+            <div class="row">
+                <div class=" col-md-6">
+                    <div class="card-body p-5">
+                        <div class="card-title d-flex align-items-center">
+                            <div><i class="bx bxs-user me-1 font-22 text-danger"></i>
+                            </div>
+                            <h5 class="mb-0 text-danger">Registrar Suscripción</h5>
                         </div>
-                        <h5 class="mb-0 text-danger">Registrar Suscripción</h5>
+                        <hr>
+                        <form class="row g-3" onsubmit="event.preventDefault(); formCreateSusc(this.id)"
+                            id="form_createSuscripcion">
+
+
+                            <div class="col-6">
+                                <label for="inputPhoneNo" class="form-label">Costo Total (expresado en
+                                    Bolivianos)</label>
+                                <div class="input-group"> <span class="input-group-text bg-transparent"><i
+                                            class='bx bx-money'></i></span>
+                                    <input type="number" class="form-control border-start-0" name="ms_costo_total"
+                                        id="ms_costo_total" placeholder="##" required />
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <label for="inputPhoneNo" class="form-label">Costo individual (expresado en
+                                    Bolivianos)</label>
+                                <div class="input-group"> <span class="input-group-text bg-transparent"><i
+                                            class='bx bx-money'></i></span>
+                                    <input type="number" class="form-control border-start-0" name="ms_costo_indiviaul"
+                                        id="ms_costo_indiviaul" placeholder="##" required />
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <label for="inputEmailAddress" class="form-label">Pase por dia</label>
+                                <div class="input-group"> <span class="input-group-text bg-transparent"><i
+                                            class='bx bx-sticker'></i></span>
+                                    <input type="number" class="form-control border-start-0" name="ms_paseDia"
+                                        id="ms_paseDia" placeholder="Email Address" required />
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <label for="inputEmailAddress" class="form-label"># Factura</label>
+                                <div class="input-group"> <span class="input-group-text bg-transparent"><i
+                                            class='bx bx-sticker'></i></span>
+                                    <input type="number" class="form-control border-start-0" name="ms_Respaldo"
+                                        id="ms_Respaldo" placeholder="F: ######" required />
+                                </div>
+                            </div>
+                            <br>
+                            <div class="col-12">
+                                <label for="inputChoosePassword" class="form-label">Fecha Inicio</label>
+                                <div class="input-group"> <span class="input-group-text bg-transparent"><i
+                                            class='bx bx-calendar'></i></span>
+                                    <input type="date" class="form-control border-start-0" name="ms_fechaInicio"
+                                        id="ms_fechaInicio" placeholder="Choose Password" required />
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label for="inputConfirmPassword" class="form-label">Fecha Final</label>
+                                <div class="input-group"> <span class="input-group-text bg-transparent"><i
+                                            class='bx bx-calendar'></i></span>
+                                    <input type="date" class="form-control border-start-0" name="ms_fechaFinal"
+                                        id="ms_fechaFinal" placeholder="Confirm Password" required />
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="gridCheck2">
+                                    <label class="form-check-label" for="gridCheck2">Vigente</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-danger px-5">Register</button>
+                            </div>
+                        </form>
                     </div>
-                    <hr>
-                    <form class="row g-3" onsubmit="event.preventDefault(); formCreateSusc(this.id)"
-                        id="form_createSuscripcion">
+                </div>
+                <div class=" col-md-6 card-body p-5">
+                    <form class=" row g-3">
                         <div class="col-md-12">
-                            <label for="inputLastName1" class="form-label">Empresa</label>
+                            <label for="inputLastName1" class="form-label">Listar vehiculos de empresa</label>
                             <div class="input-group"> <span class="input-group-text bg-transparent"><i
                                         class='bx bxs-business'></i></span>
                                 <select class="form form-control border-start-0" name="ms_idEmpresa" id="">
@@ -84,67 +152,54 @@
                                 </select>
                             </div>
                         </div>
-
-                        <div class="col-6">
-                            <label for="inputPhoneNo" class="form-label">Costo Total (expresado en Bolivianos)</label>
-                            <div class="input-group"> <span class="input-group-text bg-transparent"><i
-                                        class='bx bx-money'></i></span>
-                                <input type="number" class="form-control border-start-0" name="ms_costo_total" id="ms_costo_total"
-                                    placeholder="##" />
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <label for="inputPhoneNo" class="form-label">Costo individual (expresado en
-                                Bolivianos)</label>
-                            <div class="input-group"> <span class="input-group-text bg-transparent"><i
-                                        class='bx bx-money'></i></span>
-                                <input type="number" class="form-control border-start-0" name="ms_costo_indiviaul" id="ms_costo_indiviaul"
-                                    placeholder="##" />
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <label for="inputEmailAddress" class="form-label">Pase por dia</label>
-                            <div class="input-group"> <span class="input-group-text bg-transparent"><i
-                                        class='bx bx-sticker'></i></span>
-                                <input type="number" class="form-control border-start-0" name="ms_paseDia"
-                                    id="ms_paseDia" placeholder="Email Address" />
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <label for="inputEmailAddress" class="form-label"># Factura</label>
-                            <div class="input-group"> <span class="input-group-text bg-transparent"><i
-                                        class='bx bx-sticker'></i></span>
-                                <input type="number" class="form-control border-start-0" name="ms_Respaldo"
-                                    id="ms_Respaldo" placeholder="F: ######" />
-                            </div>
-                        </div>
-                        <br>
-                        <div class="col-12">
-                            <label for="inputChoosePassword" class="form-label">Fecha Inicio</label>
-                            <div class="input-group"> <span class="input-group-text bg-transparent"><i
-                                        class='bx bx-calendar'></i></span>
-                                <input type="date" class="form-control border-start-0" name="ms_fechaInicio"
-                                    id="ms_fechaInicio" placeholder="Choose Password" />
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            <label for="inputConfirmPassword" class="form-label">Fecha Final</label>
-                            <div class="input-group"> <span class="input-group-text bg-transparent"><i
-                                        class='bx bx-calendar'></i></span>
-                                <input type="date" class="form-control border-start-0" name="ms_fechaFinal"
-                                    id="ms_fechaFinal" placeholder="Confirm Password" />
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="gridCheck2">
-                                <label class="form-check-label" for="gridCheck2">Vigente</label>
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            <button type="submit" class="btn btn-danger px-5">Register</button>
+                        <div class="input-group mb-3">
+                            <input type="text" class="form-control" id="buscTextVehiculo" placeholder="Buscar Vehiculo | # de placa"
+                                aria-label="Buscar Vehiculo | # de placa" aria-describedby="button-addon2">
+                            <button class="btn btn-outline-secondary" type="button" id="button-addon2" onclick="searchVehiculo(document.querySelector('#buscTextVehiculo').value)"> <i
+                                    class=" fa fa-search"></i> Buscar...</button>
                         </div>
                     </form>
+                    <table class="table mb-0  table-hover">
+                        <thead>
+                            <tr>
+                                <th scope="col">PLACA</th>
+                                <th scope="col">CONDUCTOR</th>
+                                <th scope="col">EMPRESA</th>
+                                <th scope="col"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyListVehiculo_1">
+
+                            <tr>
+                                <th scope="row">---</th>
+                                <td>---</td>
+                                <td>---</td>
+                                <td>---</td>
+                            </tr>
+                           
+                        </tbody>
+                    </table>
+                    <hr>
+                    <p>Vehiculos Seleccionados</p>
+                    <table class="table mb-0  table-hover">
+                        <thead>
+                            <tr>
+                                <th scope="col">PLACA</th>
+                                <th scope="col">CONDUCTOR</th>
+                                <th scope="col">EMPRESA</th>
+                                <th scope="col"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableSelectVehiculo">
+
+                            <tr>
+                                <th scope="row">---</th>
+                                <td>---</td>
+                                <td>---</td>
+                                <td>---</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>

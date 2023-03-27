@@ -11,6 +11,7 @@ use Illuminate\Http\RedirectResponse;
 use App\Http\Requests\StoresuscripcionRequest;
 use App\Http\Requests\UpdatesuscripcionRequest;
 use App\Models\mainsuscripcion;
+use Psy\CodeCleaner\ReturnTypePass;
 
 class SuscripcionController extends Controller
 {
@@ -22,8 +23,11 @@ class SuscripcionController extends Controller
         $data = ["empresas" => empresa::orderBy('em_codigo', 'asc')->get(), "suscripcion" => suscripcion::get()];
         return response()->view('suscripcion.home', $data);
     }
-    public function create(Request $request): Response
+    public function create(Request $request)
     {
+        return $request;
+        return response(['estado' => $request->input('data'),], 201);
+
         $newSus = new mainsuscripcion();
         $newSus->ms_idEmpresa = $request->input('ms_idEmpresa');
         $newSus->ms_Respaldo = $request->input('ms_Respaldo');
