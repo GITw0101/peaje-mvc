@@ -36,8 +36,8 @@ Route::prefix('suscripcion')->middleware('auth')->group(function () {
     Route::get('/', [SuscripcionController::class, 'index']);
     Route::post('create', [SuscripcionController::class, 'create']);
 });
-Route::prefix('vehiculo')->middleware('auth')->group(
-    function () {
+Route::prefix('vehiculo')->middleware('auth')->group(function () {
+        Route::get('/', [VehiculoController::class, 'index']);
         Route::get('query_searchVehiculo_1', [VehiculoController::class, 'query_searchVehiculo_1']);
     }
 );

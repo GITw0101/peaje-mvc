@@ -15,9 +15,9 @@ return new class extends Migration
             $table->id();
             $table->timestamps();
 
-            $table->integer('cv_idVehiculo');
-            $table->integer('cv_idSuscripcion');
-            $table->integer('cv_codigo');
+            $table->integer('cv_idVehiculo')->nullable();
+            $table->integer('cv_idSuscripcion')->nullable();
+            $table->integer('cv_codigo')->nullable();
 
             $table->boolean('ca_est')->nullable();
             $table->integer('ca_idUsu')->nullable();

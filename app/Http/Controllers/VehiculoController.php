@@ -15,7 +15,8 @@ class VehiculoController extends Controller
      */
     public function index(): Response
     {
-        return response()->view('')->header('Content-Typo', 'json');
+        $list = vehiculo::get();
+        return response()->view('vehiculo.home',['lista'=>$list])->header('Content-Typo', 'json');
     }
 
     /**

@@ -126,14 +126,14 @@
                                         id="ms_fechaFinal" placeholder="Confirm Password" required />
                                 </div>
                             </div>
-                            <div class="col-12">
+                            {{-- <div class="col-12">
                                 <div class="form-check">
                                     <input class="form-check-input" type="checkbox" id="gridCheck2">
                                     <label class="form-check-label" for="gridCheck2">Vigente</label>
                                 </div>
-                            </div>
+                            </div> --}}
                             <div class="col-12">
-                                <button type="submit" class="btn btn-danger px-5">Register</button>
+                                <button type="submit" class="btn btn-danger px-5">Registrar</button>
                             </div>
                         </form>
                     </div>

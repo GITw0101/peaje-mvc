@@ -24,6 +24,7 @@
     <link href="{{ asset('plugins/simplebar/css/simplebar.css') }}" rel="stylesheet" />
     <link href="{{ asset('plugins/perfect-scrollbar/css/perfect-scrollbar.css') }}" rel="stylesheet" />
     <link href="{{ asset('plugins/metismenu/css/metisMenu.min.css') }}" rel="stylesheet" />
+    <link href="{{ asset('plugins/datatable/css/dataTables.bootstrap5.min.css') }}" rel="stylesheet" />
     <!-- loader-->
     <link href="{{ asset('css/pace.min.css') }}" rel="stylesheet" />
     <script src="{{ asset('js/pace.min.js') }}"></script>
@@ -84,6 +85,13 @@
                         <div class="parent-icon"><i class="bx bx-diamond"></i>
                         </div>
                         <div class="menu-title">Inicio</div>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="menuInicio('vehiculos')">
+                        <div class="parent-icon"><i class="bx bx-diamond"></i>
+                        </div>
+                        <div class="menu-title">Vehiculos</div>
                     </a>
                 </li>
                 <li>
@@ -337,6 +345,25 @@
     <script src="plugins/notifications/js/lobibox.min.js"></script>
     <script src="plugins/notifications/js/notifications.min.js"></script>
     <script src="plugins/notifications/js/notification-custom-script.js"></script>
+    <script src="plugins/datatable/js/jquery.dataTables.min.js"></script>
+    <script src="plugins/datatable/js/dataTables.bootstrap5.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('#example').DataTable();
+        });
+    </script>
+
+    <script>
+        $(document).ready(function() {
+            var table = $('#example2').DataTable({
+                lengthChange: false,
+                buttons: ['copy', 'excel', 'pdf', 'print']
+            });
+
+            table.buttons().container()
+                .appendTo('#example2_wrapper .col-md-6:eq(0)');
+        });
+    </script>
     <!--app JS-->
     <script src="{{ asset('js/app.js') }}"></script>
     <script src="{{ asset('Sys/js/funInit.js') }}"></script>

@@ -9,6 +9,9 @@ menuInicio = (menu) => {
         case 'suscripcion':
             url = 'suscripcion'
             break;
+        case 'vehiculos':
+            url = 'vehiculo'
+            break;
         case value:
             break;
         default:
@@ -21,7 +24,7 @@ menuInicio = (menu) => {
             $('#pag-content').html(data);
         })
 }
-notif = (tipo, texto) => {
+let notif = (tipo, texto) => {
     switch (tipo) {
         case 1:
             tipo = 'default'

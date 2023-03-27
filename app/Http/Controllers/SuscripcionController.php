@@ -10,7 +10,9 @@ use Illuminate\Http\Response;
 use Illuminate\Http\RedirectResponse;
 use App\Http\Requests\StoresuscripcionRequest;
 use App\Http\Requests\UpdatesuscripcionRequest;
+use App\Models\codvehi;
 use App\Models\mainsuscripcion;
+use Illuminate\Support\Facades\Auth;
 use Psy\CodeCleaner\ReturnTypePass;
 
 class SuscripcionController extends Controller
@@ -25,19 +27,44 @@ class SuscripcionController extends Controller
     }
     public function create(Request $request)
     {
-        return $request;
-        return response(['estado' => $request->input('data'),], 201);
 
-        $newSus = new mainsuscripcion();
-        $newSus->ms_idEmpresa = $request->input('ms_idEmpresa');
-        $newSus->ms_Respaldo = $request->input('ms_Respaldo');
-        $newSus->ms_paseDia = $request->input('ms_paseDia');
-        $newSus->ms_fechaInicio = $request->input('ms_fechaInicio');
-        $newSus->ms_fechaFinal = $request->input('ms_fechaFinal');
-        $newSus->ms_costo = serialize(['costoTotal' => $request->input('ms_costo_total'), 'costoUnitario' => $request->input('ms_costo_indiviaul')]);
-        $newSus->ms_dataVehiculos = serialize([]);
-        $newSus->ms_estadoVigencia = true;
+        $newSus = new suscripcion();
+        $newSus->ss_Respaldo = $request->input('ms_Respaldo');
+        $newSus->ss_paseDia = $request->input('ms_paseDia');
+        $newSus->ss_fechaInicio = $request->input('ms_fechaInicio');
+        $newSus->ss_fechaFinal = $request->input('ms_fechaFinal');
+        $newSus->ss_costo = serialize(['costoU' => $request->input('ms_costo_indiviaul'), 'costoT' => $request->input('ms_costo_total')]);
+        $newSus->ss_estadoVigencia = 1;
+        $newSus->ss_dataVehiculos = serialize($request->input('dataVehiculos'));
+        $newSus->ss_idEmpresa = null;
+        $newSus->ca_est = 1;
+        $newSus->ca_idUsu = Auth::user()->id;
+        $newSus->ca_tipo = 'create';
         $res = $newSus->save();
+
+        $listaV = [];
+        // $listaV = gettype($request->input('dataVehiculos'));
+        if ($res) {
+            foreach ($request->input('dataVehiculos') as $key => $value) {
+                array_push($listaV, $value['id']);
+            }
+        }
+        $actualizandoCodVehiculo = codvehi::whereIn('cv_idVehiculo', $listaV)->update([
+            'cv_idSuscripcion' => $newSus->id,
+        ]);
+
+
+        return response([
+            'resul' => true,
+        ], 201);
+
+
+
+
+
+
+
+
         if (!$res) {
             return response(['estado' => true,], 500);
         }
