@@ -1,12 +1,15 @@
 <?php
 
 namespace App\Http\Controllers;
+//lser jet pro 400 m401dne 182
 
 use App\Models\vehiculo;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Http\RedirectResponse;
 use App\Http\Requests\UpdatevehiculoRequest;
+use DataTables as datatables;
+
 
 class VehiculoController extends Controller
 {
@@ -16,7 +19,7 @@ class VehiculoController extends Controller
     public function index(): Response
     {
         $list = vehiculo::get();
-        return response()->view('vehiculo.home',['lista'=>$list])->header('Content-Typo', 'json');
+        return response()->view('vehiculo.home', ['lista' => $list])->header('Content-Typo', 'json');
     }
 
     /**
@@ -56,9 +59,10 @@ class VehiculoController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(vehiculo $vehiculo): Response
+    public function query_list_1()
     {
-        //
+        $vehiculo= vehiculo::get();
+        return datatables()->of($vehiculo)->toJson();
     }
 
     /**
