@@ -8,8 +8,9 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Http\RedirectResponse;
 use App\Http\Requests\UpdatevehiculoRequest;
+use App\Models\codvehi;
 use DataTables as datatables;
-
+use Illuminate\Support\Facades\Auth;
 
 class VehiculoController extends Controller
 {
@@ -19,6 +20,7 @@ class VehiculoController extends Controller
     public function index(): Response
     {
         $list = vehiculo::get();
+
         return response()->view('vehiculo.home', ['lista' => $list])->header('Content-Typo', 'json');
     }
 
@@ -61,16 +63,42 @@ class VehiculoController extends Controller
      */
     public function query_list_1()
     {
-        $vehiculo= vehiculo::get();
+        $vehiculo = vehiculo::get();
         return datatables()->of($vehiculo)->toJson();
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdatevehiculoRequest $request, vehiculo $vehiculo): RedirectResponse
+    public function query_update(Request $request): Response
     {
-        //
+        $upve = vehiculo::find($request->input('id'));
+        $upve->vh_Propietario = $request->input('vh_Propietario');
+        $upve->vh_Empresa = $request->input('vh_Empresa');
+        $upve->vh_Placa = $request->input('vh_Placa');
+        $upve->vh_Color = $request->input('vh_Color');
+        $upve->vh_Tipo = $request->input('vh_Tipo');
+        $upve->vh_Marca = $request->input('vh_Marca');
+        $upve->vh_Modelo = $request->input('vh_Modelo');
+        $upve->ca_idUsu = Auth::user()->id;
+        $upve->ca_tipo = 'update';
+        $res = $upve->save();
+
+        $cod = codvehi::where('cv_idVehiculo', $upve->id)->first();
+        if ($cod != null) {
+            codvehi::where('cv_idVehiculo', $upve->id)->update(['cv_codigo' => $request->input('cv_codigo')]);
+        } else {
+            $newcod = new codvehi();
+            $newcod->cv_idVehiculo = $upve->id;
+            $newcod->cv_idSuscripcion = 0;
+            $newcod->cv_codigo = $request->input('cv_codigo');
+            $newcod->save();
+        }
+
+        $data = ($res) ? ['estado' => true, 'mensaje' => 'Datos Actualizados'] : ['estado' => false, 'mensaje' => 'error'];
+
+
+        return response($data, 201);
     }
 
     /**

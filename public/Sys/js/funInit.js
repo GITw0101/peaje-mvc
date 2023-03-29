@@ -24,7 +24,7 @@ menuInicio = (menu) => {
             $('#pag-content').html(data);
         })
 }
-notif = (tipo, texto) => {
+function notif(tipo, texto) {
     switch (tipo) {
         case 1:
             tipo = 'default'
