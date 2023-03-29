@@ -1,7 +1,7 @@
 menuInicio = (menu) => {
     switch (menu) {
         case 'inicio':
-            url = 'home'
+            url = 'pagHome'
             break;
         case 'peaje':
             url = 'peaje'

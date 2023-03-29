@@ -23,6 +23,7 @@ Route::post('login', [LoginController::class, 'Login'])->middleware('guest');
 Route::post('logout', [LoginController::class, 'logout'])->name('logout')->middleware('auth');
 
 Route::view('home', 'home')->middleware('auth');
+Route::view('pagHome', 'pagHome')->middleware('auth');
 Route::prefix('peaje')->group(function () {
     Route::get('', [TarifaController::class, 'viewHome']);
     Route::get('query_showVehi_1', [TarifaController::class, 'query_showVehi_1']);
@@ -30,13 +31,17 @@ Route::prefix('peaje')->group(function () {
 
 Route::prefix('factura')->middleware('auth')->group(function () {
     Route::get('emitir', [FacturacionController::class, 'emicionFac']);
+    Route::get('showPdf', [FacturacionController::class, 'showPdf']);
 });
 
 Route::prefix('suscripcion')->middleware('auth')->group(function () {
     Route::get('/', [SuscripcionController::class, 'index']);
     Route::post('create', [SuscripcionController::class, 'create']);
+    Route::get('query_list_1', [SuscripcionController::class, 'query_list_1']);
 });
-Route::prefix('vehiculo')->middleware('auth')->group(function () {
+
+Route::prefix('vehiculo')->middleware('auth')->group(
+    function () {
         Route::get('/', [VehiculoController::class, 'index']);
         Route::get('query_list_1', [VehiculoController::class, 'query_list_1']);
         Route::get('query_searchVehiculo_1', [VehiculoController::class, 'query_searchVehiculo_1']);

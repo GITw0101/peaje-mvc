@@ -17,8 +17,8 @@ return new class extends Migration
 
             $table->integer('se_idVehiculo')->nullable();
             $table->integer('se_idSusc')->nullable();
-            $table->dateTime('se_ingreso')->nullable();
-            $table->dateTime('se_salida')->nullable();
+            // $table->dateTime('se_ingreso')->nullable();
+            // $table->dateTime('se_salida')->nullable();
 
             $table->boolean('ca_est')->nullable();
             $table->integer('ca_idUsu')->nullable();

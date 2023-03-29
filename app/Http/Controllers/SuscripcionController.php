@@ -70,40 +70,11 @@ class SuscripcionController extends Controller
         }
         return response(['estado' => true,], 201);
     }
-    public function store(StoresuscripcionRequest $request): RedirectResponse
-    {
-        //
-    }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(suscripcion $suscripcion): Response
+    public function query_list_1()
     {
-        //
+        $listSusc = suscripcion::get();
+        return datatables()->of($listSusc)->toJson();
     }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(suscripcion $suscripcion): Response
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdatesuscripcionRequest $request, suscripcion $suscripcion): RedirectResponse
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(suscripcion $suscripcion): RedirectResponse
-    {
-        //
-    }
+    
 }
