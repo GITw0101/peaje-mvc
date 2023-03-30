@@ -78,7 +78,7 @@ formCreateSusc = (id) => {
     data = {
         ms_Respaldo: document.querySelector('#ms_Respaldo').value,
         ms_costo_total: document.querySelector('#ms_costo_total').value,
-        ms_costo_indiviaul: document.querySelector('#ms_costo_indiviaul').value,
+        // ms_costo_indiviaul: document.querySelector('#ms_costo_indiviaul').value,
         ms_paseDia: document.querySelector('#ms_paseDia').value,
         ms_fechaInicio: document.querySelector('#ms_fechaInicio').value,
         ms_fechaFinal: document.querySelector('#ms_fechaFinal').value,
@@ -104,6 +104,7 @@ formCreateSusc = (id) => {
                 lista_2_selecVehi = []
                 $('#md_newSusc').modal('hide');
                 notif(3, "Suscripcion registrada!")
+                table.ajax.reload();
             }
             if (data.resul == false) {
                 notif(5, "Error!. ")
@@ -114,3 +115,96 @@ formCreateSusc = (id) => {
 showList_1 = () => {
     console.log('mostrar lista');
 }
+
+
+// todo --- FUNCIONES DE DATABLE---START
+table = $('#tablaSuscripcion').DataTable({
+    ajax: "suscripcion/query_list_1",
+    lengthChange: true,
+    dom: 'lBfrtip',
+    buttons: [{
+        extend: 'excelHtml5',
+        text: `<i class="bx bx-file"></i>`,
+        titleAttr: 'Exportar a Excel',
+        className: 'btn-dark btn-sm',
+        exportOptions: {
+            columns: [0, 1, 2, 3,]
+        }
+    },
+    {
+        extend: 'pdfHtml5',
+        text: '<i class=" bx bxs-file-pdf"></i> ',
+        titleAttr: 'Exportar a PDF',
+        className: 'btn-dark btn-sm',
+        exportOptions: {
+            columns: [0, 1, 2, 3,]
+        }
+    },
+    {
+        extend: 'print',
+        text: '<i class="bx bx-printer"></i>',
+        titleAttr: 'Imprimir',
+        className: 'btn-dark btn-sm',
+        exportOptions: {
+            columns: [0, 1, 2, 3,]
+        }
+    },
+    ],
+    language: idioma_espanol,
+    columns: [
+        {
+            "render": function (d, t, f, m) {
+                return ttbody =
+                    '# Cod: ' + f.id
+            }
+        },
+        {
+            "render": function (data, type, full, meta) {
+                return ttbody =
+                    'Inicio: ' + full.date_1 + '<br/> ' +
+                    'Final: ' + full.date_2 + '<br/> '
+
+            }
+        },
+        {
+            "render": function (data, type, full, meta) {
+                return ttbody =
+                    'Bs.-' + full.ss_costo
+            },
+        },
+        {
+            data: 'ss_paseDia',
+        },
+        {
+            "render": function (d, t, f, m) {
+                return ttbody =
+                    '# Factura: ' + f.ss_Respaldo
+            }
+        },
+        {
+            "render": function (d, t, f, m) {
+                if (f.ss_estadoVigencia) {
+                    return ttbody = `<span class="badge bg-primary"><i class='bx bx-like align-middle'></i> </span>`
+
+                } else {
+                    return ttbody = `<span class="badge bg-danger"><i class='bx bx-bell align-middle'></i></span>`
+                }
+            }
+        },
+        {
+            "defaultContent":
+                `<div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
+            <button type="button" class="editar btn btn-dark"><i class="bx bx-edit"></i>
+            </button>
+            <button type="button" class="btn btn-dark"><i class="bx bx-table"></i>
+            </button>
+        </div>`
+        },
+
+    ],
+});
+
+table.buttons().container()
+    .appendTo('#example2_wrapper .col-md-6:eq(0)');
+showData("#tablaSuscripcion", table)
+// todo --- FUNCIONES DE DATABLE---END

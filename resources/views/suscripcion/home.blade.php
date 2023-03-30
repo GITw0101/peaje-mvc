@@ -23,34 +23,19 @@
             <hr />
             <div class="card">
                 <div class="card-body">
-                    <table class="table mb-0  table-hover">
+                    <table class="table mb-0  table-hover" id="tablaSuscripcion">
                         <thead>
                             <tr>
-                                <th scope="col">#</th>
-                                <th scope="col">First</th>
-                                <th scope="col">Last</th>
-                                <th scope="col">Handle</th>
+                                <th scope="col">Codigo</th>
+                                <th scope="col">Duracion</th>
+                                <th scope="col">Costo</th>
+                                <th scope="col">Pase por Dia</th>
+                                <th scope="col">Respaldo</th>
+                                <th scope="col">Estado</th>
+                                <th scope="col">---</th> 
                             </tr>
                         </thead>
                         <tbody>
-
-                            <tr>
-                                <th scope="row">1</th>
-                                <td>Mark</td>
-                                <td>Otto</td>
-                                <td>@mdo</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">2</th>
-                                <td>Jacob</td>
-                                <td>Thornton</td>
-                                <td>@fat</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">3</th>
-                                <td colspan="2">Larry the Bird</td>
-                                <td>@twitter</td>
-                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -85,13 +70,6 @@
                                 </div>
                             </div>
                             <div class="col-6">
-                                <label for="inputPhoneNo" class="form-label">Costo individual (expresado en
-                                    Bolivianos)</label>
-                                <div class="input-group"> <span class="input-group-text bg-transparent"><i
-                                            class='bx bx-money'></i></span>
-                                    <input type="number" class="form-control border-start-0" name="ms_costo_indiviaul"
-                                        id="ms_costo_indiviaul" placeholder="##" required />
-                                </div>
                             </div>
                             <div class="col-6">
                                 <label for="inputEmailAddress" class="form-label">Pase por dia</label>
@@ -153,9 +131,11 @@
                             </div>
                         </div>
                         <div class="input-group mb-3">
-                            <input type="text" class="form-control" id="buscTextVehiculo" placeholder="Buscar Vehiculo | # de placa"
-                                aria-label="Buscar Vehiculo | # de placa" aria-describedby="button-addon2">
-                            <button class="btn btn-outline-secondary" type="button" id="button-addon2" onclick="searchVehiculo(document.querySelector('#buscTextVehiculo').value)"> <i
+                            <input type="text" class="form-control" id="buscTextVehiculo"
+                                placeholder="Buscar Vehiculo | # de placa" aria-label="Buscar Vehiculo | # de placa"
+                                aria-describedby="button-addon2">
+                            <button class="btn btn-outline-secondary" type="button" id="button-addon2"
+                                onclick="searchVehiculo(document.querySelector('#buscTextVehiculo').value)"> <i
                                     class=" fa fa-search"></i> Buscar...</button>
                         </div>
                     </form>
@@ -176,7 +156,7 @@
                                 <td>---</td>
                                 <td>---</td>
                             </tr>
-                           
+
                         </tbody>
                     </table>
                     <hr>

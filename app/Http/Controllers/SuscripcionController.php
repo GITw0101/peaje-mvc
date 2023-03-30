@@ -12,6 +12,7 @@ use App\Http\Requests\StoresuscripcionRequest;
 use App\Http\Requests\UpdatesuscripcionRequest;
 use App\Models\codvehi;
 use App\Models\mainsuscripcion;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Psy\CodeCleaner\ReturnTypePass;
 
@@ -33,7 +34,8 @@ class SuscripcionController extends Controller
         $newSus->ss_paseDia = $request->input('ms_paseDia');
         $newSus->ss_fechaInicio = $request->input('ms_fechaInicio');
         $newSus->ss_fechaFinal = $request->input('ms_fechaFinal');
-        $newSus->ss_costo = serialize(['costoU' => $request->input('ms_costo_indiviaul'), 'costoT' => $request->input('ms_costo_total')]);
+        // $newSus->ss_costo = serialize(['costoU' => $request->input('ms_costo_indiviaul'), 'costoT' => $request->input('ms_costo_total')]);
+        $newSus->ss_costo = $request->input('ms_costo_total');
         $newSus->ss_estadoVigencia = 1;
         $newSus->ss_dataVehiculos = serialize($request->input('dataVehiculos'));
         $newSus->ss_idEmpresa = null;
@@ -73,8 +75,12 @@ class SuscripcionController extends Controller
 
     public function query_list_1()
     {
-        $listSusc = suscripcion::get();
+        $listSusc = suscripcion::orderBy('id','asc')->get();
+        foreach ($listSusc as $key => $value) {
+            $listSusc[$key]['date_1'] = Carbon::parse($value->ss_fechaInicio)->format('d-m-Y');
+            $listSusc[$key]['date_2'] = Carbon::parse($value->ss_fechaFinal)->format('d-m-Y');
+        }
+
         return datatables()->of($listSusc)->toJson();
     }
-    
 }
