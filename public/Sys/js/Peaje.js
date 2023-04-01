@@ -97,7 +97,7 @@ function entFac_1(data) {
     urlFactura = 'http://10.12.100.117/factura/showPdf/' + data['factura']
     // console.log(data.factura);
 
-    $('#visualizadorPDf').attr('src', 'http://10.12.100.117/factura/showPdf/' + data['factura']);
+    $('#visualizadorPDf').attr('src', 'http://192.168.3.12:85/factura/showPdf/' + data['factura']);
 
     $('#md_viewFact').modal('show');
 
