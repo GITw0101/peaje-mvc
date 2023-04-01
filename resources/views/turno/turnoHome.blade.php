@@ -34,7 +34,7 @@
                         <div class="col-sm-12">
                             <div class="card">
                                 <div class="card-body">
-                                    <h5 class="d-flex align-items-center mb-3">Resumen de Eventos</h5>
+                                    <h5 class="d-flex align-items-center mb-3">Resumen Turno Actual</h5>
                                     <p>Facturas Vehiculos: Cantidad: {{ $datos['Tv'] }}, Monto Bs.- {{ $datos['Bv'] }}
                                     </p>
                                     <div class="progress mb-3" style="height: 5px">
@@ -55,6 +55,30 @@
                             </div>
                         </div>
                     </div>
+                    <div class="row">
+                        <div class="col-xl-12 mx-auto">
+                            <h6 class="mb-0 text-uppercase">RESUMEN DE CIERRE DE TURNOS</h6>
+                            <hr />
+                            <div class="card">
+                                <div class="card-body">
+                                    <table class="table mb-0" id="example4" width="100%">
+                                        <thead class="table-dark">
+                                            <tr>
+                                                <th scope="col">FECHA</th>
+                                                <th scope="col">PRIMERA FACTURA</th>
+                                                <th scope="col">ULTIMA FACTURA</th>
+                                                <th scope="col">ESPECIFICO</th>
+                                                <th scope="col">TOTAL BS.-</th>
+
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -62,6 +86,7 @@
 </div>
 <script>
     function cierreTurno() {
+
         fetch('turno/cierreTurno')
             .then((response) => response.json())
             .then((data) => {
@@ -70,4 +95,62 @@
             })
             .catch((error) => console.error(error))
     }
+
+    table = $('#example4').DataTable({
+        ajax: "turno/listaTurnos",
+        lengthChange: true,
+        dom: 'lBfrtip',
+        buttons: [{
+                extend: 'excelHtml5',
+                text: `<i class="bx bx-file"></i>`,
+                titleAttr: 'Exportar a Excel',
+                className: 'btn-dark btn-sm',
+                exportOptions: {
+                    columns: [0, 1, 2, ]
+                }
+            },
+            {
+                extend: 'pdfHtml5',
+                text: '<i class=" bx bxs-file-pdf"></i> ',
+                titleAttr: 'Exportar a PDF',
+                className: 'btn-dark btn-sm',
+                exportOptions: {
+                    columns: [0, 1, 2, 3]
+                }
+            },
+            {
+                extend: 'print',
+                text: '<i class="bx bx-printer"></i>',
+                titleAttr: 'Imprimir',
+                className: 'btn-dark btn-sm',
+                exportOptions: {
+                    columns: [0, 1, 2, ]
+                }
+            },
+        ],
+        language: idioma_espanol,
+        columns: [{
+                data: 'HORA'
+            },
+            {
+                data: 't_idFacturaIncio'
+            },
+            {
+                data: 't_idFinal'
+            },
+            {
+                "render": function(data, type, full, meta) {
+                    return ttbody =
+                        'VEHICULOS:' + full.t_data_1.vehiculo + '<br/> '+
+                        'MOTOS: ' + full.t_data_1.moto + '<br/> '
+                }
+            },
+            {
+                "render": function(data, type, full, meta) {
+                    return ttbody =
+                        'Total BS.- ' + full.t_Total + '<br/> '
+                }
+            },
+        ],
+    });
 </script>

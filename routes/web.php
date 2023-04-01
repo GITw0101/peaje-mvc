@@ -53,6 +53,8 @@ Route::prefix('turno')->middleware('auth')->group(
     function () {
         Route::get('/',[TurnoController::class,'index']);
         Route::get('cierreTurno',[TurnoController::class,'cierreTurno']);
+        Route::get('listaTurnos',[TurnoController::class,'listaTurnos']);
+
     }
 );
 
