@@ -10,6 +10,7 @@ use Illuminate\Http\Response;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
 use stdClass;
 
 class FacturacionController extends Controller
@@ -32,10 +33,10 @@ class FacturacionController extends Controller
             "nitEmisor" => "419945029",
             "sucursalEmisor" => 4,
             "puntoVentaEmisor" => null,
-            "codigoIntegracion" => "1025000001832577",
+            "codigoIntegracion" => Str::uuid()->toString(),
             "codigoCliente" => "N/A",
             "celularCliente" => null,
-            "emailCliente" => "vlopez@mc4.com.boo",
+            "emailCliente" => null,
             "atributosAdicionalesGeneral" => []
         ];
         $cabecera = [

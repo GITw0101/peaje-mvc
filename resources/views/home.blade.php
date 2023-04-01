@@ -228,8 +228,8 @@
                                 alt="user avatar">
 
                             <div class="user-info ps-3">
-                                <p class="user-name mb-0">Usuario</p>
-                                <p class="designattion mb-0">Rol</p>
+                            <p class="user-name mb-0">{{Auth::user()->CodUser}}</p>
+                                <p class="designattion mb-0">{{Auth::user()->name}}</p>
                             </div>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end">
