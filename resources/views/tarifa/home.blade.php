@@ -49,7 +49,7 @@
                 </div>
             </div>
             <h6 class="mb-0 text-uppercase">Informacion Vehiculas</h6>
-            <input type="text" class=" form-control form-control-sm" onkeyup="SearchVeiculo(event,this.value)">
+            <input type="number" class=" form-control form-control-sm" onkeyup="SearchVeiculo(event,this.value)" id="inp_searchVehiculo">
             <hr />
             <div class="row">
 
@@ -127,7 +127,7 @@
                                 </div>
                             </div>
                         </div>
-                        <button class=" btn btn-block btn-facebook" data-bs-toggle="modal" data-bs-target="#md_viewFact"
+                        <button class=" btn btn-block btn-facebook" 
                             onclick="btn_emFac('A')" accesskey="Q">Imprimir ( Alt + Q)</button>
                     </div>
                 </div>
@@ -144,8 +144,7 @@
                                 </div>
                             </div>
                         </div>
-                        <button class=" btn btn-block btn-facebook" data-bs-toggle="modal"
-                            data-bs-target="#md_viewFact" onclick="btn_emFac('B')" accesskey="W">Imprimir ( Alt +
+                        <button class=" btn btn-block btn-facebook"  onclick="btn_emFac('B')" accesskey="W">Imprimir ( Alt +
                             W)</button>
                     </div>
                 </div>
@@ -162,7 +161,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body" id="viewSrcPdf_fact1">
-                <p>Erro... recargue el sistema.!</p>
+                <iframe id="visualizadorPDf" src="" style="width:100%;height:700px;"></iframe>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>

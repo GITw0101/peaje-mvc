@@ -12,6 +12,9 @@ menuInicio = (menu) => {
         case 'vehiculos':
             url = 'vehiculo'
             break;
+        case 'turno':
+            url = 'turno'
+            break;
         case value:
             break;
         default:

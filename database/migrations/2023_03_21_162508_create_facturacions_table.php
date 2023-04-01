@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('fc_mensaje')->nullable();
             $table->string('fc_urlDoc')->nullable();
             $table->integer('fc_idDoc')->nullable();
-            $table->integer('fc_leyenda')->nullable();
+            $table->longText('fc_leyenda')->nullable();
             $table->integer('fc_tipoEmision')->nullable();
             $table->string('fc_tipoEmiDesc')->nullable();
             $table->string('fc_cuf')->nullable();

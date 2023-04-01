@@ -17,7 +17,7 @@ return new class extends Migration
 
             $table->integer('cv_idVehiculo')->nullable();
             $table->integer('cv_idSuscripcion')->nullable();
-            $table->integer('cv_codigo')->nullable();
+            $table->string('cv_codigo')->nullable();
 
             $table->boolean('ca_est')->nullable();
             $table->integer('ca_idUsu')->nullable();

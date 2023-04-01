@@ -51,6 +51,10 @@ class SuscripcionController extends Controller
                 array_push($listaV, $value['id']);
             }
         }
+
+        
+
+
         $actualizandoCodVehiculo = codvehi::whereIn('cv_idVehiculo', $listaV)->update([
             'cv_idSuscripcion' => $newSus->id,
         ]);

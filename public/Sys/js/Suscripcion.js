@@ -205,6 +205,6 @@ table = $('#tablaSuscripcion').DataTable({
 });
 
 table.buttons().container()
-    .appendTo('#example2_wrapper .col-md-6:eq(0)');
+    .appendTo('#tablaSuscripcion_wrapper .col-md-6:eq(0)');
 showData("#tablaSuscripcion", table)
 // todo --- FUNCIONES DE DATABLE---END

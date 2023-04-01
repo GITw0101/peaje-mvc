@@ -1,3 +1,3 @@
 <div class="page-content">
-    <h1>HOLA MUINDO</h1>
+    <h1 style="text-align: center">SISTEMA DE PEAJE - NAABOL</h1>
 </div>

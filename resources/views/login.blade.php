@@ -31,10 +31,10 @@
                     <form id="formLogin" onsubmit="event.preventDefault();Login()">
                         <div class="p-4 rounded  border">
                             <div class="text-center">
-                                <img src="{{ asset('images/icons/forgot-2.png') }}"
+                                <img src="{{ asset('images/icons/LOGO_NAABOL_2.png') }}"
                                     width="120" alt="" />
                             </div>
-                            <h4 class="mt-5 font-weight-bold">SONNER | PEAJE</h4>
+                            <h4 class="mt-5 font-weight-bold" style="text-align: center"> PEAJE </h4>
                             <div class="my-4">
                                 <label class="form-label">Usuario | Contraseña</label>
                                 <input name="CodUser" type="text" class="form-control form-control-lg"

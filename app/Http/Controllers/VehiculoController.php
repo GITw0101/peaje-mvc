@@ -64,13 +64,17 @@ class VehiculoController extends Controller
     public function query_list_1()
     {
         $vehiculo = vehiculo::get();
+
+        foreach ($vehiculo as $key => $value) {
+            $vehiculo[$key]['cv_codigo'] = codvehi::where('cv_idVehiculo', $value->id)->value('cv_codigo');
+        }
         return datatables()->of($vehiculo)->toJson();
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function query_update(Request $request): Response
+    public function query_update(Request $request)
     {
         $upve = vehiculo::find($request->input('id'));
         $upve->vh_Propietario = $request->input('vh_Propietario');
@@ -84,20 +88,26 @@ class VehiculoController extends Controller
         $upve->ca_tipo = 'update';
         $res = $upve->save();
 
-        $cod = codvehi::where('cv_idVehiculo', $upve->id)->first();
-        if ($cod != null) {
-            codvehi::where('cv_idVehiculo', $upve->id)->update(['cv_codigo' => $request->input('cv_codigo')]);
-        } else {
+        $existencia = codvehi::where('cv_idVehiculo', $upve->id)->first();
+        $codBusqueda = codvehi::where('cv_codigo', $request->input('cv_codigo'))->first();
+
+        if ($existencia == null && $codBusqueda == null) {
             $newcod = new codvehi();
             $newcod->cv_idVehiculo = $upve->id;
             $newcod->cv_idSuscripcion = 0;
             $newcod->cv_codigo = $request->input('cv_codigo');
             $newcod->save();
+            $data = ($res) ? ['estado' => true, 'mensaje' => 'Datos Actualizados'] : ['estado' => false, 'mensaje' => 'error'];
+            return response($data, 201);
         }
 
-        $data = ($res) ? ['estado' => true, 'mensaje' => 'Datos Actualizados'] : ['estado' => false, 'mensaje' => 'error'];
-
-
+        if ($codBusqueda == null) {
+            # code...
+            $res = codvehi::where('cv_idVehiculo', $upve->id)->update(['cv_codigo' => $request->input('cv_codigo')]);
+            $data = ($res) ? ['estado' => true, 'mensaje' => 'Codigo Actualizado'] : ['estado' => false, 'mensaje' => 'error'];
+            return response($data, 201);
+        }
+        $data =  ['estado' => false, 'mensaje' => 'Error!. Codigo duplicado'];
         return response($data, 201);
     }
 

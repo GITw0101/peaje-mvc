@@ -4,6 +4,7 @@ use App\Http\Controllers\FacturacionController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\SuscripcionController;
 use App\Http\Controllers\TarifaController;
+use App\Http\Controllers\TurnoController;
 use App\Http\Controllers\VehiculoController;
 use Illuminate\Support\Facades\Route;
 
@@ -18,20 +19,20 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::view('/', 'login')->name('login')->middleware('guest');
+Route::view('/', 'login')->middleware('guest')->name('login');
 Route::post('login', [LoginController::class, 'Login'])->middleware('guest');
 Route::post('logout', [LoginController::class, 'logout'])->name('logout')->middleware('auth');
 
 Route::view('home', 'home')->middleware('auth');
 Route::view('pagHome', 'pagHome')->middleware('auth');
-Route::prefix('peaje')->group(function () {
+Route::prefix('peaje')->middleware('auth')->group(function () {
     Route::get('', [TarifaController::class, 'viewHome']);
     Route::get('query_showVehi_1', [TarifaController::class, 'query_showVehi_1']);
 });
 
 Route::prefix('factura')->middleware('auth')->group(function () {
-    Route::get('emitir', [FacturacionController::class, 'emicionFac']);
-    Route::get('showPdf', [FacturacionController::class, 'showPdf']);
+    Route::get('emitir/{tipo}', [FacturacionController::class, 'emicionFac']);
+    Route::get('showPdf/{pdf}', [FacturacionController::class, 'showPdf']);
 });
 
 Route::prefix('suscripcion')->middleware('auth')->group(function () {
@@ -48,13 +49,12 @@ Route::prefix('vehiculo')->middleware('auth')->group(
         Route::post('query_update', [VehiculoController::class, 'query_update']);
     }
 );
+Route::prefix('turno')->middleware('auth')->group(
+    function () {
+        Route::get('/',[TurnoController::class,'index']);
+        Route::get('cierreTurno',[TurnoController::class,'cierreTurno']);
+    }
+);
 
 
 
-
-Route::prefix('EstPosPag')->group(function () {
-});
-Route::prefix('Reportes')->group(function () {
-});
-Route::prefix('Parametros')->group(function () {
-});

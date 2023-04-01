@@ -38,6 +38,8 @@
     <link rel="stylesheet" href="{{ asset('css/dark-theme.css') }}" />
     <link rel="stylesheet" href="{{ asset('css/semi-dark.css') }}" />
     <link rel="stylesheet" href="{{ asset('css/header-colors.css') }}" />
+    <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.4.120/build/pdf.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.4.120/web/pdf_viewer.min.css" rel="stylesheet">
     <title>SONNER</title>
 </head>
 
@@ -48,10 +50,10 @@
         <div class="sidebar-wrapper" data-simplebar="true">
             <div class="sidebar-header">
                 <div>
-                    <img src="{{ asset('images/logo-icon.png') }}" class="logo-icon" alt="logo icon">
+                    <img src="{{ asset('images/LOGO_NAABOL_2.png') }}" class="logo-icon" alt="logo icon">
                 </div>
                 <div>
-                    <h4 class="logo-text">SONNER</h4>
+                    <h4 class="logo-text">PEAJE</h4>
                 </div>
                 <div class="toggle-icon ms-auto"><i class='bx bx-arrow-to-left'></i>
                 </div>
@@ -106,6 +108,13 @@
                         <div class="parent-icon"><i class="bx bx-diamond"></i>
                         </div>
                         <div class="menu-title">Suscripción</div>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="menuInicio('turno')">
+                        <div class="parent-icon"><i class="bx bx-diamond"></i>
+                        </div>
+                        <div class="menu-title">Gestion - Turno</div>
                     </a>
                 </li>
             </ul>
@@ -215,7 +224,7 @@
                     <div class="user-box dropdown">
                         <a class="d-flex align-items-center nav-link dropdown-toggle dropdown-toggle-nocaret"
                             href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <img src="{{ asset('images/avatars/avatar-2.png') }}" class="user-img"
+                            <img src="{{ asset('images/avatars/user.png') }}" class="user-img"
                                 alt="user avatar">
 
                             <div class="user-info ps-3">
@@ -249,7 +258,7 @@
         <!--start page wrapper -->
         <div class="page-wrapper" id="pag-content">
             <div class="page-content">
-                <h1>HOLA MUINDO</h1>
+                <h1 style="text-align: center">SISTEMA DE PEAJE - NAABOL</h1>
             </div>
         </div>
         <!--end page wrapper -->
@@ -260,7 +269,7 @@
                 class='bx bxs-up-arrow-alt'></i></a>
         <!--End Back To Top Button-->
         <footer class="page-footer">
-            <p class="mb-0">Sonner | Sistema para la gestion de datos en PEAJE</p>
+            <p class="mb-0">NAABOL | Sistema para la gestion de datos en PEAJE</p>
         </footer>
     </div>
     <!--end wrapper-->
@@ -368,6 +377,7 @@
     <script src="{{ asset('js/app.js') }}"></script>
     <script src="{{ asset('Sys/js/funInit.js') }}"></script>
     {{-- <script src="{{asset('sonner/resources/js/funInit.js')}}"></script> --}}
+
 </body>
 
 </html>
