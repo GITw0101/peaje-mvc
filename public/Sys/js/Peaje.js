@@ -76,6 +76,18 @@ viewDataVei = (data) => {
 }
 
 btn_emFac = (tipo) => {
+    $('#visualizadorPDf').attr('src', '');
+    if (tipo == 'A') {
+        $('#ico_car').attr('class', 'icono bx bx-sync')
+        // document.getElementById('btn_fac_auto').disabled = true;
+    } else {
+        $('#ico_mot').attr('class', 'icono bx bx-sync')
+        // document.getElementById('btn_fac_moto').disabled = true;
+
+    }
+    jsShowWindowLoad()
+
+
     fetch('factura/emitir/' + tipo)
         .then(response => {
             if (!response.ok) {
@@ -84,8 +96,13 @@ btn_emFac = (tipo) => {
             return response.json();
         })
         .then(data => {
-            console.log(data);
-            entFac_1(data)
+            entFac_1(data, tipo);
+            notif(3, "Facturación Exitosa!")
+            $("#WindowLoad").remove();
+
+
+
+
         })
         .catch(error => {
             console.error('Error:', error);
@@ -93,39 +110,23 @@ btn_emFac = (tipo) => {
 }
 
 
-function entFac_1(data) {
-    urlFactura = 'http://10.12.100.117/factura/showPdf/' + data['factura']
-    // console.log(data.factura);
+function entFac_1(data, tipo) {
 
-    $('#visualizadorPDf').attr('src', 'http://192.168.3.12:85/factura/showPdf/' + data['factura']);
+    if (tipo == 'A') {
+        $('#text_fact_auto').html(`Total:${data['cantidad']} | NRO.FAC.: ${data['nrofactura']}`);
+        // document.getElementById('btn_fac_auto').disabled = false;
+    } else {
+        $('#text_fact_moto').html(`Total:${data['cantidad']} | NRO.FAC: ${data['nrofactura']}`);
+        // document.getElementById('btn_fac_moto').disabled = false;
+    }
+    $('#ico_car').attr('class', 'bx bx-car');
+    $('#ico_mot').attr('class', 'bx bx-cycling');
 
-    $('#md_viewFact').modal('show');
 
-    // Carga el PDF
-    // Abre el archivo PDF en una nueva ventana
-    // var pdfWindow = window.open('http://10.12.100.117/factura/showPdf/' + data['factura'], "PDF");
-
-    // Espera a que el archivo PDF se cargue completamente
-    // pdfWindow.addEventListener('load', function () {
-    // Imprime el archivo PDF
-    //     pdfWindow.print();
-    //     setTimeout(() => {
-    //         pdfWindow.close()
-    //     }, 10000);
-    // });
-
-    // pdfjsLib.getDocument(urlFactura).then(function (pdf) {
-    //     pdf.getPage(1).then(function (page) {
-    //         pdfUrl = URL.createObjectURL(pdf);
-    //         printIframe = document.createElement('iframe');
-    //         printIframe.style.width = '0';
-    //         printIframe.style.height = '0';
-    //         printIframe.src = pdfUrl;
-    //         document.body.appendChild(printIframe);
-    //         printIframe.contentWindow.print();
-    //     });
-    // });
-
+    $('#visualizadorPDf').attr('src', 'http://10.12.100.117:85/factura/showPdf/' + data['factura']);
+    setTimeout(() => {
+        document.getElementById('visualizadorPDf').focus(); document.getElementById('visualizadorPDf').contentWindow.print();
+    }, 700);
 }
 
 

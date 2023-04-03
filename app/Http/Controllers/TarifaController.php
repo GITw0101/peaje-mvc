@@ -2,20 +2,22 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\tarifa;
-use App\Http\Requests\StoretarifaRequest;
-use App\Http\Requests\UpdatetarifaRequest;
-use App\Models\codvehi;
-use App\Models\suscevent;
-use App\Models\suscripcion;
-use App\Models\vehiculo;
+use stdClass;
 use Carbon\Carbon;
-use Illuminate\Auth\Events\Failed;
-use Illuminate\Http\RedirectResponse;
+use App\Models\turno;
+use App\Models\tarifa;
+use App\Models\codvehi;
+use App\Models\vehiculo;
+use App\Models\suscevent;
+use App\Models\facturacion;
+use App\Models\suscripcion;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Auth\Events\Failed;
 use Illuminate\Support\Facades\Auth;
-use stdClass;
+use Illuminate\Http\RedirectResponse;
+use App\Http\Requests\StoretarifaRequest;
+use App\Http\Requests\UpdatetarifaRequest;
 
 class TarifaController extends Controller
 {
@@ -24,7 +26,31 @@ class TarifaController extends Controller
      */
     public function viewHome(): Response
     {
-        return response()->view('tarifa.home');
+        $idUltimaFactura = turno::where('t_idUsuario', Auth::user()->id)->latest('id')->value('t_idFinal') ?? 0;
+
+        $vehiCant = facturacion::where('ca_idUsu', Auth::user()->id)
+            ->where('fc_tipo', 'v')->where('fc_codigo', 200)
+            ->where('id', '>', $idUltimaFactura)
+            ->count('id');
+        $vehiFacNum = facturacion::where('ca_idUsu', Auth::user()->id)
+            ->where('fc_tipo', 'v')->where('fc_codigo', 200)
+            ->where('id', '>', $idUltimaFactura)
+            ->max('fc_numFac');
+        $motoCant = facturacion::where('ca_idUsu', Auth::user()->id)
+            ->where('fc_tipo', 'm')->where('fc_codigo', 200)
+            ->where('id', '>', $idUltimaFactura)
+            ->count('id');
+        $motoFacNum = facturacion::where('ca_idUsu', Auth::user()->id)
+            ->where('fc_tipo', 'm')->where('fc_codigo', 200)
+            ->where('id', '>', $idUltimaFactura)
+            ->max('fc_numFac');
+        $datos = [
+            "vehiCant" => $vehiCant,
+            "vehiFacNum" => $vehiFacNum,
+            "motoCant" => $motoCant,
+            "motoFacNum" => $motoFacNum,
+        ];
+        return response()->view('tarifa.home', $datos);
     }
 
     /**
@@ -63,7 +89,7 @@ class TarifaController extends Controller
         $newEvento = new suscevent();
         $newEvento->se_idVehiculo = $vehiculo->id;
         $newEvento->se_idSusc = $susc->id;
-        
+
 
         $newEvento->ca_est = 1;
         $newEvento->ca_idUsu = Auth::user()->id;

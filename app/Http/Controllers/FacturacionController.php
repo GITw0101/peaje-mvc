@@ -2,16 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\facturacion;
-use App\Http\Requests\StorefacturacionRequest;
-use App\Http\Requests\UpdatefacturacionRequest;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Response;
+use stdClass;
+use App\Models\turno;
 use GuzzleHttp\Client;
+use App\Models\facturacion;
+use Illuminate\Support\Str;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Str;
-use stdClass;
+use Illuminate\Http\RedirectResponse;
+use App\Http\Requests\StorefacturacionRequest;
+use App\Http\Requests\UpdatefacturacionRequest;
 
 class FacturacionController extends Controller
 {
@@ -28,10 +29,10 @@ class FacturacionController extends Controller
      */
     public function emicionFac($tipo)
     {
-        $urlClick = "https://facturacion.lp.naabol.gob.bo:8443/clic-core/facturas/recibir-sincrono";
+        $urlClick = "https://clic.naabol.com.bo:8443/clic-core/facturas/recibir-sincrono";
         $datosGenerales = [
             "nitEmisor" => "419945029",
-            "sucursalEmisor" => 4,
+            "sucursalEmisor" => 0,
             "puntoVentaEmisor" => null,
             "codigoIntegracion" => Str::uuid()->toString(),
             "codigoCliente" => "N/A",
@@ -78,12 +79,12 @@ class FacturacionController extends Controller
                 "detalle" => $det
             ]
         ];
-         $response = Http::withToken(
-            "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ3ZWJzZXJ2aWNlcyIsImlhdCI6MTY3NTIzMzA1OCwiZXhwIjoyMzA2Mzg1MDU4fQ.NtMXy-tHC1OLhZyEznH1I1gx2kbe9WLX8HjUqPBoIc8"
+        $response = Http::withToken(
+            "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ3ZWJTZXJ2aWNlcyIsImlhdCI6MTY2Mjk4NzA4MSwiZXhwIjoyMjk0MTM5MDgxfQ.YEHBqciwMmQV2IKi5BbIEFo3xcHt2lbLswMII5GuxNo"
         )->withOptions(["verify" => false])->post($urlClick, $data);
 
         // return response(['estatus' => $response->status(), 'body' => json_decode($response->body())], 201);
-    
+
         if ($response->status() >= 200 || $response->status() <= 299) {
             $facEmitida = json_decode($response->body());
             $fac = new facturacion();
@@ -113,7 +114,19 @@ class FacturacionController extends Controller
             $fac->fc_tipo = ($tipo == 'A') ? 'v' : 'm';
             $res = $fac->save();
 
-            $response = ["status" => $response->status(), "factura" => $facEmitida->idDocumento];
+            $idUltimaFactura = turno::where('t_idUsuario', Auth::user()->id)->latest('id')->value('t_idFinal') ?? 0;
+
+            if ($tipo == "A")
+                $cantidadFacturas = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_tipo', 'v')->where('fc_codigo', 200)->where('id', '>', $idUltimaFactura)->count('id');
+            else {
+                $cantidadFacturas = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_tipo', 'm')->where('fc_codigo', 200)->where('id', '>', $idUltimaFactura)->count('id');
+            }
+            $response = [
+                "status" => $response->status(),
+                "factura" => $facEmitida->idDocumento,
+                "nrofactura" => $fac->fc_numFac,
+                "cantidad" => $cantidadFacturas,
+            ];
             return response($response, 201);
         }
         return response(['estatus' => $response->status(), 'body' => json_decode($response->body())], 400);
@@ -121,9 +134,9 @@ class FacturacionController extends Controller
 
     public function showPdf($codFactura)
     {
-        $urlClick_obtenerPdf = "https://facturacion.lp.naabol.gob.bo:8443/clic-core/facturas/";
+        $urlClick_obtenerPdf = "https://clic.naabol.com.bo:8443/clic-core/facturas/";
         $responsePDF = Http::withToken(
-            "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ3ZWJzZXJ2aWNlcyIsImlhdCI6MTY3NTIzMzA1OCwiZXhwIjoyMzA2Mzg1MDU4fQ.NtMXy-tHC1OLhZyEznH1I1gx2kbe9WLX8HjUqPBoIc8"
+            "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ3ZWJTZXJ2aWNlcyIsImlhdCI6MTY2Mjk4NzA4MSwiZXhwIjoyMjk0MTM5MDgxfQ.YEHBqciwMmQV2IKi5BbIEFo3xcHt2lbLswMII5GuxNo"
         )->withOptions(["verify" => false])->get($urlClick_obtenerPdf . $codFactura . '/pdf');
 
         $pdf_1 = $responsePDF['archivo'];

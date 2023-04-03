@@ -117,6 +117,13 @@
                         <div class="menu-title">Gestion - Turno</div>
                     </a>
                 </li>
+                <li>
+                    <a href="#" onclick="menuInicio('turno')">
+                        <div class="parent-icon"><i class="bx bx-diamond"></i>
+                        </div>
+                        <div class="menu-title">Rerportes</div>
+                    </a>
+                </li>
             </ul>
             <!--end navigation-->
         </div>
@@ -224,12 +231,11 @@
                     <div class="user-box dropdown">
                         <a class="d-flex align-items-center nav-link dropdown-toggle dropdown-toggle-nocaret"
                             href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <img src="{{ asset('images/avatars/user.png') }}" class="user-img"
-                                alt="user avatar">
+                            <img src="{{ asset('images/avatars/user.png') }}" class="user-img" alt="user avatar">
 
                             <div class="user-info ps-3">
-                            <p class="user-name mb-0">{{Auth::user()->CodUser}}</p>
-                                <p class="designattion mb-0">{{Auth::user()->name}}</p>
+                                <p class="user-name mb-0">{{ Auth::user()->CodUser }}</p>
+                                <p class="designattion mb-0">{{ Auth::user()->name }}</p>
                             </div>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end">
