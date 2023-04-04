@@ -29,7 +29,7 @@ class FacturacionController extends Controller
      */
     public function emicionFac($tipo)
     {
-        $urlClick = "https://clic.naabol.com.bo:8443/clic-core/facturas/recibir-sincrono";
+        $urlClick = env('ENT_URL') . "clic-core/facturas/recibir-sincrono";
         $datosGenerales = [
             "nitEmisor" => "419945029",
             "sucursalEmisor" => 0,
@@ -80,7 +80,7 @@ class FacturacionController extends Controller
             ]
         ];
         $response = Http::withToken(
-            "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ3ZWJTZXJ2aWNlcyIsImlhdCI6MTY2Mjk4NzA4MSwiZXhwIjoyMjk0MTM5MDgxfQ.YEHBqciwMmQV2IKi5BbIEFo3xcHt2lbLswMII5GuxNo"
+            env('ENT_TOKEN')
         )->withOptions(["verify" => false])->post($urlClick, $data);
 
         // return response(['estatus' => $response->status(), 'body' => json_decode($response->body())], 201);
@@ -134,9 +134,9 @@ class FacturacionController extends Controller
 
     public function showPdf($codFactura)
     {
-        $urlClick_obtenerPdf = "https://clic.naabol.com.bo:8443/clic-core/facturas/";
+        $urlClick_obtenerPdf = env('ENT_URL') . "clic-core/facturas/";
         $responsePDF = Http::withToken(
-            "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ3ZWJTZXJ2aWNlcyIsImlhdCI6MTY2Mjk4NzA4MSwiZXhwIjoyMjk0MTM5MDgxfQ.YEHBqciwMmQV2IKi5BbIEFo3xcHt2lbLswMII5GuxNo"
+            env('ENT_TOKEN')
         )->withOptions(["verify" => false])->get($urlClick_obtenerPdf . $codFactura . '/pdf');
 
         $pdf_1 = $responsePDF['archivo'];
