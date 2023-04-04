@@ -29,12 +29,14 @@ class FacturacionController extends Controller
      */
     public function emicionFac($tipo)
     {
-        $costo_auto=env('ENT_COSTO_AUTO');
-        $cost_moto= env('ENT_COSTO_MOTO');
+        $costo_auto = env('ENT_COSTO_AUTO');
+        $cost_moto = env('ENT_COSTO_MOTO');
+        $sucursal = env('ENT_SUCURSAL');
         $urlClick = env('ENT_URL') . "clic-core/facturas/recibir-sincrono";
+        //    return ['response'=>$sucursal]; 
         $datosGenerales = [
             "nitEmisor" => "419945029",
-            "sucursalEmisor" =>  env('ENT_SUCURSAL '),
+            "sucursalEmisor" =>  $sucursal,
             "puntoVentaEmisor" => null,
             "codigoIntegracion" => Str::uuid()->toString(),
             "codigoCliente" => "N/A",
@@ -85,9 +87,10 @@ class FacturacionController extends Controller
             env('ENT_TOKEN')
         )->withOptions(["verify" => false])->post($urlClick, $data);
 
+
         // return response(['estatus' => $response->status(), 'body' => json_decode($response->body())], 201);
 
-        if ($response->status() >= 200 || $response->status() <= 299) {
+        if ($response->status() == 200) {
             $facEmitida = json_decode($response->body());
             $fac = new facturacion();
             $fac->fc_codigo = $facEmitida->codigo;

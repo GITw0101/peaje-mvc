@@ -97,9 +97,16 @@ btn_emFac = (tipo) => {
             return response.json();
         })
         .then(data => {
-            entFac_1(data, tipo);
-            notif(3, "Facturación Exitosa!")
-            $("#WindowLoad").remove();
+            console.log(data);
+            if (data.status == 200) {
+                entFac_1(data, tipo);
+                notif(3, "Facturación Exitosa!")
+                $("#WindowLoad").remove();
+            }
+            if (data.status != 200) {
+                notif(5, "Error!. No se pudo emitir Factura Prevalodara")
+                $("#WindowLoad").remove();
+            }
 
 
 

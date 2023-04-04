@@ -92,6 +92,7 @@
             .then((data) => {
                 console.log(data);
                 notif(3, 'Tuno Cerrado')
+                menuInicio('turno')
             })
             .catch((error) => console.error(error))
     }
@@ -141,7 +142,7 @@
             {
                 "render": function(data, type, full, meta) {
                     return ttbody =
-                        'VEHICULOS:' + full.t_data_1.vehiculo + '<br/> '+
+                        'VEHICULOS:' + full.t_data_1.vehiculo + '<br/> ' +
                         'MOTOS: ' + full.t_data_1.moto + '<br/> '
                 }
             },
