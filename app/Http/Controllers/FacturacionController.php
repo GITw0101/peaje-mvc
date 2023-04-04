@@ -126,11 +126,19 @@ class FacturacionController extends Controller
             else {
                 $cantidadFacturas = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_tipo', 'm')->where('fc_codigo', 200)->where('id', '>', $idUltimaFactura)->count('id');
             }
+            // todo ---- rescatar PDF 
+            $urlClick_obtenerPdf = env('ENT_URL') . "clic-core/facturas/";
+            $responsePDF = Http::withToken(
+                env('ENT_TOKEN')
+            )->withOptions(["verify" => false])->get($urlClick_obtenerPdf . $facEmitida->idDocumento . '/pdf');
+            //todo ------ ----------------------------------
+
             $response = [
                 "status" => $response->status(),
                 "factura" => $facEmitida->idDocumento,
                 "nrofactura" => $fac->fc_numFac,
                 "cantidad" => $cantidadFacturas,
+                "respansePDF" => $responsePDF['archivo'],
             ];
             return response($response, 201);
         }
@@ -140,11 +148,12 @@ class FacturacionController extends Controller
     public function showPdf($codFactura)
     {
         $urlClick_obtenerPdf = env('ENT_URL') . "clic-core/facturas/";
-        $responsePDF = Http::withToken(
+        return $responsePDF = Http::withToken(
             env('ENT_TOKEN')
         )->withOptions(["verify" => false])->get($urlClick_obtenerPdf . $codFactura . '/pdf');
 
         $pdf_1 = $responsePDF['archivo'];
+
         $pdfDecodificado = base64_decode($pdf_1);
         return response($pdfDecodificado)->header('Content-Type', 'application/pdf')
             ->header('Content-Disposition', 'inline; filename="filename.pdf"');

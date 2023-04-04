@@ -80,10 +80,10 @@ btn_emFac = (tipo) => {
     $('#visualizadorPDf').attr('src', '');
     if (tipo == 'A') {
         $('#ico_car').attr('class', 'icono bx bx-sync')
-        // document.getElementById('btn_fac_auto').disabled = true;
+        document.getElementById('btn_fac_auto').disabled = true;
     } else {
         $('#ico_mot').attr('class', 'icono bx bx-sync')
-        // document.getElementById('btn_fac_moto').disabled = true;
+        document.getElementById('btn_fac_moto').disabled = true;
 
     }
     jsShowWindowLoad()
@@ -101,6 +101,29 @@ btn_emFac = (tipo) => {
             if (data.status == 200) {
                 entFac_1(data, tipo);
                 notif(3, "Facturación Exitosa!")
+                const byteCharacters = atob(data.respansePDF);
+                const byteNumbers = new Array(byteCharacters.length);
+                for (let i = 0; i < byteCharacters.length; i++) {
+                    byteNumbers[i] = byteCharacters.charCodeAt(i);
+                }
+                const byteArray = new Uint8Array(byteNumbers);
+                const facturaBlob = new Blob([byteArray], { type: 'application/pdf' });
+                const printDocument = (doc) => {
+                    const blobURL = URL.createObjectURL(doc);
+                    const iframe = document.createElement('iframe');
+                    iframe.style.display = 'none';
+                    iframe.src = `${blobURL}`;
+
+                    // Agrega el iframe a la página actual
+                    document.body.appendChild(iframe);
+
+                    // Espera a que el iframe se cargue completamente antes de llamar a window.print()
+                    iframe.addEventListener('load', () => {
+                        iframe.contentWindow?.focus();
+                        iframe.contentWindow?.print();
+                    });
+                };
+                printDocument(facturaBlob);
                 $("#WindowLoad").remove();
             }
             if (data.status != 200) {
@@ -120,21 +143,15 @@ btn_emFac = (tipo) => {
 
 function entFac_1(data, tipo) {
 
-    if (tipo == 'A') {
-        $('#text_fact_auto').html(`Total:${data['cantidad']} | NRO.FAC.: ${data['nrofactura']}`);
-        // document.getElementById('btn_fac_auto').disabled = false;
-    } else {
-        $('#text_fact_moto').html(`Total:${data['cantidad']} | NRO.FAC: ${data['nrofactura']}`);
-        // document.getElementById('btn_fac_moto').disabled = false;
-    }
     $('#ico_car').attr('class', 'bx bx-car');
     $('#ico_mot').attr('class', 'bx bx-cycling');
-
-
-    $('#visualizadorPDf').attr('src', '/factura/showPdf/' + data['factura']);
-    setTimeout(() => {
-        document.getElementById('visualizadorPDf').focus(); document.getElementById('visualizadorPDf').contentWindow.print();
-    }, 700);
+    if (tipo == 'A') {
+        $('#text_fact_auto').html(`Total:${data['cantidad']} | NRO.FAC.: ${data['nrofactura']}`);
+        document.getElementById('btn_fac_auto').disabled = false;
+    } else {
+        $('#text_fact_moto').html(`Total:${data['cantidad']} | NRO.FAC: ${data['nrofactura']}`);
+        document.getElementById('btn_fac_moto').disabled = false;
+    }
 }
 
 

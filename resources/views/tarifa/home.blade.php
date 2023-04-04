@@ -192,13 +192,13 @@
     function jsRemoveWindowLoad() {
         // eliminamos el div que bloquea pantalla
         $("#WindowLoad").remove();
-        
+
     }
 
     function jsShowWindowLoad(mensaje) {
         //eliminamos si existe un div ya bloqueando
         jsRemoveWindowLoad();
-        
+
         //si no enviamos mensaje se pondra este por defecto
         if (mensaje === undefined) mensaje = "Procesando la información<br>Espere por favor";
 
@@ -218,7 +218,8 @@
 
         //imagen que aparece mientras nuestro div es mostrado y da apariencia de cargando
         imgCentro = "<div style='text-align:center;height:" + alto + "px;'><div  style='color:#000;margin-top:" +
-            heightdivsito + "px; font-size:20px;font-weight:bold'>" + mensaje + "</div><i class='icono bx bx-sync'></i></div>";
+            heightdivsito + "px; font-size:20px;font-weight:bold'>" + mensaje +
+            "</div><i class='icono bx bx-sync'></i></div>";
 
         //creamos el div que bloquea grande------------------------------------------
         div = document.createElement("div");
@@ -244,5 +245,5 @@
 
     }
 </script>
-<iframe id="visualizadorPDf" src="" hidden></iframe>
+<iframe id="visualizadorPDf" src="" type="application/pdf"></iframe>
 <script src="Sys/js/Peaje.js"></script>
