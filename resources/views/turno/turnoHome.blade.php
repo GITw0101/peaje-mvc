@@ -107,7 +107,7 @@
                 titleAttr: 'Exportar a Excel',
                 className: 'btn-dark btn-sm',
                 exportOptions: {
-                    columns: [0, 1, 2, ]
+                    columns: [0, 1, 2, 3, 4]
                 }
             },
             {
@@ -116,7 +116,7 @@
                 titleAttr: 'Exportar a PDF',
                 className: 'btn-dark btn-sm',
                 exportOptions: {
-                    columns: [0, 1, 2, 3]
+                    columns: [0, 1, 2, 3, 4]
                 }
             },
             {
@@ -125,7 +125,7 @@
                 titleAttr: 'Imprimir',
                 className: 'btn-dark btn-sm',
                 exportOptions: {
-                    columns: [0, 1, 2, ]
+                    columns: [0, 1, 2, 3, 4]
                 }
             },
         ],
