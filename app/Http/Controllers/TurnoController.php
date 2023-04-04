@@ -21,9 +21,9 @@ class TurnoController extends Controller
         $facMoto = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_tipo', 'm')->where('fc_codigo', 200)->where('id', '>', $idUltimaFactura)->count('id');
         $datos = [
             'Tv' =>  intval($facVehiculo),
-            'Bv' => intval($facVehiculo) * 6,
+            'Bv' => intval($facVehiculo) * env('ENT_COSTO_AUTO'),
             'Tm' => intval($facMoto),
-            'Bm' => intval($facMoto) * 4,
+            'Bm' => intval($facMoto) * env('ENT_COSTO_MOTO'),
         ];
         return view('turno.turnoHome')->with('datos', $datos);
     }
@@ -45,7 +45,7 @@ class TurnoController extends Controller
         $make->t_idUsuario = Auth::user()->id;
         $make->t_idFacturaIncio = $emitidaPrimera;
         $make->t_idFinal = $emitidaUltima;
-        $make->t_Total = (intval($facVehiculo) * 6) + (intval($facMoto) * 4);
+        $make->t_Total = (intval($facVehiculo) * env('ENT_COSTO_AUTO')) + (intval($facMoto) * env('ENT_COSTO_MOTO'));
         $make->ca_est = 1;
         $make->ca_idUsu = Auth::user()->id;
         $make->ca_tipo = 'create';

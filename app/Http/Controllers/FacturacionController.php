@@ -29,10 +29,12 @@ class FacturacionController extends Controller
      */
     public function emicionFac($tipo)
     {
+        $costo_auto=env('ENT_COSTO_AUTO');
+        $cost_moto= env('ENT_COSTO_MOTO');
         $urlClick = env('ENT_URL') . "clic-core/facturas/recibir-sincrono";
         $datosGenerales = [
             "nitEmisor" => "419945029",
-            "sucursalEmisor" => 0,
+            "sucursalEmisor" =>  env('ENT_SUCURSAL '),
             "puntoVentaEmisor" => null,
             "codigoIntegracion" => Str::uuid()->toString(),
             "codigoCliente" => "N/A",
@@ -54,9 +56,9 @@ class FacturacionController extends Controller
             "metodoPago" => "1",
             "codigoMoneda" => "BOB",
             "tipoCambio" => 1,
-            "montoTotalMoneda" => ($tipo == 'A') ? 6 : 4,
-            "montoTotal" => ($tipo == 'A') ? 6 : 4,
-            "montoTotalSujetoIva" => ($tipo == 'A') ? 6 : 4,
+            "montoTotalMoneda" => ($tipo == 'A') ? $costo_auto : $cost_moto,
+            "montoTotal" => ($tipo == 'A') ? $costo_auto : $cost_moto,
+            "montoTotalSujetoIva" => ($tipo == 'A') ? $costo_auto : $cost_moto,
             "usuario" => "admin",
             "identificadorFormato" => "preValoradaRollo"
         ];
@@ -64,8 +66,8 @@ class FacturacionController extends Controller
             "codigoProducto" => ($tipo == 'A') ? 99102 : 99106,
             "descripcion" => ($tipo == 'A') ? "PEAJE AUTOS" : "PEAJE MOTO",
             "cantidad" => 1,
-            "precioUnitario" => ($tipo == 'A') ? 6 : 4,
-            "subtotal" => ($tipo == 'A') ? 6 : 4,
+            "precioUnitario" => ($tipo == 'A') ? $costo_auto : $cost_moto,
+            "subtotal" => ($tipo == 'A') ? $costo_auto : $cost_moto,
             "montoDescuentoDetalle" => null,
             "codigoDetalleTransaccion" => 1,
             "codigoUnidadMedida" => "58"

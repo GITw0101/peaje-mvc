@@ -11,6 +11,7 @@ SearchVeiculo = (event, text) => {
         .then((Response) => Response.json())
         .then((data) => viewDataVei(data))
 }
+
 viewDataVei = (data) => {
     if (data.estado == 'warning_0') {
         notif(5, 'Codigo Inexistente.');
