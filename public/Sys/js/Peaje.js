@@ -131,7 +131,7 @@ function entFac_1(data, tipo) {
     $('#ico_mot').attr('class', 'bx bx-cycling');
 
 
-    $('#visualizadorPDf').attr('src', 'http://10.12.100.117:85/factura/showPdf/' + data['factura']);
+    $('#visualizadorPDf').attr('src', '/factura/showPdf/' + data['factura']);
     setTimeout(() => {
         document.getElementById('visualizadorPDf').focus(); document.getElementById('visualizadorPDf').contentWindow.print();
     }, 700);
