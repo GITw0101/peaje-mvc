@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('t_idFacturaIncio')->nullable();
             $table->string('t_idFinal')->nullable();
             $table->string('t_Total')->nullable();
+            $table->longText('t_data')->nullable();
 
             $table->boolean('ca_est')->nullable();
             $table->integer('ca_idUsu')->nullable();
