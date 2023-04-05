@@ -119,7 +119,7 @@ class FacturacionController extends Controller
             $fac->fc_tipo = ($tipo == 'A') ? 'v' : 'm';
             $res = $fac->save();
 
-            $idUltimaFactura = turno::where('t_idUsuario', Auth::user()->id)->latest('id')->value('t_idFinal') ?? 0;
+            $idUltimaFactura = turno::where('t_idUsuario', Auth::user()->id)->max('t_idFinal') ?? 0;
 
             if ($tipo == "A")
                 $cantidadFacturas = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_tipo', 'v')->where('fc_codigo', 200)->where('id', '>', $idUltimaFactura)->count('id');
