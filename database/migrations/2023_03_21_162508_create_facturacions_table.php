@@ -35,12 +35,11 @@ return new class extends Migration
             $table->string('fc_idCliente')->nullable();
             $table->string('fc_idTurnos')->nullable();
             $table->longText('fc_data')->nullable();
-            $table->longText('fc_data')->nullable();
-            $table->string('fc_tipo',5)->nullable();
+            $table->string('fc_tipo')->nullable();
 
             $table->boolean('ca_est')->nullable();
             $table->integer('ca_idUsu')->nullable();
-            $table->string('ca_tipo', 10)->nullable();
+            $table->string('ca_tipo')->nullable();
         });
     }
 
