@@ -135,10 +135,11 @@ class FacturacionController extends Controller
 
             $response = [
                 "status" => $response->status(),
-                "factura" => $facEmitida->idDocumento,
+                "idFactura" => $facEmitida->idDocumento,
                 "nrofactura" => $fac->fc_numFac,
                 "cantidad" => $cantidadFacturas,
                 "respansePDF" => $responsePDF['archivo'],
+                "tipo"=>$tipo,
             ];
             return response($response, 201);
         }

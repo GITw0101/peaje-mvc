@@ -183,6 +183,19 @@
                             W)</button>
                     </div>
                 </div>
+                <div class="col">
+                    <div class="card-body">
+                        <h5 class="card-title">Ultimas Facturas Emitidas</h5>
+                        <hr />
+                        <div class="row row-cols-auto g-3" id="contSecFac">
+                            <div class="col" id="fac_sec">
+                                <button  type="button" class="btn btn-dark">7576 <span class="badge bg-secondary"><i
+                                            class=" bx bx-cycling"></i></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
