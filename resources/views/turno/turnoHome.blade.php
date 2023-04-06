@@ -69,7 +69,7 @@
                                                 <th scope="col">ULTIMA FACTURA</th>
                                                 <th scope="col">ESPECIFICO</th>
                                                 <th scope="col">TOTAL BS.-</th>
-
+                                                <th></th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -84,6 +84,15 @@
         </div>
     </div>
 </div>
+<script>
+    showData2 = (tbody, table) => {
+        $(tbody).on("click", "button.editar", function() {
+            data = table.row($(this).parents("tr")).data();
+            console.log(data);
+            listaTurnos(data)
+        })
+    }
+</script>
 <script>
     function cierreTurno() {
 
@@ -152,6 +161,51 @@
                         'Total BS.- ' + full.t_Total + '<br/> '
                 }
             },
+            {
+                "defaultContent": `<div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
+                    <button type="button" class="editar btn btn-dark"><i class="bx bx-edit"></i>
+                    </button>
+                </div>`
+            },
         ],
     });
+    table.buttons().container()
+        .appendTo('#example4_wrapper .col-md-6:eq(0)');
+    showData2("#example4", table)
+</script>
+<div id="contINformeUsu" class="" hidden>
+    *
+</div>
+<br>
+<script>
+    function listaTurnos(data) {
+        $('#contINformeUsu').html(' Sin datos, Contactese con el Administrador del sistema.');
+        nombre = $('.nombreUsuario').html()??'*****';
+        html = `
+        <p>
+          Fecha: ${data.HORA} <br> 
+          ------------------------------------- <br>   
+          - Primer Numero de Factura: <br> ======> ${data.t_idFacturaIncio} <br>    
+          - Ultimo Numero de Factura: <br>  ======>  ${data.t_idFinal} <br>    
+          ------------------------------------- <br>   
+
+          - Total Vehiculos: <br> ======> # ${data.t_data_1.vehiculo} <br>    
+          - Total Motos: <br>  ======> # ${data.t_data_1.moto} <br>    
+          ------------------------------------- <br>   
+
+          - Total en Bolivianos.-: <br> ======> BS.- ${data.t_Total} 
+          <br> ------------------------------------- <br>   
+
+          - Usuario ${nombre} <br>    
+        </p>
+        `
+        $('#contINformeUsu').html(html);
+        var ficha = document.getElementById('contINformeUsu');
+        var ventimp = window.open(' ', 'popimpr');
+        ventimp.document.write(ficha.innerHTML);
+        ventimp.document.close();
+        ventimp.print();
+        ventimp.close();
+
+    }
 </script>

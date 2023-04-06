@@ -24,10 +24,10 @@ class TarifaController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function viewHome(): Response
+    public function viewHome()
     {
         $idUltimaFactura = turno::where('t_idUsuario', Auth::user()->id)->latest('id')->where('t_idFinal', '!=', null)->where('t_idFinal', '!=', '')->value('t_idFinal') ?? 0;
-
+        $idUltimaFactura = intval($idUltimaFactura);
         //$idUltimaFactura = turno::where('t_idUsuario', Auth::user()->id)->latest('id')->value('t_idFinal') ?? 0;
 
         $vehiCant = facturacion::where('ca_idUsu', Auth::user()->id)
@@ -35,22 +35,31 @@ class TarifaController extends Controller
             ->where('id', '>', $idUltimaFactura)
             ->count('id');
         $vehiFacNum = facturacion::where('ca_idUsu', Auth::user()->id)
+            ->latest('created_at')
             ->where('fc_tipo', 'v')->where('fc_codigo', 200)
             ->where('id', '>', $idUltimaFactura)
-            ->max('fc_numFac');
+            ->first()['fc_numFac'] ?? "---";
         $motoCant = facturacion::where('ca_idUsu', Auth::user()->id)
             ->where('fc_tipo', 'm')->where('fc_codigo', 200)
             ->where('id', '>', $idUltimaFactura)
             ->count('id');
         $motoFacNum = facturacion::where('ca_idUsu', Auth::user()->id)
+            ->latest('created_at')
             ->where('fc_tipo', 'm')->where('fc_codigo', 200)
             ->where('id', '>', $idUltimaFactura)
-            ->max('fc_numFac');
+            ->first()['fc_numFac'] ?? "---";
+        $ultimasFacturas = facturacion::latest('created_at')
+            ->select('fc_idDoc', 'fc_numFac', 'fc_tipo')
+            ->where('fc_codigo', 200)
+            ->where('id', '>', $idUltimaFactura)
+            ->limit(5)
+            ->get();
         $datos = [
             "vehiCant" => $vehiCant,
             "vehiFacNum" => $vehiFacNum,
             "motoCant" => $motoCant,
             "motoFacNum" => $motoFacNum,
+            "ultimas" => $ultimasFacturas,
         ];
         return response()->view('tarifa.home', $datos);
     }

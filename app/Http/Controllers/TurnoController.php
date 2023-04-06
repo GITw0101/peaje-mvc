@@ -16,7 +16,7 @@ class TurnoController extends Controller
      */
     public function index()
     {
-         $idUltimaFactura = turno::where('t_idUsuario', Auth::user()->id)->latest('id')->where('t_idFinal', '!=', null)->where('t_idFinal', '!=', '')->value('t_idFinal') ?? 0;
+        $idUltimaFactura = turno::where('t_idUsuario', Auth::user()->id)->latest('id')->where('t_idFinal', '!=', null)->where('t_idFinal', '!=', '')->value('t_idFinal') ?? 0;
         $facVehiculo = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_tipo', 'v')->where('fc_codigo', 200)->where('id', '>', $idUltimaFactura)->count('id');
         $facMoto = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_tipo', 'm')->where('fc_codigo', 200)->where('id', '>', $idUltimaFactura)->count('id');
         $datos = [
@@ -51,6 +51,7 @@ class TurnoController extends Controller
         $make->ca_tipo = 'create';
         $make->t_data =  serialize(['vehiculo' => $facVehiculo, 'moto' => $facMoto]);
         $res = $make->save();
+
         if ($res) {
             return response(['estado' => true, 'data' => $idUltimaFactura], 200);
         }

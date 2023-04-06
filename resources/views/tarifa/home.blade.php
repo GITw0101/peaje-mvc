@@ -183,16 +183,19 @@
                             W)</button>
                     </div>
                 </div>
-                <div class="col">
+                <div class="col" id="miDiv">
                     <div class="card-body">
                         <h5 class="card-title">Ultimas Facturas Emitidas</h5>
                         <hr />
                         <div class="row row-cols-auto g-3" id="contSecFac">
-                            <div class="col" id="fac_sec">
-                                <button  type="button" class="btn btn-dark">7576 <span class="badge bg-secondary"><i
-                                            class=" bx bx-cycling"></i></span>
-                                </button>
-                            </div>
+                            @foreach ($ultimas as $u)
+                                <div class="col">
+                                    <button type="button" class="btn btn-dark"
+                                        onClick="recuperaFac({{ $u->fc_idDoc }})">{{ $u->fc_numFac }} <span
+                                            class="badge bg-secondary"><i class=" bx bx-traffic-cone "></i></span>
+                                    </button>
+                                </div>
+                            @endforeach
                         </div>
                     </div>
                 </div>
@@ -201,6 +204,7 @@
     </div>
     <!--end row-->
 </div>
+
 <script>
     function jsRemoveWindowLoad() {
         // eliminamos el div que bloquea pantalla

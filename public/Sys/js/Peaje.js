@@ -77,68 +77,65 @@ viewDataVei = (data) => {
 }
 suma = 0
 btn_emFac = (tipo) => {
-    histFact(tipo + (suma += 1), tipo)
+    // todo----- bloqueo de botones 
+    jsShowWindowLoad()
+    if (tipo == 'A') {
+        $('#ico_car').attr('class', 'icono bx bx-sync')
+        document.getElementById('btn_fac_auto').disabled = true;
+    } else {
+        $('#ico_mot').attr('class', 'icono bx bx-sync')
+        document.getElementById('btn_fac_moto').disabled = true;
+    }
+    // todo========================================/
 
-    // if (tipo == 'A') {
-    //     $('#ico_car').attr('class', 'icono bx bx-sync')
-    //     document.getElementById('btn_fac_auto').disabled = true;
-    // } else {
-    //     $('#ico_mot').attr('class', 'icono bx bx-sync')
-    //     document.getElementById('btn_fac_moto').disabled = true;
+    // todod------- evento solicitud y mostrar factura
 
-    // }
-    // jsShowWindowLoad()
+    fetch('factura/emitir/' + tipo)
+        .then(response => {
+            if (!response.ok) {
+                throw Error(response.statusText);
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data.status == 200) {
+                entFac_1(data, tipo);
+                notif(3, "Facturación Exitosa!")
+                histFact(data.idFactura, data.nrofactura, tipo)
+                // ShowFacCod64(data.respansePDF)
+                const byteCharacters = atob(data.respansePDF);
+                const byteNumbers = new Array(byteCharacters.length);
+                for (let i = 0; i < byteCharacters.length; i++) {
+                    byteNumbers[i] = byteCharacters.charCodeAt(i);
+                }
+                const byteArray = new Uint8Array(byteNumbers);
+                const facturaBlob = new Blob([byteArray], { type: 'application/pdf' });
+                const printDocument = (doc) => {
+                    const blobURL = URL.createObjectURL(doc);
+                    const iframe = document.createElement('iframe');
+                    iframe.style.display = 'none';
+                    iframe.src = `${blobURL}`;
 
+                    // Agrega el iframe a la página actual
+                    document.body.appendChild(iframe);
 
-    // fetch('factura/emitir/' + tipo)
-    //     .then(response => {
-    //         if (!response.ok) {
-    //             throw Error(response.statusText);
-    //         }
-    //         return response.json();
-    //     })
-    //     .then(data => {
-    //         console.log(data);
-    //         if (data.status == 200) {
-    //             entFac_1(data, tipo);
-    //             notif(3, "Facturación Exitosa!")
-    //             const byteCharacters = atob(data.respansePDF);
-    //             const byteNumbers = new Array(byteCharacters.length);
-    //             for (let i = 0; i < byteCharacters.length; i++) {
-    //                 byteNumbers[i] = byteCharacters.charCodeAt(i);
-    //             }
-    //             const byteArray = new Uint8Array(byteNumbers);
-    //             const facturaBlob = new Blob([byteArray], { type: 'application/pdf' });
-    //             const printDocument = (doc) => {
-    //                 const blobURL = URL.createObjectURL(doc);
-    //                 const iframe = document.createElement('iframe');
-    //                 iframe.style.display = 'none';
-    //                 iframe.src = `${blobURL}`;
-
-    //                 // Agrega el iframe a la página actual
-    //                 document.body.appendChild(iframe);
-
-    //                 // Espera a que el iframe se cargue completamente antes de llamar a window.print()
-    //                 iframe.addEventListener('load', () => {
-    //                     iframe.contentWindow?.focus();
-    //                     iframe.contentWindow?.print();
-    //                 });
-    //             };
-    //             printDocument(facturaBlob);
-    //             $("#WindowLoad").remove();
-    //         }
-    //         if (data.status != 200) {
-    //             notif(5, "Error!. No se pudo emitir Factura Prevalodara")
-    //             $("#WindowLoad").remove();
-    //         }
-
-
-
-
-    //     })
-    //     .catch(error => {
-    //         console.error('Error:', error);
-    //     });
+                    // Espera a que el iframe se cargue completamente antes de llamar a window.print()
+                    iframe.addEventListener('load', () => {
+                        iframe.contentWindow?.focus();
+                        iframe.contentWindow?.print();
+                    });
+                };
+                printDocument(facturaBlob);
+                $("#WindowLoad").remove();
+            }
+            if (data.status != 200) {
+                notif(5, "Error!. No se pudo emitir Factura Prevalodara")
+                $("#WindowLoad").remove();
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        });
 }
 
 
@@ -153,30 +150,69 @@ function entFac_1(data, tipo) {
         $('#text_fact_moto').html(`Total:${data['cantidad']} | NRO.FAC: ${data['nrofactura']}`);
         document.getElementById('btn_fac_moto').disabled = false;
     }
-    const miDiv = document.getElementById("contSecFac");
-
-    const nuevoContenido = "<p>Este es el nuevo contenido que se agregará al inicio del div</p>";
-    miDiv.insertAdjacentHTML("afterbegin", nuevoContenido);
 }
 
-histFact = (datos, tipo) => {
+histFact = (idFfac, nroFac, tipo) => {
+    datos = { idFfac: idFfac, nroFac: nroFac, tipo: tipo }
     history.push(datos)
     if (history.length == 6) {
         history.shift()
     }
-    html = history.map((e, i) => {
-        tipoBut = (tipo == 'A') ? `bx-car` : `bx-cycling`;
+    let hisInvertido = [];
+    for (let i = history.length - 1; i >= 0; i--) {
+        hisInvertido.push(history[i]);
+    }
+    html = hisInvertido.map((e, i) => {
+        tipoBut = (e.tipo == 'A') ? `bx-car` : `bx-cycling`;
+        tipoColor = (i == 0) ? `btn-danger` : `btn-dark`;
         return h = `
-        <div class="col" id="fac_sec">
-            <button  type="button" class="btn btn-dark" onClick="recuFactura(${e.idFactura})">${e} <span class="badge bg-secondary"><i
+        <div class="col">
+            <button  type="button" class="btn ${tipoColor}" onClick="recuperaFac(${e.idFfac})">${e.nroFac} <span class="badge bg-secondary"><i
                         class=" bx ${tipoBut}"></i></span>
             </button>
         </div>
         `
-    }).join(' ')
-    console.log(html);
+    })
     $('#contSecFac').html(html);
 }
+recuperaFac = (idFactura) => {
+    fetch('factura/showPdf/' + idFactura)
+        .then((response) => response.json())
+        .then((dato) => ShowFacCod64(dato['archivo']))
+        // .then((dato) => console.log(dato))
+        .catch((error) => console.log(error));
+}
+ShowFacCod64 = (texto64) => {
+    try {
+        const byteCharacters = atob(texto64);
+        const byteNumbers = new Array(byteCharacters.length);
+        for (let i = 0; i < byteCharacters.length; i++) {
+            byteNumbers[i] = byteCharacters.charCodeAt(i);
+        }
+        const byteArray = new Uint8Array(byteNumbers);
+        const facturaBlob = new Blob([byteArray], { type: 'application/pdf' });
+        const printDocument = (doc) => {
+            const blobURL = URL.createObjectURL(doc);
+            const iframe = document.createElement('iframe');
+            iframe.style.display = 'none';
+            iframe.src = `${blobURL}`;
+
+            // Agrega el iframe a la página actual
+            document.body.appendChild(iframe);
+
+            // Espera a que el iframe se cargue completamente antes de llamar a window.print()
+            iframe.addEventListener('load', () => {
+                iframe.contentWindow?.focus();
+                iframe.contentWindow?.print();
+            });
+        };
+        printDocument(facturaBlob);
+        $("#WindowLoad").remove();
+    } catch {
+        console.log('CodIdFac: no se pudo imprimir');
+    }
+}
+
 
 
 
