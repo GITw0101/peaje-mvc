@@ -26,7 +26,7 @@ class TarifaController extends Controller
      */
     public function viewHome(): Response
     {
-        $idUltimaFactura = turno::where('t_idUsuario', Auth::user()->id)->max('t_idFinal') ?? 0;
+        $idUltimaFactura = turno::where('t_idUsuario', Auth::user()->id)->latest('id')->where('t_idFinal', '!=', null)->where('t_idFinal', '!=', '')->value('t_idFinal') ?? 0;
 
         //$idUltimaFactura = turno::where('t_idUsuario', Auth::user()->id)->latest('id')->value('t_idFinal') ?? 0;
 
