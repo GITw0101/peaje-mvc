@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Http\RedirectResponse;
 use App\Http\Requests\StorefacturacionRequest;
 use App\Http\Requests\UpdatefacturacionRequest;
+use Carbon\Carbon;
 
 class FacturacionController extends Controller
 {
@@ -33,7 +34,7 @@ class FacturacionController extends Controller
         $cost_moto = env('ENT_COSTO_MOTO');
         $sucursal = env('ENT_SUCURSAL');
         $urlClick = env('ENT_URL') . "clic-core/facturas/recibir-sincrono";
-        //    return ['response'=>$sucursal]; 
+        //    return ['response'=>$urlClick]; 
         $datosGenerales = [
             "nitEmisor" => "419945029",
             "sucursalEmisor" =>  $sucursal,
@@ -105,7 +106,9 @@ class FacturacionController extends Controller
             $fac->fc_cufd = $facEmitida->cufd;
             $fac->fc_cuis = $facEmitida->cuis;
             $fac->fc_numFac = $facEmitida->numeroFactura;
-            $fac->fc_fechaEmi = $facEmitida->fechaEmision;
+            // $fac->fc_fechaEmi =  $facEmitida->fechaEmision;
+           
+            $fac->fc_fechaEmi = Carbon::parse($facEmitida->fechaEmision)->format('Y-m-d h:i:s');
             $fac->fc_estDocFis = $facEmitida->estadoDocumentoFiscal;
             $fac->fc_docRecepSin = $facEmitida->codigoRecepcionSin;
             $fac->fc_codIntegracion = $facEmitida->codigoIntegracion;

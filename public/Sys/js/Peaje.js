@@ -98,6 +98,7 @@ btn_emFac = (tipo) => {
             return response.json();
         })
         .then(data => {
+            // console.log(data);
             if (data.status == 200) {
                 entFac_1(data, tipo);
                 notif(3, "Facturación Exitosa!")
