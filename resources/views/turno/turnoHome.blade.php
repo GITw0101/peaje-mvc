@@ -184,18 +184,18 @@
         html = `
         <p>
           Fecha: ${data.HORA} <br> 
-          ------------------------------------- <br>   
+          ----------------------- <br>   
           - Primer Numero de Factura: <br> ======> ${data.t_idFacturaIncio} <br>    
           - Ultimo Numero de Factura: <br>  ======>  ${data.t_idFinal} <br>    
-          ------------------------------------- <br>   
+          ----------------------- <br>   
 
           - Total Vehiculos: <br> ======> # ${data.t_data_1.vehiculo} <br>    
           - Total Motos: <br>  ======> # ${data.t_data_1.moto} <br>    
-          ------------------------------------- <br>   
+          ----------------------- <br>   
 
-          - Total en Bolivianos.-: <br> ======> BS.- ${data.t_Total} 
-          <br> ------------------------------------- <br>   
-
+          - Total en Bolivianos.-: <br> ======> BS.- ${data.t_Total}  <br>
+          <br><br><br><br>
+          ------------------------ <br>   
           - Usuario ${nombre} <br>    
         </p>
         `
