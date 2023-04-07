@@ -49,6 +49,7 @@ class TarifaController extends Controller
             ->where('id', '>', $idUltimaFactura)
             ->first()['fc_numFac'] ?? "---";
         $ultimasFacturas = facturacion::latest('created_at')
+            ->where('ca_idUsu', Auth::user()->id)
             ->select('fc_idDoc', 'fc_numFac', 'fc_tipo')
             ->where('fc_codigo', 200)
             ->where('id', '>', $idUltimaFactura)
