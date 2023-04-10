@@ -118,10 +118,10 @@
                     </a>
                 </li>
                 <li>
-                    <a href="#" onclick="menuInicio('turno')">
+                    <a href="#" onclick="menuInicio('reporte')">
                         <div class="parent-icon"><i class="bx bx-diamond"></i>
                         </div>
-                        <div class="menu-title">Rerportes</div>
+                        <div class="menu-title">Reportes</div>
                     </a>
                 </li>
             </ul>

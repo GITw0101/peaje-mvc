@@ -2,10 +2,13 @@
 
 use App\Http\Controllers\FacturacionController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\reporteController;
 use App\Http\Controllers\SuscripcionController;
 use App\Http\Controllers\TarifaController;
 use App\Http\Controllers\TurnoController;
 use App\Http\Controllers\VehiculoController;
+use App\Models\facturacion;
+use App\Models\turno;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -51,12 +54,21 @@ Route::prefix('vehiculo')->middleware('auth')->group(
 );
 Route::prefix('turno')->middleware('auth')->group(
     function () {
-        Route::get('/',[TurnoController::class,'index']);
-        Route::get('cierreTurno',[TurnoController::class,'cierreTurno']);
-        Route::get('listaTurnos',[TurnoController::class,'listaTurnos']);
-
+        Route::get('/', [TurnoController::class, 'index']);
+        Route::get('cierreTurno', [TurnoController::class, 'cierreTurno']);
+        Route::get('listaTurnos', [TurnoController::class, 'listaTurnos']);
     }
 );
+Route::prefix('reporte')->middleware('auth')->group(function () {
+    Route::get('/', [reporteController::class, 'index']);
+});
 
+// todo =============>  RUTAS GENERALES  CONTROLADOR<===================
 
-
+Route::controller(facturacion::class)->group(function () {
+    Route::get('query_factura', 'queryDetalle_1');
+});
+Route::controller(turno::class)->group(function () {
+    Route::get('query_turnoUser_1/{id}', 'query_turnoUser_1');
+});
+// todo =============>  RUTAS GENERALES  CONTROLADOR<===================

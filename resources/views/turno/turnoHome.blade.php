@@ -171,16 +171,16 @@
     });
     table.buttons().container()
         .appendTo('#example4_wrapper .col-md-6:eq(0)');
-    showData2("#example4", table)
+    showData2("#example4", table);
 </script>
 <div id="contINformeUsu" class="" hidden>
-    *
+
 </div>
 <br>
 <script>
     function listaTurnos(data) {
         $('#contINformeUsu').html(' Sin datos, Contactese con el Administrador del sistema.');
-        nombre = $('.nombreUsuario').html()??'*****';
+        nombre = $('.nombreUsuario').html() ?? '*****';
         html = `
         <p>
           Fecha: ${data.HORA} <br> 

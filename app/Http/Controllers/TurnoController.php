@@ -2,12 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use Carbon\Carbon;
 use App\Models\turno;
+use App\Models\facturacion;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Redis;
 use App\Http\Requests\StoreturnoRequest;
 use App\Http\Requests\UpdateturnoRequest;
-use App\Models\facturacion;
-use Carbon\Carbon;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\Request as HttpRequest;
+use Illuminate\Http\Client\Request as ClientRequest;
+use Illuminate\Http\Response;
 
 class TurnoController extends Controller
 {
@@ -70,5 +75,16 @@ class TurnoController extends Controller
             $turnos[$key]['HORA'] = Carbon::parse($value->created_at)->format('d-m-Y h:i');
         }
         return datatables()->of($turnos)->toJson();
+    }
+    public function repor_1(Request $request)
+    {
+        $user = $request->input('tipo');
+        $tiempo = $request->input('tipo');
+        $fecha_i = $request->input('tipo');
+        $fecha_f = $request->input('tipo');
+        $tipo = $request->input('tipo');
+
+        $turno = turno::where('t_idUsuario', $user)->select('t_idFacturaIncio', 't_idFinal', 't_Total', 't_data', 'create_at')->get();
+        return response()->json(['turno' => $turno]);
     }
 }

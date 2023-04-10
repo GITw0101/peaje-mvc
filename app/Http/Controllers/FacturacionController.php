@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Http\RedirectResponse;
 use App\Http\Requests\StorefacturacionRequest;
 use App\Http\Requests\UpdatefacturacionRequest;
+use Carbon\Carbon;
 
 class FacturacionController extends Controller
 {
@@ -105,7 +106,8 @@ class FacturacionController extends Controller
             $fac->fc_cufd = $facEmitida->cufd;
             $fac->fc_cuis = $facEmitida->cuis;
             $fac->fc_numFac = $facEmitida->numeroFactura;
-            $fac->fc_fechaEmi = $facEmitida->fechaEmision;
+            // $fac->fc_fechaEmi = $facEmitida->fechaEmision;
+            $fac->fc_fechaEmi = Carbon::parse($facEmitida->fechaEmision)->format('Y-m-d h:i:s');
             $fac->fc_estDocFis = $facEmitida->estadoDocumentoFiscal;
             $fac->fc_docRecepSin = $facEmitida->codigoRecepcionSin;
             $fac->fc_codIntegracion = $facEmitida->codigoIntegracion;
@@ -139,7 +141,7 @@ class FacturacionController extends Controller
                 "nrofactura" => $fac->fc_numFac,
                 "cantidad" => $cantidadFacturas,
                 "respansePDF" => $responsePDF['archivo'],
-                "tipo"=>$tipo,
+                "tipo" => $tipo,
             ];
             return response($response, 201);
         }
@@ -159,6 +161,4 @@ class FacturacionController extends Controller
         return response($pdfDecodificado)->header('Content-Type', 'application/pdf')
             ->header('Content-Disposition', 'inline; filename="filename.pdf"');
     }
-
-
 }

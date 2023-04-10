@@ -1,4 +1,5 @@
 menuInicio = (menu) => {
+    console.clear()
     switch (menu) {
         case 'inicio':
             url = 'pagHome'
@@ -14,6 +15,9 @@ menuInicio = (menu) => {
             break;
         case 'turno':
             url = 'turno'
+            break;
+        case 'reporte':
+            url = 'reporte'
             break;
         case value:
             break;
