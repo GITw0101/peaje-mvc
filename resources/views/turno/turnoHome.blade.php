@@ -182,7 +182,7 @@
         $('#contINformeUsu').html(' Sin datos, Contactese con el Administrador del sistema.');
         nombre = $('.nombreUsuario').html() ?? '*****';
         html = `
-        <p>
+        <p style="font-size: 11px">
           Fecha: ${data.HORA} <br> 
           ----------------------- <br>   
           - Primer Numero de Factura: <br> ======> ${data.t_idFacturaIncio} <br>    

@@ -21,6 +21,8 @@ class reporteController extends Controller
         $total = 0;
         $moto = 0;
         $auto = 0;
+        // $turno=
+
         foreach (turno::get() as $key => $value) {
             $total += $value->t_Total ?? 0;
             $moto += ((unserialize($value->t_data))['moto'] ?? 0) * env('ENT_COSTO_MOTO');

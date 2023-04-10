@@ -235,7 +235,7 @@
 
                             <div class="user-info ps-3">
                                 <p class="user-name mb-0">{{ Auth::user()->CodUser }}</p>
-                                <p class="designattion mb-0 nombreUsuario" >{{ Auth::user()->name }}</p>
+                                <p class="designattion mb-0 nombreUsuario">{{ Auth::user()->name }}</p>
                             </div>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end">
@@ -362,6 +362,29 @@
     <script src="plugins/notifications/js/notification-custom-script.js"></script>
     <script src="plugins/datatable/js/jquery.dataTables.min.js"></script>
     <script src="plugins/datatable/js/dataTables.bootstrap5.min.js"></script>
+    <script src="plugins/chartjs/chart.min.js"></script>
+    
+    <script src="plugins/vectormap/jquery-jvectormap-2.0.2.min.js"></script>
+    <script src="plugins/vectormap/jquery-jvectormap-world-mill-en.js"></script>
+	<script src="plugins/jquery.easy-pie-chart/jquery.easypiechart.min.js"></script>
+	<script src="plugins/sparkline-charts/jquery.sparkline.min.js"></script>
+	<script src="plugins/jquery-knob/excanvas.js"></script>
+	<script src="plugins/jquery-knob/jquery.knob.js"></script>
+    
+    
+    
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+   
     <script>
         $(document).ready(function() {
             $('#example').DataTable();

@@ -66,7 +66,7 @@ Route::prefix('reporte')->middleware('auth')->group(function () {
 // todo =============>  RUTAS GENERALES  CONTROLADOR<===================
 
 Route::controller(facturacion::class)->group(function () {
-    Route::get('query_factura', 'queryDetalle_1');
+    Route::get('query_factura/{id}', 'queryDetalle_1');
 });
 Route::controller(turno::class)->group(function () {
     Route::get('query_turnoUser_1/{id}', 'query_turnoUser_1');

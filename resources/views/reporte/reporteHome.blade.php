@@ -15,7 +15,7 @@
                             aria-valuemin="0" aria-valuemax="100"></div>
                     </div>
                     <div class="d-flex align-items-center text-white">
-                        <p class="mb-0">Messages</p>
+                        <p class="mb-0">Total recaudado.</p>
                         <p class="mb-0 ms-auto">+2.2%<span><i class='bx bx-up-arrow-alt'></i></span></p>
                     </div>
                 </div>
@@ -35,7 +35,7 @@
                             aria-valuemin="0" aria-valuemax="100"></div>
                     </div>
                     <div class="d-flex align-items-center text-white">
-                        <p class="mb-0">Total Revenue</p>
+                        <p class="mb-0">Total Vehiculos</p>
                         <p class="mb-0 ms-auto">+1.2%<span><i class='bx bx-up-arrow-alt'></i></span></p>
                     </div>
                 </div>
@@ -55,7 +55,7 @@
                             aria-valuemin="0" aria-valuemax="100"></div>
                     </div>
                     <div class="d-flex align-items-center text-white">
-                        <p class="mb-0">Visitors</p>
+                        <p class="mb-0">Total Moto</p>
                         <p class="mb-0 ms-auto">+5.2%<span><i class='bx bx-up-arrow-alt'></i></span></p>
                     </div>
                 </div>
@@ -75,7 +75,7 @@
                             aria-valuemin="0" aria-valuemax="100"></div>
                     </div>
                     <div class="d-flex align-items-center text-white">
-                        <p class="mb-0">Total Orders</p>
+                        <p class="mb-0">Usuarios registrados.</p>
                         <p class="mb-0 ms-auto">+4.2%<span><i class='bx bx-up-arrow-alt'></i></span></p>
                     </div>
                 </div>
@@ -109,6 +109,11 @@
                     @foreach ($data['users'] as $u)
                         <li class="list-group-item bg-transparent">
                             <div class="d-flex align-items-center">
+                                <div class=" align-items-center" aling="rigth">
+                                    <button class="btn btn-facebook right"
+                                        onclick="selct_turnos({{ $u->id }})"><i
+                                            class="bx bx-arrow-to-right"></i></button>
+                                </div>
                                 <img src="{{ asset('images/avatars/user.png') }}" alt="user avatar"
                                     class="rounded-circle" width="55" height="55">
                                 <div class="ms-3">
@@ -116,11 +121,6 @@
                                             Bs.-: {{ $u->t_monto }}</small></h6>
                                     <p class="mb-0 small-font">{{ $u->name }}
                                     </p>
-                                </div>
-                                <div class=" align-items-center" aling="rigth">
-                                    <button class="btn btn-facebook right"
-                                        onclick="selct_turnos({{ $u->id }})"><i
-                                            class="bx bx-arrow-to-right"></i></button>
                                 </div>
                             </div>
                         </li>
@@ -155,39 +155,86 @@
                     </ul>
                     <div class="tab-content py-3">
                         <div class="tab-pane fade show active" id="dangerhome" role="tabpanel">
-                            <ul class="list-group list-group-flush review-list">
-                                @foreach ($data['users'] as $u)
-                                    <li class="list-group-item bg-transparent">
-                                        <div class="d-flex align-items-center">
-                                            <img src="{{ asset('images/avatars/user.png') }}" alt="user avatar"
-                                                class="rounded-circle" width="55" height="55">
-                                            <div class="ms-3">
-                                                <h6 class="mb-0">Cod: {{ $u->CodUser }} <small
-                                                        class="ms-4">Monto Recaudado
-                                                        Bs.-: {{ $u->t_monto }}</small></h6>
-                                                <p class="mb-0 small-font">{{ $u->name }}
-                                                </p>
-                                            </div>
-                                            <div class=" align-items-center" aling="rigth">
-                                                <button class="btn btn-facebook right"
-                                                    onclick="selct_turnos({{ $u->id }})"><i
-                                                        class="bx bx-arrow-to-right"></i></button>
-                                            </div>
-                                        </div>
-                                    </li>
-                                @endforeach
-                            </ul>
+                            <div class="card">
+                                <div class="card-body">
+                                    <table class="table  table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">CODIGO</th>
+                                                <th scope="col">FECHA</th>
+                                                <th scope="col"># FAC. INI.</th>
+                                                <th scope="col"># FAC. FIN.</th>
+                                                <th scope="col">TOTAL BS.-</th>
+                                                <th scope="col">DETALLE</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="selct_turnos">
+                                            <tr>
+                                                <th scope="row">---</th>
+                                                <td>---</td>
+                                                <td>---</td>
+                                                <td>---</td>
+                                                <td>---</td>
+                                                <td>---</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
                         </div>
                         <div class="tab-pane fade" id="dangerprofile" role="tabpanel">
-                            <p>Food truck fixie locavore, accusamus mcsweeney's marfa nulla single-origin coffee squid.
-                                Exercitation +1 labore velit, blog sartorial PBR leggings next level wes anderson
-                                artisan four loko farm-to-table craft beer twee. Qui photo booth letterpress, commodo
-                                enim craft beer mlkshk aliquip jean shorts ullamco ad vinyl cillum PBR. Homo nostrud
-                                organic, assumenda labore aesthetic magna delectus mollit. Keytar helvetica VHS salvia
-                                yr, vero magna velit sapiente labore stumptown. Vegan fanny pack odio cillum wes
-                                anderson 8-bit, sustainable jean shorts beard ut DIY ethical culpa terry richardson
-                                biodiesel. Art party scenester stumptown, tumblr butcher vero sint qui sapiente
-                                accusamus tattooed echo park.</p>
+                            <div class="col-12 col-lg-8 col-xl-8 d-flex" style="width: 800px">
+                                <div class="card radius-10 w-100">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div>
+                                                <h5 class="mb-0">Trafico</h5>
+                                            </div>
+                                            <div class="dropdown options ms-auto">
+                                                <div class="dropdown-toggle dropdown-toggle-nocaret"
+                                                    data-bs-toggle="dropdown">
+                                                    <i class='bx bx-dots-horizontal-rounded'></i>
+                                                </div>
+                                                <ul class="dropdown-menu">
+                                                    <li><a class="dropdown-item" href="javascript:;">Action</a></li>
+                                                    <li><a class="dropdown-item" href="javascript:;">Another
+                                                            action</a></li>
+                                                    <li><a class="dropdown-item" href="javascript:;">Something else
+                                                            here</a></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center ms-auto font-13 gap-2 my-3">
+                                            <span class="border px-1 rounded cursor-pointer"><i
+                                                    class="bx bxs-circle me-1 text-primary"></i>Vehiculo</span>
+                                            <span class="border px-1 rounded cursor-pointer"><i
+                                                    class="bx bxs-circle me-1 text-success"></i>Moto</span>
+                                        </div>
+                                        <div class="chart-container-1">
+                                            <canvas id="chart1"></canvas>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="row row-cols-1 row-cols-md-3 row-cols-xl-3 g-0 row-group text-center border-top">
+                                        <div class="col">
+                                            <div class="p-3">
+                                                <h5 class="mb-0">45.87M</h5>
+                                                <small class="mb-0">Vehiculo <span> <i
+                                                            class="bx bx-up-arrow-alt align-middle"></i>
+                                                    </span></small>
+                                            </div>
+                                        </div>
+                                        <div class="col">
+                                            <div class="p-3">
+                                                <h5 class="mb-0">15:48</h5>
+                                                <small class="mb-0">Moto <span> <i
+                                                            class="bx bx-up-arrow-alt align-middle"></i>
+                                                    </span></small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -195,25 +242,11 @@
         </div>
 
     </div>
-    <div class=" card radius-10">
-        <div class=" card-body">
-            <select class=" form-control " name="" id="selct_turnos">
-                <option value="">asdfasdf</option>
-                <option value="">asdfasdf</option>
-                <option value="">asdfasdf</option>
-                <option value="">asdfasdf</option>
-                <option value="">asdfasdf</option>
-                <option value="">asdfasdf</option>
-                <option value="">asdfasdf</option>
-                <option value="">asdfasdf</option>
-            </select>
-        </div>
-    </div>
     <div class="card radius-10">
         <div class="card-body">
             <div class="d-flex align-items-center">
                 <div>
-                    <h5 class="mb-0">Orders Summary</h5>
+                    <h5 class="mb-0">Lista de Facturas Emitidas:</h5>
                 </div>
 
                 <div class="dropdown options ms-auto">
@@ -240,184 +273,6 @@
                         </tr>
                     </thead>
                     <tbody>
-                        {{-- <tr>
-                            <td>#897656</td>
-                            <td>
-                                <div class="d-flex align-items-center">
-                                    <div class="recent-product-img">
-                                        <img src="assets/images/icons/chair.png" alt="">
-                                    </div>
-                                    <div class="ms-2">
-                                        <h6 class="mb-1 font-14">Light Blue Chair</h6>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>Brooklyn Zeo</td>
-                            <td>12 Jul 2020</td>
-                            <td>$64.00</td>
-                            <td>
-                                <div class="badge rounded-pill bg-light-info text-info w-100">In Progress</div>
-                            </td>
-                            <td>
-                                <div class="d-flex order-actions"> <a href="javascript:;" class=""><i
-                                            class="bx bx-cog"></i></a>
-                                    <a href="javascript:;" class="ms-4"><i class="bx bx-down-arrow-alt"></i></a>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>#987549</td>
-                            <td>
-                                <div class="d-flex align-items-center">
-                                    <div class="recent-product-img">
-                                        <img src="assets/images/icons/shoes.png" alt="">
-                                    </div>
-                                    <div class="ms-2">
-                                        <h6 class="mb-1 font-14">Green Sport Shoes</h6>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>Martin Hughes</td>
-                            <td>14 Jul 2020</td>
-                            <td>$45.00</td>
-                            <td>
-                                <div class="badge rounded-pill bg-light-success text-success w-100">Completed
-                                </div>
-                            </td>
-                            <td>
-                                <div class="d-flex order-actions"> <a href="javascript:;" class=""><i
-                                            class="bx bx-cog"></i></a>
-                                    <a href="javascript:;" class="ms-4"><i class="bx bx-down-arrow-alt"></i></a>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>#685749</td>
-                            <td>
-                                <div class="d-flex align-items-center">
-                                    <div class="recent-product-img">
-                                        <img src="assets/images/icons/headphones.png" alt="">
-                                    </div>
-                                    <div class="ms-2">
-                                        <h6 class="mb-1 font-14">Red Headphone 07</h6>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>Shoan Stephen</td>
-                            <td>15 Jul 2020</td>
-                            <td>$67.00</td>
-                            <td>
-                                <div class="badge rounded-pill bg-light-danger text-danger w-100">Cancelled</div>
-                            </td>
-                            <td>
-                                <div class="d-flex order-actions"> <a href="javascript:;" class=""><i
-                                            class="bx bx-cog"></i></a>
-                                    <a href="javascript:;" class="ms-4"><i class="bx bx-down-arrow-alt"></i></a>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>#887459</td>
-                            <td>
-                                <div class="d-flex align-items-center">
-                                    <div class="recent-product-img">
-                                        <img src="assets/images/icons/idea.png" alt="">
-                                    </div>
-                                    <div class="ms-2">
-                                        <h6 class="mb-1 font-14">Mini Laptop Device</h6>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>Alister Campel</td>
-                            <td>18 Jul 2020</td>
-                            <td>$87.00</td>
-                            <td>
-                                <div class="badge rounded-pill bg-light-success text-success w-100">Completed
-                                </div>
-                            </td>
-                            <td>
-                                <div class="d-flex order-actions"> <a href="javascript:;" class=""><i
-                                            class="bx bx-cog"></i></a>
-                                    <a href="javascript:;" class="ms-4"><i class="bx bx-down-arrow-alt"></i></a>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>#335428</td>
-                            <td>
-                                <div class="d-flex align-items-center">
-                                    <div class="recent-product-img">
-                                        <img src="assets/images/icons/user-interface.png" alt="">
-                                    </div>
-                                    <div class="ms-2">
-                                        <h6 class="mb-1 font-14">Purple Mobile Phone</h6>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>Keate Medona</td>
-                            <td>20 Jul 2020</td>
-                            <td>$75.00</td>
-                            <td>
-                                <div class="badge rounded-pill bg-light-info text-info w-100">In Progress</div>
-                            </td>
-                            <td>
-                                <div class="d-flex order-actions"> <a href="javascript:;" class=""><i
-                                            class="bx bx-cog"></i></a>
-                                    <a href="javascript:;" class="ms-4"><i class="bx bx-down-arrow-alt"></i></a>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>#224578</td>
-                            <td>
-                                <div class="d-flex align-items-center">
-                                    <div class="recent-product-img">
-                                        <img src="assets/images/icons/watch.png" alt="">
-                                    </div>
-                                    <div class="ms-2">
-                                        <h6 class="mb-1 font-14">Smart Hand Watch</h6>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>Winslet Maya</td>
-                            <td>22 Jul 2020</td>
-                            <td>$80.00</td>
-                            <td>
-                                <div class="badge rounded-pill bg-light-danger text-danger w-100">Cancelled</div>
-                            </td>
-                            <td>
-                                <div class="d-flex order-actions"> <a href="javascript:;" class=""><i
-                                            class="bx bx-cog"></i></a>
-                                    <a href="javascript:;" class="ms-4"><i class="bx bx-down-arrow-alt"></i></a>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>#447896</td>
-                            <td>
-                                <div class="d-flex align-items-center">
-                                    <div class="recent-product-img">
-                                        <img src="assets/images/icons/tshirt.png" alt="">
-                                    </div>
-                                    <div class="ms-2">
-                                        <h6 class="mb-1 font-14">T-Shirt Blue</h6>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>Emy Jackson</td>
-                            <td>28 Jul 2020</td>
-                            <td>$96.00</td>
-                            <td>
-                                <div class="badge rounded-pill bg-light-success text-success w-100">Completed
-                                </div>
-                            </td>
-                            <td>
-                                <div class="d-flex order-actions"> <a href="javascript:;" class=""><i
-                                            class="bx bx-cog"></i></a>
-                                    <a href="javascript:;" class="ms-4"><i class="bx bx-down-arrow-alt"></i></a>
-                                </div>
-                            </td>
-                        </tr> --}}
                     </tbody>
                 </table>
             </div>
@@ -426,3 +281,11 @@
 
 </div>
 <script src="{{ asset('Sys/js/reporte_1.js') }}"></script>
+
+{{-- <script src="js/index.js"></script> --}}
+
+<script>
+    $(function() {
+        $(".knob").knob();
+    });
+</script>
