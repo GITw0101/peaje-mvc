@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\facturacion;
 use App\Models\turno;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Dompdf\Dompdf;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Carbon\Carbon;
 
 class reporteController extends Controller
 {
@@ -24,11 +27,10 @@ class reporteController extends Controller
         $auto = 0;
         // $turno=
 
-        foreach (turno::get() as $key => $value) {
-            $total += $value->t_Total ?? 0;
-            $moto += ((unserialize($value->t_data))['moto'] ?? 0) * env('ENT_COSTO_MOTO');
-            $auto += ((unserialize($value->t_data))['vehiculo'] ?? 0) * env('ENT_COSTO_AUTO');
-        }
+
+        $moto = facturacion::where('fc_codigo', 200)->where('fc_tipo', 'm')->count() * env('ENT_COSTO_MOTO');
+        $auto = facturacion::where('fc_codigo', 200)->where('fc_tipo', 'v')->count() * env('ENT_COSTO_AUTO');
+        $total = $moto + $auto;
         $data = [
             'users' => $users,
             'total' => $total,
@@ -44,14 +46,44 @@ class reporteController extends Controller
      */
     public function query_report_t1(Request $request)
     {
-        $pdf = new Dompdf();
-        $pdf->loadHtml(view('reporte.reporte_1')->render());
+        $fecha_1 = Carbon::parse($request->input('f1'))->format('Y-m-d');
+        $fecha_2 = Carbon::parse($request->input('f2'))->format('Y-m-d');
+        $usu = user::get();
+        foreach ($usu as $key => $value) {
+            $usu[$key]['motoU'] = facturacion::where('fc_codigo', 200)->where('fc_tipo', 'm')->where('ca_idUsu', $value->id)->whereBetween('created_at', [$fecha_1, $fecha_2])->count();
+            $usu[$key]['autoU'] = facturacion::where('fc_codigo', 200)->where('fc_tipo', 'v')->where('ca_idUsu', $value->id)->whereBetween('created_at', [$fecha_1, $fecha_2])->count();
+            $usu[$key]['moto'] = facturacion::where('fc_codigo', 200)->where('fc_tipo', 'm')->where('ca_idUsu', $value->id)->whereBetween('created_at', [$fecha_1, $fecha_2])->count() * env('ENT_COSTO_MOTO');
+            $usu[$key]['auto'] = facturacion::where('fc_codigo', 200)->where('fc_tipo', 'v')->where('ca_idUsu', $value->id)->whereBetween('created_at', [$fecha_1, $fecha_2])->count() * env('ENT_COSTO_AUTO');
+            $usu[$key]['total'] = $usu[$key]['moto'] + $usu[$key]['auto'];
+        }
+        $total = array();
 
-        // Opcional: Establecer opciones de configuración (márgenes, tamaño de papel, etc.)
-        $pdf->setPaper('A4', 'portrait');
+        $total['tMoto'] = facturacion::where('fc_codigo', 200)->where('fc_tipo', 'm')->whereBetween('created_at', [$fecha_1, $fecha_2])->count() * env('ENT_COSTO_MOTO');
+        $total['tAuto'] = facturacion::where('fc_codigo', 200)->where('fc_tipo', 'v')->whereBetween('created_at', [$fecha_1, $fecha_2])->count() * env('ENT_COSTO_AUTO');
+        $total['tGen'] = $total['tMoto'] + $total['tAuto'];
+        $total['fecha'] = Carbon::parse($request->input('f1'))->format('d-m-Y') . ' a ' . Carbon::parse($request->input('f2'))->format('d-m-Y');
+
+
+
+
+
+
+
+
+
+        $data = [
+            'user' => $usu,
+            'total' => $total,
+        ];
+
+        // return view('reporte.reporte_1',$data);
+        $pdf = new Dompdf();
+        $pdf->loadHtml(view('reporte.reporte_1', $data));
+        $pdf->setPaper('A4', 'letter');
+        $pdf->render();
 
         // Generar el archivo PDF y enviarlo como descarga
-        return $pdf->stream('archivo.pdf',['Attachment' => false]);
+        return $pdf->stream('archivo.pdf', ['Attachment' => false]);
     }
 
     /**
