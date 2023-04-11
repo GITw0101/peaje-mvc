@@ -46,6 +46,42 @@ class reporteController extends Controller
      */
     public function query_report_t1(Request $request)
     {
+        if ($request->input('tipo') == 'dia') {
+            $turnos = turno::join('users', 'users.id', 'turnos.ca_idUsu')->select('turnos.*', 'users.name')->get();
+            $totalA = intval(0);
+            $totalM = intval(0);
+            $totalT = intval(0);
+            foreach ($turnos as $key => $value) {
+                $turnos[$key]['data'] = unserialize($value->t_data)?? ['vehiculo' => 0, 'moto' => 0];
+                $dat = unserialize($value->t_data) ?? ['vehiculo' => 0, 'moto' => 0];
+                // $totalA = $totalA + (intval($turnos[$key]['data']['vehiculo']) ?? 0);
+                // $totalM = $totalM + (intval($turnos[$key]['data']['moto']) ?? 0);
+                // $totalT = $totalT + (intval($value->t_Total) ?? 0);
+            }
+            return $turnos;
+
+
+            $data = ['turnos' => $turnos, 'tt' => $totalT, 'ta' => $totalA, 'tm' => $totalM];
+            $pdf = new Dompdf();
+            $pdf->loadHtml(view('reporte.reporte_2', $data));
+            $pdf->setPaper('A4', 'letter');
+            $pdf->render();
+
+            // Generar el archivo PDF y enviarlo como descarga
+            return $pdf->stream('archivo.pdf', ['Attachment' => false]);
+        }
+
+
+
+
+
+
+
+
+
+
+
+
         $fecha_1 = Carbon::parse($request->input('f1'))->format('Y-m-d');
         $fecha_2 = Carbon::parse($request->input('f2'))->format('Y-m-d');
         $usu = user::get();
@@ -62,14 +98,6 @@ class reporteController extends Controller
         $total['tAuto'] = facturacion::where('fc_codigo', 200)->where('fc_tipo', 'v')->whereBetween('created_at', [$fecha_1, $fecha_2])->count() * env('ENT_COSTO_AUTO');
         $total['tGen'] = $total['tMoto'] + $total['tAuto'];
         $total['fecha'] = Carbon::parse($request->input('f1'))->format('d-m-Y') . ' a ' . Carbon::parse($request->input('f2'))->format('d-m-Y');
-
-
-
-
-
-
-
-
 
         $data = [
             'user' => $usu,

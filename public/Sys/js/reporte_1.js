@@ -166,12 +166,22 @@ var options = {
 var chart = new ApexCharts(document.querySelector("#grafico1"), options);
 chart.render();
 
-genReport = () => {
-    fecha_1 = $('#inp_report_f1').val();
-    fecha_2 = $('#inp_report_f2').val();
+genReport = (tipo = 1) => {
+    if (tipo == 1) {
+        fecha_1 = $('#inp_report_f1').val();
+        fecha_2 = $('#inp_report_f2').val();
 
-    url = 'query_report_t1/?' + 'f1=' + fecha_1 + '&f2=' + fecha_2
+        url = 'query_report_t1/?' + 'f1=' + fecha_1 + '&f2=' + fecha_2
 
-    $('#emb_pdf_repor1').attr('src', url);
-    $('#md_pdf1').modal('show');
+        $('#emb_pdf_repor1').attr('src', url);
+        $('#md_pdf1').modal('show');
+    }
+    if (tipo == 2) {
+        fecha_1 = $('#inp_report_dia').val();
+
+        url = 'query_report_t1/?' + 'f1=' + fecha_1 +'&tipo=dia'  
+
+        $('#emb_pdf_repor1').attr('src', url);
+        $('#md_pdf1').modal('show');
+    }
 }

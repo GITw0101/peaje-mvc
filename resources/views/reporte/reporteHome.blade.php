@@ -212,7 +212,10 @@
                                     <button class=" btn btn-block btn-facebook btn-sm"
                                         onclick="genReport()">Visualizar</button>
                                 </div>
-                                <div class=" col-6"></div>
+                                <div class=" col-6">
+                                    <input class=" form-control" type="date" id="inp_report_dia">
+                                    <button class="btn btn-facebook" onclick="genReport(2)">Visualizar</button>
+                                </div>
                             </div>
                         </div>
                     </div>
