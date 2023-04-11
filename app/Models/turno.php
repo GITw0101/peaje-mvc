@@ -15,10 +15,10 @@ class turno extends Model
         $data = turno::where('t_idUsuario', $id)->get();
         foreach ($data as $key => $value) {
             $data[$key]['FECHA'] = Carbon::parse($value->created_at)->format('d-m-Y h:i');
-            // $data[$key]['t_idFacturaIncio'] = facturacion::where('id', $value->t_idFacturaIncio)->value('fc_numFac') ?? "--";
-            $data[$key]['t_idFacturaIncio'] = $value->t_idFacturaIncio ?? "--";
-            // $data[$key]['t_idFinal'] = facturacion::where('id', $value->t_idFinal)->value('fc_numFac') ?? "--";
-            $data[$key]['t_idFinal'] =  $value->t_idFinal ?? "--";
+            $data[$key]['t_idFacturaIncio'] = facturacion::where('id', $value->t_idFacturaIncio)->value('fc_numFac') ?? "--";
+            // $data[$key]['t_idFacturaIncio'] = $value->t_idFacturaIncio ?? "--";
+            $data[$key]['t_idFinal'] = facturacion::where('id', $value->t_idFinal)->value('fc_numFac') ?? "--";
+            // $data[$key]['t_idFinal'] =  $value->t_idFinal ?? "--";
         }
         return $data;
     }
