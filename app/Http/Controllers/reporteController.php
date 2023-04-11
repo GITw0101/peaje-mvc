@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\turno;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Dompdf\Dompdf;
 
 class reporteController extends Controller
 {
@@ -41,9 +42,16 @@ class reporteController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function query_report_t1(Request $request)
     {
-        //
+        $pdf = new Dompdf();
+        $pdf->loadHtml(view('reporte.reporte_1')->render());
+
+        // Opcional: Establecer opciones de configuración (márgenes, tamaño de papel, etc.)
+        $pdf->setPaper('A4', 'portrait');
+
+        // Generar el archivo PDF y enviarlo como descarga
+        return $pdf->stream('archivo.pdf',['Attachment' => false]);
     }
 
     /**

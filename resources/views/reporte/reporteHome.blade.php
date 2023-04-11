@@ -152,12 +152,23 @@
                                 </div>
                             </a>
                         </li>
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link" data-bs-toggle="tab" href="#exportPrint" role="tab"
+                                aria-selected="false">
+                                <div class="d-flex align-items-center">
+                                    <div class="tab-icon"><i class='bx bx-printer font-18 me-1'></i>
+                                    </div>
+                                    <div class="tab-title">Exportar / Imprimir</div>
+                                </div>
+                            </a>
+                        </li>
                     </ul>
+
                     <div class="tab-content py-3">
                         <div class="tab-pane fade show active" id="dangerhome" role="tabpanel">
                             <div class="card">
                                 <div class="card-body">
-                                    <table class="table  table-striped">
+                                    <table class="table  table-striped" style="width: 900px">
                                         <thead>
                                             <tr>
                                                 <th scope="col">CODIGO</th>
@@ -183,57 +194,25 @@
                             </div>
                         </div>
                         <div class="tab-pane fade" id="dangerprofile" role="tabpanel">
-                            <div class="col-12 col-lg-8 col-xl-8 d-flex" style="width: 800px">
-                                <div class="card radius-10 w-100">
-                                    <div class="card-body">
-                                        <div class="d-flex align-items-center">
-                                            <div>
-                                                <h5 class="mb-0">Trafico</h5>
-                                            </div>
-                                            <div class="dropdown options ms-auto">
-                                                <div class="dropdown-toggle dropdown-toggle-nocaret"
-                                                    data-bs-toggle="dropdown">
-                                                    <i class='bx bx-dots-horizontal-rounded'></i>
-                                                </div>
-                                                <ul class="dropdown-menu">
-                                                    <li><a class="dropdown-item" href="javascript:;">Action</a></li>
-                                                    <li><a class="dropdown-item" href="javascript:;">Another
-                                                            action</a></li>
-                                                    <li><a class="dropdown-item" href="javascript:;">Something else
-                                                            here</a></li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                        <div class="d-flex align-items-center ms-auto font-13 gap-2 my-3">
-                                            <span class="border px-1 rounded cursor-pointer"><i
-                                                    class="bx bxs-circle me-1 text-primary"></i>Vehiculo</span>
-                                            <span class="border px-1 rounded cursor-pointer"><i
-                                                    class="bx bxs-circle me-1 text-success"></i>Moto</span>
-                                        </div>
-                                        <div class="chart-container-1">
-                                            <canvas id="chart1"></canvas>
-                                        </div>
+                            <div id="grafico1" style="width: 900px"></div>
+
+                        </div>
+                        <div class="tab-pane fade" id="exportPrint" role="tabpanel">
+                            <div id="grafico1" style="width: 900px"></div>
+                            <div class=" row">
+                                <div class=" col-6 row">
+                                    <div class=" col-6">
+                                        <p>Fecha Inicial</p>
+                                        <input class=" form-control" type="date" id="inp_report_f1">
                                     </div>
-                                    <div
-                                        class="row row-cols-1 row-cols-md-3 row-cols-xl-3 g-0 row-group text-center border-top">
-                                        <div class="col">
-                                            <div class="p-3">
-                                                <h5 class="mb-0">45.87M</h5>
-                                                <small class="mb-0">Vehiculo <span> <i
-                                                            class="bx bx-up-arrow-alt align-middle"></i>
-                                                    </span></small>
-                                            </div>
-                                        </div>
-                                        <div class="col">
-                                            <div class="p-3">
-                                                <h5 class="mb-0">15:48</h5>
-                                                <small class="mb-0">Moto <span> <i
-                                                            class="bx bx-up-arrow-alt align-middle"></i>
-                                                    </span></small>
-                                            </div>
-                                        </div>
+                                    <div class=" col-6">
+                                        <p>Fecha Inicial</p>
+                                        <input class=" form-control" type="date" id="inp_report_f2">
                                     </div>
+                                    <button class=" btn btn-block btn-facebook btn-sm"
+                                        onclick="genReport()">Visualizar</button>
                                 </div>
+                                <div class=" col-6"></div>
                             </div>
                         </div>
                     </div>
@@ -280,12 +259,21 @@
     </div>
 
 </div>
+<div class="modal fade" id="md_pdf1" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Visualizador</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+               <embed id="emb_pdf_repor1" src="" type="" width="900px" type="application/pdf">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Save changes</button>
+            </div>
+        </div>
+    </div>
+</div>
 <script src="{{ asset('Sys/js/reporte_1.js') }}"></script>
-
-{{-- <script src="js/index.js"></script> --}}
-
-<script>
-    $(function() {
-        $(".knob").knob();
-    });
-</script>

@@ -363,28 +363,29 @@
     <script src="plugins/datatable/js/jquery.dataTables.min.js"></script>
     <script src="plugins/datatable/js/dataTables.bootstrap5.min.js"></script>
     <script src="plugins/chartjs/chart.min.js"></script>
-    
+
     <script src="plugins/vectormap/jquery-jvectormap-2.0.2.min.js"></script>
     <script src="plugins/vectormap/jquery-jvectormap-world-mill-en.js"></script>
-	<script src="plugins/jquery.easy-pie-chart/jquery.easypiechart.min.js"></script>
-	<script src="plugins/sparkline-charts/jquery.sparkline.min.js"></script>
-	<script src="plugins/jquery-knob/excanvas.js"></script>
-	<script src="plugins/jquery-knob/jquery.knob.js"></script>
-    
-    
-    
+    <script src="plugins/jquery.easy-pie-chart/jquery.easypiechart.min.js"></script>
+    <script src="plugins/sparkline-charts/jquery.sparkline.min.js"></script>
+    <script src="plugins/jquery-knob/excanvas.js"></script>
+    <script src="plugins/jquery-knob/jquery.knob.js"></script>
 
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-   
+    <script src="plugins/apexcharts-bundle/js/apexcharts.min.js"></script>
+    {{-- <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script> --}}
+
+
+
+
+
+
+
+
+
+
+
+
+
     <script>
         $(document).ready(function() {
             $('#example').DataTable();
