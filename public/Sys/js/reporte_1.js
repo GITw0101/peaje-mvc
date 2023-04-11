@@ -1,4 +1,5 @@
 
+
 url = "query_factura/5"
 table = $('#histFact').DataTable({
     ajax: url,
@@ -57,6 +58,7 @@ table = $('#histFact').DataTable({
     ],
 });
 
+
 selct_turnos = (id) => {
     console.log(id);
     fetch('query_turnoUser_1/' + id)
@@ -66,8 +68,7 @@ selct_turnos = (id) => {
 }
 showOoptions = (data) => {
     console.log(data);
-    option = data.map(function (e, i) {
-        console.log(e);
+    option = data.turnos.map(function (e, i) {
         return opt = `
         <tr>
             <th scope="row">T-${e.id}</th>
@@ -79,8 +80,8 @@ showOoptions = (data) => {
         </tr>
         `
     });
-    console.log(option);
     $('#selct_turnos').html(option);
+    updateGrafico(data);
 }
 
 showHistFact = (id) => {
@@ -88,79 +89,89 @@ showHistFact = (id) => {
     console.log(url);
     table.ajax.url(url).load();
 }
-// chart1
-var ctx = document.getElementById('chart1').getContext('2d');
-var myChart = new Chart(ctx, {
-    type: 'line',
-    data: {
-        labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"],
-        datasets: [
-            {
-                label: 'Autos',
-                data: [5,6,8, 3, 6, 5, 1, 6, 7, 8],
-                backgroundColor: [
-                    '#d93f3a'
-                ],
-                fill: {
-                    target: 'origin',
-                    above: 'rgb(195, 43, 56)',   // Area will be red above the origin
-                    below: 'rgb(195, 43, 56)'   // And blue below the origin
-                },
-                tension: 0.4,
-                borderColor: [
-                    '#d93f3a'
-                ],
-                pointRadius: "0",
-                borderWidth: 3
+updateGrafico = (data) => {
+    chart.updateOptions({
+        series: [{
+            name: 'Vehiculos',
+            data: data.auto
+        }, {
+            name: 'Motos',
+            data: data.moto
+        }],
+        chart: {
+            foreColor: '#9ba7b2',
+            height: 360,
+            type: 'area',
+            zoom: {
+                enabled: false
             },
-            {
-                label: 'Autos',
-                data: [3, 3, 8, 5, 7, 4, 6, 4, 6, 3],
-                backgroundColor: [
-                    '#5e72e4'
-                ],
-                fill: {
-                    target: 'origin',
-                    above: 'rgb(94 114 228)',   // Area will be red above the origin
-                    below: 'rgb(94 114 228)'   // And blue below the origin
-                },
-                tension: 0.4,
-                borderColor: [
-                    '#5e72e4'
-                ],
-                pointRadius: "0",
-                borderWidth: 3
+            toolbar: {
+                show: true
             },
-            {
-                label: 'Moto',
-                data: [7, 5, 14, 7, 12, 6, 10, 6, 11, 5],
-                backgroundColor: [
-                    '#2dce89'
-                ],
-                fill: {
-                    target: 'origin',
-                    above: 'rgb(45 206 137)',   // Area will be red above the origin
-                    below: 'rgb(45 206 137)'    // And blue below the origin
-                },
-                tension: 0.4,
-                borderColor: [
-                    '#2dce89'
-                ],
-                pointRadius: "0",
-                borderWidth: 1
-            }]
-    },
-    options: {
-        maintainAspectRatio: false,
-        plugins: {
-            legend: {
-                display: false,
+        },
+        colors: ["#5e72e4", '#23bd7b'],
+        title: {
+            text: 'Estado de recaudación',
+            align: 'left',
+            style: {
+                fontSize: "16px",
+                color: '#666'
             }
         },
-        scales: {
-            y: {
-                beginAtZero: true
-            }
+        dataLabels: {
+            enabled: false
+        },
+        stroke: {
+            curve: 'smooth'
+        },
+        xaxis: {
+            type: 'datetime',
+            categories: data.turno_i
+        },
+    })
+}
+var options = {
+    series: [{
+        name: "Desktops",
+        data: [0]
+    }],
+    chart: {
+        height: 350,
+        type: 'line',
+        zoom: {
+            enabled: false
         }
+    },
+    dataLabels: {
+        enabled: false
+    },
+    stroke: {
+        curve: 'straight'
+    },
+    title: {
+        text: 'Estado de recaudación',
+        align: 'left'
+    },
+    grid: {
+        row: {
+            colors: ['#f3f3f3', 'transparent'], // takes an array which will be repeated on columns
+            opacity: 0.5
+        },
+    },
+    xaxis: {
+        categories: [],
     }
-});
+};
+
+var chart = new ApexCharts(document.querySelector("#grafico1"), options);
+chart.render();
+
+genReport = () => {
+    fecha_1 = $('#inp_report_f1').val();
+    fecha_2 = $('#inp_report_f2').val();
+
+    url = 'query_report_t1/?' + 'f1=' + fecha_1 + '&f2=' + fecha_2
+
+    $('#emb_pdf_repor1').attr('src', url);
+    $('#md_pdf1').modal('show');
+}

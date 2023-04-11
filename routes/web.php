@@ -71,4 +71,7 @@ Route::controller(facturacion::class)->group(function () {
 Route::controller(turno::class)->group(function () {
     Route::get('query_turnoUser_1/{id}', 'query_turnoUser_1');
 });
+Route::controller(reporteController::class)->group(function () {
+    Route::get('query_report_t1','query_report_t1');
+});
 // todo =============>  RUTAS GENERALES  CONTROLADOR<===================

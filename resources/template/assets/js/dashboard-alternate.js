@@ -79,7 +79,7 @@ var options = {
         }
     }
 };
-var chart = new ApexCharts(document.querySelector("#chart1"), options);
+ chart = new ApexCharts(document.querySelector("#chart1"), options);
 chart.render();
 
 
