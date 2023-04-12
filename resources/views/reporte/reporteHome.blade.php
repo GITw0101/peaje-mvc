@@ -249,6 +249,7 @@
                         <tr>
                             <th>FECHA</th>
                             <th>SIAT VERIFICACIÓN</th>
+                            <th>TIPO</th>
                             <th>URL SIAT</th>
                             <th>NUMERO FACTURA</th>
                             <th>ESTADO</th>

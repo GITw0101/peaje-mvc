@@ -42,6 +42,17 @@ table = $('#histFact').DataTable({
     },
     {
         "render": function (data, type, full, meta) {
+            text = '---'
+            if (full.fc_tipo == 'm') {
+                text = 'moto'
+            } if (full.fc_tipo == 'v') {
+                text = 'Auto'
+            }
+            return text
+        }
+    },
+    {
+        "render": function (data, type, full, meta) {
             return ttbody =
                 `<a href="${full.fc_urlSin}" target="_blank">
                 <i class="bx bx-directions"></i> Abrir Link Siat Facturación
@@ -179,7 +190,7 @@ genReport = (tipo = 1) => {
     if (tipo == 2) {
         fecha_1 = $('#inp_report_dia').val();
 
-        url = 'query_report_t1/?' + 'f1=' + fecha_1 +'&tipo=dia'  
+        url = 'query_report_t1/?' + 'f1=' + fecha_1 + '&tipo=dia'
 
         $('#emb_pdf_repor1').attr('src', url);
         $('#md_pdf1').modal('show');
