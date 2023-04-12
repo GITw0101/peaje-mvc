@@ -46,25 +46,31 @@ class reporteController extends Controller
      */
     public function query_report_t1(Request $request)
     {
+        $nombreImagen = "images/naabol.jpg";
+        $imagenBase64 = "data:image/png;base64," . base64_encode(file_get_contents($nombreImagen));
+        $f1 = Carbon::parse($request->f1);
         if ($request->input('tipo') == 'dia') {
-            $turnos = turno::join('users', 'users.id', 'turnos.ca_idUsu')->select('turnos.*', 'users.name')->get();
+            $turnos = turno::whereDate('turnos.created_at', $f1->format('Y-m-d'))->join('users', 'users.id', 'turnos.ca_idUsu')->select('turnos.*', 'users.name')->get();
             $totalA = intval(0);
             $totalM = intval(0);
-            $totalT = intval(0);
+            $totalT = 0;
             foreach ($turnos as $key => $value) {
-                $turnos[$key]['data'] = unserialize($value->t_data)?? ['vehiculo' => 0, 'moto' => 0];
-                $dat = unserialize($value->t_data) ?? ['vehiculo' => 0, 'moto' => 0];
-                // $totalA = $totalA + (intval($turnos[$key]['data']['vehiculo']) ?? 0);
-                // $totalM = $totalM + (intval($turnos[$key]['data']['moto']) ?? 0);
-                // $totalT = $totalT + (intval($value->t_Total) ?? 0);
+                $turnos[$key]['data'] = ($value->t_data != null) ? unserialize($value->t_data) : ['vehiculo' => 0, 'moto' => 0];
+                $totalA += $turnos[$key]['data']['vehiculo']*env('ENT_COSTO_AUTO');
+                $totalM += $turnos[$key]['data']['moto']*env('ENT_COSTO_MOTO');
+                $totalT += $value->t_Total;
             }
-            return $turnos;
-
-
-            $data = ['turnos' => $turnos, 'tt' => $totalT, 'ta' => $totalA, 'tm' => $totalM];
+            $data = [
+                'turnos' => $turnos,
+                'tt' => $totalT,
+                'ta' => $totalA,
+                'tm' => $totalM,
+                'img' => $imagenBase64,
+                'fecha' => $f1->format('d-m-Y')
+            ];
             $pdf = new Dompdf();
             $pdf->loadHtml(view('reporte.reporte_2', $data));
-            $pdf->setPaper('A4', 'letter');
+            $pdf->setPaper('letter', 'letter');
             $pdf->render();
 
             // Generar el archivo PDF y enviarlo como descarga
@@ -99,9 +105,13 @@ class reporteController extends Controller
         $total['tGen'] = $total['tMoto'] + $total['tAuto'];
         $total['fecha'] = Carbon::parse($request->input('f1'))->format('d-m-Y') . ' a ' . Carbon::parse($request->input('f2'))->format('d-m-Y');
 
+        $nombreImagen = "images/naabol.jpg";
+        $imagenBase64 = "data:image/png;base64," . base64_encode(file_get_contents($nombreImagen));
+
         $data = [
             'user' => $usu,
             'total' => $total,
+            'img' => $imagenBase64,
         ];
 
         // return view('reporte.reporte_1',$data);
