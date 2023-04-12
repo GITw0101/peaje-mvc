@@ -186,6 +186,11 @@
                 <div class="col" id="miDiv">
                     <div class="card-body">
                         <h5 class="card-title">Ultimas Facturas Emitidas</h5>
+                        <p class=" text-bg-danger"> 
+                            Estas opciones deben ser usadas en caso de no imprimirse <br>
+                            Su uso es monitorizado por sistema.
+                            
+                        </p>
                         <hr />
                         <div class="row row-cols-auto g-3" id="contSecFac">
                             @foreach ($ultimas as $u)

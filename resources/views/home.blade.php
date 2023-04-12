@@ -40,7 +40,7 @@
     <link rel="stylesheet" href="{{ asset('css/header-colors.css') }}" />
     <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.4.120/build/pdf.min.js"></script>
     <link href="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.4.120/web/pdf_viewer.min.css" rel="stylesheet">
-    <title>SONNER</title>
+    <title>NAABOL | PEAJE</title>
 </head>
 
 <body>
@@ -50,7 +50,7 @@
         <div class="sidebar-wrapper" data-simplebar="true">
             <div class="sidebar-header">
                 <div>
-                    <img src="{{ asset('images/LOGO_NAABOL_2.png') }}" class="logo-icon" alt="logo icon">
+                    <img src="{{ asset('images/naabol.png') }}" class="logo-icon" alt="logo icon">
                 </div>
                 <div>
                     <h4 class="logo-text">PEAJE</h4>
@@ -84,46 +84,48 @@
                 <li class="menu-label">Menu</li>
                 <li>
                     <a href="#" onclick="menuInicio('inicio')">
-                        <div class="parent-icon"><i class="bx bx-diamond"></i>
+                        <div class="parent-icon"><i class="bx bx-home"></i>
                         </div>
                         <div class="menu-title">Inicio</div>
                     </a>
                 </li>
                 <li>
-                    <a href="#" onclick="menuInicio('vehiculos')">
-                        <div class="parent-icon"><i class="bx bx-diamond"></i>
-                        </div>
-                        <div class="menu-title">Vehiculos</div>
-                    </a>
-                </li>
-                <li>
                     <a href="#" onclick="menuInicio('peaje')">
-                        <div class="parent-icon"><i class="bx bx-diamond"></i>
+                        <div class="parent-icon"><i class="bx bx-sticker"></i>
                         </div>
                         <div class="menu-title">Peaje</div>
                     </a>
                 </li>
                 <li>
-                    <a href="#" onclick="menuInicio('suscripcion')">
-                        <div class="parent-icon"><i class="bx bx-diamond"></i>
-                        </div>
-                        <div class="menu-title">Suscripción</div>
-                    </a>
-                </li>
-                <li>
                     <a href="#" onclick="menuInicio('turno')">
-                        <div class="parent-icon"><i class="bx bx-diamond"></i>
+                        <div class="parent-icon"><i class="bx bx-table"></i>
                         </div>
                         <div class="menu-title">Gestion - Turno</div>
                     </a>
                 </li>
-                <li>
-                    <a href="#" onclick="menuInicio('reporte')">
-                        <div class="parent-icon"><i class="bx bx-diamond"></i>
-                        </div>
-                        <div class="menu-title">Reportes</div>
-                    </a>
-                </li>
+                @if (Auth::user()->tipo == 1)
+                    <li>
+                        <a href="#" onclick="menuInicio('vehiculos')">
+                            <div class="parent-icon"><i class="bx bx-car"></i>
+                            </div>
+                            <div class="menu-title">Vehiculos</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="menuInicio('suscripcion')">
+                            <div class="parent-icon"><i class="bx bx-rename"></i>
+                            </div>
+                            <div class="menu-title">Suscripción</div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" onclick="menuInicio('reporte')">
+                            <div class="parent-icon"><i class="bx bxs-report"></i>
+                            </div>
+                            <div class="menu-title">Reportes</div>
+                        </a>
+                    </li>
+                @endif
             </ul>
             <!--end navigation-->
         </div>

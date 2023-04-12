@@ -244,15 +244,17 @@
                             <thead>
                                 <tr>
                                     {{-- <th>#</th> --}}
+                                    <th class="text-left">H.C.</th>
                                     <th class="text-left">Nombre</th>
-                                    <th class="text-right" colspan="2">Auto</th>
                                     <th class="text-right" colspan="2">Moto</th>
+                                    <th class="text-right" colspan="2">Auto</th>
                                     <th class="text-right">Total </th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($turnos as $u)
                                     <tr>
+                                        <td class="text-left" style="font-size: 10px">{{ $u->hora }}</td>
                                         <td class="text-left">{{ $u->name }}</td>
                                         <td class="unit">{{ $u->data['moto'] }}</td>
                                         <td class="unit">Bs.- {{ $u->data['moto'] *env('ENT_COSTO_MOTO') }}</td>

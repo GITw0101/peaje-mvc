@@ -56,6 +56,7 @@ class reporteController extends Controller
             $totalT = 0;
             foreach ($turnos as $key => $value) {
                 $turnos[$key]['data'] = ($value->t_data != null) ? unserialize($value->t_data) : ['vehiculo' => 0, 'moto' => 0];
+                $turnos[$key]['hora'] = Carbon::parse($value->created_at)->format('h:i');
                 $totalA += $turnos[$key]['data']['vehiculo']*env('ENT_COSTO_AUTO');
                 $totalM += $turnos[$key]['data']['moto']*env('ENT_COSTO_MOTO');
                 $totalT += $value->t_Total;
