@@ -19,16 +19,16 @@ class turno extends Model
         $array_auto = array();
         $array_turno = array();
         foreach ($data as $key => $value) {
-            $data[$key]['FECHA'] = Carbon::parse($value->created_at)->format('d-m-Y h:i');
+            $data[$key]['FECHA'] = Carbon::parse($value->created_at)->format('d-m-Y H:i');
             // $data[$key]['t_idFacturaIncio'] = facturacion::where('id', $value->t_idFacturaIncio)->value('fc_numFac') ?? "--";
-            $data[$key]['t_idFacturaIncio'] = $value->t_idFacturaIncio ?? "--";
+            $data[$key]['t_idFacturaIncio'] = facturacion::where('id', $value->t_idFacturaIncio)->value('fc_numFac') ?? "--";
             // $data[$key]['t_idFinal'] = facturacion::where('id', $value->t_idFinal)->value('fc_numFac') ?? "--";
-            $data[$key]['t_idFinal'] =  $value->t_idFinal ?? "--";
+            $data[$key]['t_idFinal'] = facturacion::where('id', $value->t_idFinal)->value('fc_numFac') ?? "--";
             $moto = unserialize($value->t_data)['moto'] ?? 0;
             $vehiculo = unserialize($value->t_data)['vehiculo'] ?? 0;
             $turno_i = 'T-' . $value->id . ':' .
                 Carbon::parse($value->created_at)->format('d') . '-' .
-                $meses[Carbon::parse($value->created_at)->format('m')-1];
+                $meses[Carbon::parse($value->created_at)->format('m') - 1];
             array_push($array_moto, $moto);
             array_push($array_auto, $vehiculo);
             array_push($array_turno, $turno_i);

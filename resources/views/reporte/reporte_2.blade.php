@@ -177,7 +177,7 @@
             text-align: center;
             color: #777;
             border-top: 1px solid #aaa;
-            padding: 8px 0
+            padding: 0px 0
         }
 
         @media print {
@@ -244,16 +244,16 @@
                             <thead>
                                 <tr>
                                     {{-- <th>#</th> --}}
-                                    <th class="text-left">H.C.</th>
-                                    <th class="text-left">Nombre</th>
-                                    <th class="text-right"><strong> Inicio - Final</strong></th>
-                                    <th class="text-right"><strong> Detalle</strong></th>
-                                    <th class="text-right">Total </th>
+                                    <th class="text-left" style="width: 5%">H.C.</th>
+                                    <th class="text-left" style="width: 10%">Nombre</th>
+                                    <th class="text-right" style="width: 30%"><strong> Inicio - Final</strong></th>
+                                    <th class="text-right" style="width: 35%"><strong> Detalle</strong></th>
+                                    <th class="text-right" style="width: 10%">Total </th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($turnos as $u)
-                                    <tr>
+                                    <tr style="border-top: 0px">
                                         <td class="text-left" style="font-size: 10px">{{ $u->hora }}</td>
                                         <td class="text-left">{{ $u->name }}</td>
                                         <td>
@@ -264,11 +264,13 @@
                                             <br>{{ $u->dato_2['fecha'] }}
                                         </td>
                                         <td class="unit">
-                                            Total Autos Bs.- <strong>{{ $u->data['vehiculo'] * env('ENT_COSTO_AUTO') }}</strong><br>
-                                            Total Facturas: {{ $u->data['vehiculo'] }} 
+                                            Total Autos Bs.-
+                                            <strong>{{ $u->data['vehiculo'] * env('ENT_COSTO_AUTO') }}</strong><br>
+                                            Total Facturas: {{ $u->data['vehiculo'] }}
                                             <hr>
-                                            Total Motos Bs.- <strong> {{ $u->data['moto'] * env('ENT_COSTO_MOTO') }}</strong><br>
-                                            Total Facturas: {{ $u->data['moto'] }} 
+                                            Total Motos Bs.- <strong>
+                                                {{ $u->data['moto'] * env('ENT_COSTO_MOTO') }}</strong><br>
+                                            Total Facturas: {{ $u->data['moto'] }}
                                         </td>
                                         <td class="total">Bs.- {{ $u->t_Total }}</td>
                                     </tr>
@@ -292,22 +294,11 @@
                                 </tr>
                             </tfoot>
                         </table>
-                        {{-- <div class="thanks">Thank you!</div>
-                        <div class="notices">
-                            <div>NOTICE:</div>
-                            <div class="notice">A finance charge of 1.5% will be made on unpaid balances after
-                                30 days.</div>
-                        </div>
-                        </main>
-                        <footer>Invoice was created on a computer and is valid without the signature and seal.
-                        </footer> --}}
                     </div>
-
                 </div>
             </div>
         </div>
     </div>
-
 </body>
 
 </html>
