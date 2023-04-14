@@ -240,14 +240,14 @@
                             <h2 class="to">Informe de Recaudación:</h2>
                             <div class="address">Fecha: {{ $fecha }} </div>
                         </div>
-                        <table>
+                        <table style="width: 100%">
                             <thead>
                                 <tr>
                                     {{-- <th>#</th> --}}
                                     <th class="text-left">H.C.</th>
                                     <th class="text-left">Nombre</th>
-                                    <th class="text-right" colspan="2">Moto</th>
-                                    <th class="text-right" colspan="2">Auto</th>
+                                    <th class="text-right"><strong> Inicio - Final</strong></th>
+                                    <th class="text-right"><strong> Detalle</strong></th>
                                     <th class="text-right">Total </th>
                                 </tr>
                             </thead>
@@ -256,27 +256,37 @@
                                     <tr>
                                         <td class="text-left" style="font-size: 10px">{{ $u->hora }}</td>
                                         <td class="text-left">{{ $u->name }}</td>
-                                        <td class="unit">{{ $u->data['moto'] }}</td>
-                                        <td class="unit">Bs.- {{ $u->data['moto'] *env('ENT_COSTO_MOTO') }}</td>
-                                        <td class="qty">{{ $u->data['vehiculo'] }}</td>
-                                        <td class="qty">Bs.- {{ $u->data['vehiculo']*env('ENT_COSTO_AUTO') }}</td>
+                                        <td>
+                                            # Fac. Ini. : <strong> {{ $u->dato_1['num'] }}</strong>
+                                            <br>{{ $u->dato_1['fecha'] }}
+                                            <hr>
+                                            # Fac. Fin. : <strong> {{ $u->dato_2['num'] }}</strong>
+                                            <br>{{ $u->dato_2['fecha'] }}
+                                        </td>
+                                        <td class="unit">
+                                            Total Autos Bs.- <strong>{{ $u->data['vehiculo'] * env('ENT_COSTO_AUTO') }}</strong><br>
+                                            Total Facturas: {{ $u->data['vehiculo'] }} 
+                                            <hr>
+                                            Total Motos Bs.- <strong> {{ $u->data['moto'] * env('ENT_COSTO_MOTO') }}</strong><br>
+                                            Total Facturas: {{ $u->data['moto'] }} 
+                                        </td>
                                         <td class="total">Bs.- {{ $u->t_Total }}</td>
                                     </tr>
                                 @endforeach
                             </tbody>
                             <tfoot>
                                 <tr>
-                                    <td colspan="3"></td>
+                                    <td colspan="2"></td>
                                     <td colspan="2">AUTO</td>
                                     <td>Bs.- {{ $ta }}</td>
                                 </tr>
                                 <tr>
-                                    <td colspan="3"></td>
+                                    <td colspan="2"></td>
                                     <td colspan="2">MOTO</td>
                                     <td>Bs.- {{ $tm }}</td>
                                 </tr>
                                 <tr>
-                                    <td colspan="3"></td>
+                                    <td colspan="2"></td>
                                     <td colspan="2">Total </td>
                                     <td>Bs.- {{ $tt }}</td>
                                 </tr>

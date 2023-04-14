@@ -55,10 +55,15 @@ class reporteController extends Controller
             $totalM = intval(0);
             $totalT = 0;
             foreach ($turnos as $key => $value) {
+                $t_idFacturaIncio = facturacion::where('id', $value->t_idFacturaIncio)->select('created_at', 'fc_numFac')->first();
+                $t_idFinal = facturacion::where('id', $value->t_idFinal)->select('created_at', 'fc_numFac')->first();
+                $turnos[$key]['dato_1'] = ["num" => $t_idFacturaIncio->fc_numFac, "fecha" => Carbon::parse($t_idFacturaIncio->created_at)->format('d-m-Y H:i')];
+                $turnos[$key]['dato_2'] = ["num" => $t_idFinal->fc_numFac, "fecha" => Carbon::parse($t_idFinal->created_at)->format('d-m-Y H:i')];
+
                 $turnos[$key]['data'] = ($value->t_data != null) ? unserialize($value->t_data) : ['vehiculo' => 0, 'moto' => 0];
-                $turnos[$key]['hora'] = Carbon::parse($value->created_at)->format('h:i');
-                $totalA += $turnos[$key]['data']['vehiculo']*env('ENT_COSTO_AUTO');
-                $totalM += $turnos[$key]['data']['moto']*env('ENT_COSTO_MOTO');
+                $turnos[$key]['hora'] = Carbon::parse($value->created_at)->format('H:i');
+                $totalA += $turnos[$key]['data']['vehiculo'] * env('ENT_COSTO_AUTO');
+                $totalM += $turnos[$key]['data']['moto'] * env('ENT_COSTO_MOTO');
                 $totalT += $value->t_Total;
             }
             $data = [
