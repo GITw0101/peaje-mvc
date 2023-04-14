@@ -100,80 +100,119 @@ showHistFact = (id) => {
     console.log(url);
     table.ajax.url(url).load();
 }
+
 updateGrafico = (data) => {
-    chart.updateOptions({
-        series: [{
-            name: 'Vehiculos',
-            data: data.auto
-        }, {
-            name: 'Motos',
-            data: data.moto
-        }],
-        chart: {
-            foreColor: '#9ba7b2',
-            height: 360,
-            type: 'area',
-            zoom: {
+    chart.updateOptions(
+        {
+            series: [
+                {
+                    name: 'MOTO',
+                    data: data.moto
+                }, {
+                    name: 'AUTOS',
+                    data: data.auto
+                },],
+            chart: {
+                foreColor: '#9ba7b2',
+                type: 'bar',
+                height: 360
+            },
+            plotOptions: {
+                bar: {
+                    horizontal: false,
+                    columnWidth: '55%',
+                    endingShape: 'rounded'
+                },
+            },
+            dataLabels: {
                 enabled: false
             },
-            toolbar: {
-                show: true
+            stroke: {
+                show: true,
+                width: 2,
+                colors: ['transparent']
             },
-        },
-        colors: ["#5e72e4", '#23bd7b'],
-        title: {
-            text: 'Estado de recaudación',
-            align: 'left',
-            style: {
-                fontSize: "16px",
-                color: '#666'
+            title: {
+                text: 'Peaje Recaudaciones',
+                align: 'left',
+                style: {
+                    fontSize: '14px'
+                }
+            },
+            colors: ["#23bd7b", '#5e72e4', '#f5365c'],
+            xaxis: {
+                categories: data.turno_i,
+            },
+            yaxis: {
+                title: {
+                    text: 'Recaudación'
+                }
+            },
+            fill: {
+                opacity: 1
+            },
+            tooltip: {
+                y: {
+                    formatter: function (val) {
+                        return "Bs.- " + val
+                    }
+                }
             }
-        },
-        dataLabels: {
-            enabled: false
-        },
-        stroke: {
-            curve: 'smooth'
-        },
-        xaxis: {
-            type: 'datetime',
-            categories: data.turno_i
-        },
-    })
+        }
+    )
 }
 var options = {
     series: [{
-        name: "Desktops",
+        name: 'Net Profit',
         data: [0]
     }],
     chart: {
-        height: 350,
-        type: 'line',
-        zoom: {
-            enabled: false
-        }
+        foreColor: '#9ba7b2',
+        type: 'bar',
+        height: 360
+    },
+    plotOptions: {
+        bar: {
+            horizontal: false,
+            columnWidth: '55%',
+            endingShape: 'rounded'
+        },
     },
     dataLabels: {
         enabled: false
     },
     stroke: {
-        curve: 'straight'
+        show: true,
+        width: 2,
+        colors: ['transparent']
     },
     title: {
-        text: 'Estado de recaudación',
-        align: 'left'
+        text: 'Peaje Recaudaciones',
+        align: 'left',
+        style: {
+            fontSize: '14px'
+        }
     },
-    grid: {
-        row: {
-            colors: ['#f3f3f3', 'transparent'], // takes an array which will be repeated on columns
-            opacity: 0.5
-        },
-    },
+    colors: ["#23bd7b", '#5e72e4', '#f5365c'],
     xaxis: {
-        categories: [],
+        categories: ['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'],
+    },
+    yaxis: {
+        title: {
+            text: '$ (Recaudación)'
+        }
+    },
+    fill: {
+        opacity: 1
+    },
+    tooltip: {
+        y: {
+            formatter: function (val) {
+                return "$ " + val + " thousands"
+            }
+        }
     }
 };
-
 var chart = new ApexCharts(document.querySelector("#grafico1"), options);
 chart.render();
 
