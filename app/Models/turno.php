@@ -21,11 +21,11 @@ class turno extends Model
         foreach ($data as $key => $value) {
             $data[$key]['FECHA'] = Carbon::parse($value->created_at)->format('d-m-Y H:i');
             // $data[$key]['t_idFacturaIncio'] = facturacion::where('id', $value->t_idFacturaIncio)->value('fc_numFac') ?? "--";
-            $data[$key]['t_idFacturaIncio'] = facturacion::where('id', $value->t_idFacturaIncio)->value('fc_numFac') ?? "--";
+            $data[$key]['t_idFacturaIncio'] = facturacion::where('id', intval($value->t_idFacturaIncio))->value('fc_numFac') ?? "--";
             // $data[$key]['t_idFinal'] = facturacion::where('id', $value->t_idFinal)->value('fc_numFac') ?? "--";
-            $data[$key]['t_idFinal'] = facturacion::where('id', $value->t_idFinal)->value('fc_numFac') ?? "--";
-            $moto = unserialize($value->t_data)['moto']*env('ENT_COSTO_MOTO') ?? 0;
-            $vehiculo = unserialize($value->t_data)['vehiculo']*env('ENT_COSTO_AUTO') ?? 0;
+            $data[$key]['t_idFinal'] = facturacion::where('id', intval($value->t_idFinal))->value('fc_numFac') ?? "--";
+            $moto = unserialize($value->t_data)['moto'] * env('ENT_COSTO_MOTO') ?? 0;
+            $vehiculo = unserialize($value->t_data)['vehiculo'] * env('ENT_COSTO_AUTO') ?? 0;
             $turno_i = 'T-' . $value->id . ':' .
                 Carbon::parse($value->created_at)->format('d') . '-' .
                 $meses[Carbon::parse($value->created_at)->format('m') - 1];

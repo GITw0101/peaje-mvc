@@ -72,6 +72,7 @@ table = $('#histFact').DataTable({
 
 selct_turnos = (id) => {
     console.log(id);
+    $('#selct_turnos').html('----------------->');
     fetch('query_turnoUser_1/' + id)
         .then((res) => res.json())
         .then((data) => showOoptions(data))
@@ -96,6 +97,7 @@ showOoptions = (data) => {
 }
 
 showHistFact = (id) => {
+    table.clear();
     url = "query_factura/" + id
     console.log(url);
     table.ajax.url(url).load();
