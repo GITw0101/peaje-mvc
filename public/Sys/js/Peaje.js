@@ -78,18 +78,9 @@ viewDataVei = (data) => {
 suma = 0
 btn_emFac = (tipo) => {
     // todo----- bloqueo de botones 
-    jsShowWindowLoad()
-    if (tipo == 'A') {
-        $('#ico_car').attr('class', 'icono bx bx-sync')
-        document.getElementById('btn_fac_auto').disabled = true;
-    } else {
-        $('#ico_mot').attr('class', 'icono bx bx-sync')
-        document.getElementById('btn_fac_moto').disabled = true;
-    }
-    // todo========================================/
+    blockOnOff(0, tipo)
 
     // todod------- evento solicitud y mostrar factura
-
     fetch('factura/emitir/' + tipo)
         .then(response => {
             if (!response.ok) {
@@ -98,12 +89,15 @@ btn_emFac = (tipo) => {
             return response.json();
         })
         .then(data => {
-            // console.log(data);
+            console.log(data);
             if (data.status == 200) {
                 entFac_1(data, tipo);
-                notif(3, "Facturación Exitosa!")
                 histFact(data.idFactura, data.nrofactura, tipo)
+                blockOnOff(1,tipo)
+                notif(3, "Facturación Exitosa!")
                 // ShowFacCod64(data.respansePDF)
+
+
                 const byteCharacters = atob(data.respansePDF);
                 const byteNumbers = new Array(byteCharacters.length);
                 for (let i = 0; i < byteCharacters.length; i++) {
@@ -126,34 +120,46 @@ btn_emFac = (tipo) => {
                         iframe.contentWindow?.print();
                     });
                 };
+
+                
                 printDocument(facturaBlob);
                 $("#WindowLoad").remove();
             }
             if (data.status != 200) {
                 notif(5, "Error!. No se pudo emitir Factura Prevalodara")
-                $("#WindowLoad").remove();
+                blockOnOff(1, tipo)
             }
         })
         .catch(error => {
-            console.error('Error:', error);
+            console.log(error);
+            blockOnOff(1, tipo)
+            notif(5, "Error Interno en el servidor")
         });
 }
 
 
 function entFac_1(data, tipo) {
 
-    $('#ico_car').attr('class', 'bx bx-car');
-    $('#ico_mot').attr('class', 'bx bx-cycling');
+    // $('#ico_car').attr('class', 'bx bx-car');
+    // $('#ico_mot').attr('class', 'bx bx-cycling');
     if (tipo == 'A') {
         $('#text_fact_auto').html(`Total:${data['cantidad']} | NRO.FAC.: ${data['nrofactura']}`);
-        document.getElementById('btn_fac_auto').disabled = false;
     } else {
         $('#text_fact_moto').html(`Total:${data['cantidad']} | NRO.FAC: ${data['nrofactura']}`);
-        document.getElementById('btn_fac_moto').disabled = false;
     }
+}
+blockOnOff = (est, tipo) => {
+    est_btnAuto = document.getElementById('btn_fac_auto');
+    est_btnMoto = document.getElementById('btn_fac_moto');
+    (est == 0) ? jsShowWindowLoad() : $("#WindowLoad").remove();
+    (tipo == "A" && est == 0) ? est_btnAuto.disabled = true : est_btnAuto.disabled = false;
+    (tipo == "A" && est == 0) ? $('#ico_car').attr('class', 'icono bx bx-sync') : $('#ico_car').attr('class', 'bx bx-car');
+    (tipo == "B" && est == 0) ? est_btnMoto.disabled = true : est_btnMoto.disabled = false;
+    (tipo == "B" && est == 0) ? $('#ico_mot').attr('class', 'icono bx bx-sync') : $('#ico_mot').attr('class', 'bx bx-cycling');
 }
 
 histFact = (idFfac, nroFac, tipo) => {
+    console.log(idFfac,nroFac,tipo);
     datos = { idFfac: idFfac, nroFac: nroFac, tipo: tipo }
     history.push(datos)
     if (history.length == 6) {
@@ -174,6 +180,7 @@ histFact = (idFfac, nroFac, tipo) => {
         </div>
         `
     })
+    console.log(html);
     $('#contSecFac').html(html);
 }
 recuperaFac = (idFactura) => {
