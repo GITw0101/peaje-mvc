@@ -160,6 +160,6 @@ class FacturacionController extends Controller
 
         $pdfDecodificado = base64_decode($pdf_1);
         return response($pdfDecodificado)->header('Content-Type', 'application/pdf')
-            ->header('Content-Disposition', 'inline; filename="filename.pdf"');
+            ->header('Content-Disposition', 'inline; filename="NAABOL.pdf"');
     }
 }

@@ -33,8 +33,6 @@ class turno extends Model
             array_push($array_auto, $vehiculo);
             array_push($array_turno, $turno_i);
         }
-
-
         return ['turnos' => $data, 'moto' => $array_moto, 'auto' => $array_auto, 'turno_i' => $array_turno];
     }
 }
