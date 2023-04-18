@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Http\RedirectResponse;
 use App\Http\Requests\StorefacturacionRequest;
 use App\Http\Requests\UpdatefacturacionRequest;
+use App\Models\bitacReinPrin;
 use Carbon\Carbon;
 
 class FacturacionController extends Controller
@@ -117,7 +118,7 @@ class FacturacionController extends Controller
             $fac->ca_tipo = 'create';
             $fac->fc_tipo = ($tipo == 'A') ? 'v' : 'm';
             $res = $fac->save();
-           
+
 
             $idUltimaFactura = turno::where('t_idUsuario', Auth::user()->id)->latest('id')->where('t_idFinal', '!=', null)->where('t_idFinal', '!=', '')->value('t_idFinal') ?? 0;
 
@@ -131,7 +132,7 @@ class FacturacionController extends Controller
             $responsePDF = Http::withToken(
                 env('ENT_TOKEN')
             )->withOptions(["verify" => false])->get($urlClick_obtenerPdf . $facEmitida->idDocumento . '/pdf');
-            //todo ------ ----------------------------------
+            //todo ----------------------------------------
 
             $response = [
                 "status" => $response->status(),
@@ -139,6 +140,8 @@ class FacturacionController extends Controller
                 "nrofactura" => $fac->fc_numFac,
                 "cantidad" => $cantidadFacturas,
                 "respansePDF" => $responsePDF['archivo'],
+                // "respansePDF" => '',
+                // "respansePDF" => null,
                 "tipo" => $tipo,
             ];
             return response($response, 201);
@@ -149,14 +152,28 @@ class FacturacionController extends Controller
     public function showPdf($codFactura)
     {
         $urlClick_obtenerPdf = env('ENT_URL') . "clic-core/facturas/";
-        return $responsePDF = Http::withToken(
-            env('ENT_TOKEN')
-        )->withOptions(["verify" => false])->get($urlClick_obtenerPdf . $codFactura . '/pdf');
-
-        $pdf_1 = $responsePDF['archivo'];
-
-        $pdfDecodificado = base64_decode($pdf_1);
-        return response($pdfDecodificado)->header('Content-Type', 'application/pdf')
-            ->header('Content-Disposition', 'inline; filename="NAABOL.pdf"');
+        try {
+            $responsePDF = Http::withToken(
+                env('ENT_TOKEN')
+            )->withOptions(["verify" => false])->get($urlClick_obtenerPdf . $codFactura . '/pdf');
+        } catch (\Throwable $th) {
+            return response(['status' => 504], 504);
+        }
+        if ($responsePDF['codigo'] == 200) {
+            $newReimp = new bitacReinPrin();
+            $newReimp->id_factura = $codFactura;
+            $newReimp->bi_fecha = Carbon::now()->format('Y-m-d H:i:s');
+            $newReimp->bi_motivo = 'Error de Imprecion.';
+            $newReimp->ca_est = 1;
+            $newReimp->ca_idUsu = Auth::user()->id;
+            $newReimp->ca_tipo = 'create';
+            $newReimp->save();
+            return response(['status' => 200, 'pdf64' => $responsePDF['archivo']]);
+        }
+        return response(['status' => 400]);
+        // $pdf_1 = $responsePDF['archivo'];
+        // $pdfDecodificado = base64_decode($pdf_1);
+        // return response($pdfDecodificado)->header('Content-Type', 'application/pdf')
+        //     ->header('Content-Disposition', 'inline; filename="NAABOL.pdf"');
     }
 }

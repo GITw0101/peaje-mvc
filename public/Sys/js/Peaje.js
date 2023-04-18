@@ -92,38 +92,47 @@ btn_emFac = (tipo) => {
             console.log(data);
             if (data.status == 200) {
                 entFac_1(data, tipo);
-                histFact(data.idFactura, data.nrofactura, tipo)
-                blockOnOff(1,tipo)
+                blockOnOff(1, tipo)
                 notif(3, "Facturación Exitosa!")
                 // ShowFacCod64(data.respansePDF)
+                if (data.status == 200 && data.respansePDF == null || data.respansePDF == '') {
+                    notif(4, 'Error, de impreción. #Factura agregada a la bitacora para rehimpreción')
+                    blockOnOff(1, tipo);
+                    histFact(data.idFactura, data.nrofactura, tipo)
 
-
-                const byteCharacters = atob(data.respansePDF);
-                const byteNumbers = new Array(byteCharacters.length);
-                for (let i = 0; i < byteCharacters.length; i++) {
-                    byteNumbers[i] = byteCharacters.charCodeAt(i);
                 }
-                const byteArray = new Uint8Array(byteNumbers);
-                const facturaBlob = new Blob([byteArray], { type: 'application/pdf' });
-                const printDocument = (doc) => {
-                    const blobURL = URL.createObjectURL(doc);
-                    const iframe = document.createElement('iframe');
-                    iframe.style.display = 'none';
-                    iframe.src = `${blobURL}`;
 
-                    // Agrega el iframe a la página actual
-                    document.body.appendChild(iframe);
+                try {
+                    const byteCharacters = atob(data.respansePDF);
+                    const byteNumbers = new Array(byteCharacters.length);
+                    for (let i = 0; i < byteCharacters.length; i++) {
+                        byteNumbers[i] = byteCharacters.charCodeAt(i);
+                    }
+                    const byteArray = new Uint8Array(byteNumbers);
+                    const facturaBlob = new Blob([byteArray], { type: 'application/pdf' });
+                    const printDocument = (doc) => {
+                        const blobURL = URL.createObjectURL(doc);
+                        const iframe = document.createElement('iframe');
+                        iframe.style.display = 'none';
+                        iframe.src = `${blobURL}`;
 
-                    // Espera a que el iframe se cargue completamente antes de llamar a window.print()
-                    iframe.addEventListener('load', () => {
-                        iframe.contentWindow?.focus();
-                        iframe.contentWindow?.print();
-                    });
-                };
+                        // Agrega el iframe a la página actual
+                        document.body.appendChild(iframe);
 
-                
-                printDocument(facturaBlob);
-                $("#WindowLoad").remove();
+                        // Espera a que el iframe se cargue completamente antes de llamar a window.print()
+                        iframe.addEventListener('load', () => {
+                            iframe.contentWindow?.focus();
+                            iframe.contentWindow?.print();
+                        });
+                    };
+                    printDocument(facturaBlob);
+
+                } catch (error) {
+                    histFact(data.idFactura, data.nrofactura, tipo)
+                    notif(4, 'Error, de impreción. #Factura agregada a la bitacora para rehimpreción')
+                }
+
+
             }
             if (data.status != 200) {
                 notif(5, "Error!. No se pudo emitir Factura Prevalodara")
@@ -159,7 +168,7 @@ blockOnOff = (est, tipo) => {
 }
 
 histFact = (idFfac, nroFac, tipo) => {
-    console.log(idFfac,nroFac,tipo);
+    console.log(idFfac, nroFac, tipo);
     datos = { idFfac: idFfac, nroFac: nroFac, tipo: tipo }
     history.push(datos)
     if (history.length == 6) {
@@ -186,13 +195,20 @@ histFact = (idFfac, nroFac, tipo) => {
 recuperaFac = (idFactura) => {
     fetch('factura/showPdf/' + idFactura)
         .then((response) => response.json())
-        .then((dato) => ShowFacCod64(dato['archivo']))
-        // .then((dato) => console.log(dato))
-        .catch((error) => console.log(error));
+        .then((dato) => ShowFacCod64(dato))
+        .catch((error) => notif(5, "Error de conexión."));
 }
-ShowFacCod64 = (texto64) => {
+ShowFacCod64 = (data) => {
+    console.log(data);
+    if (data['status'] == 504) {
+        notif(4, 'Error de conexión con el servidor');
+        return
+    } if (data['status'] != 200) {
+        notif(4, 'Error de recuperación');
+        return
+    }
     try {
-        const byteCharacters = atob(texto64);
+        const byteCharacters = atob(data['pdf64']);
         const byteNumbers = new Array(byteCharacters.length);
         for (let i = 0; i < byteCharacters.length; i++) {
             byteNumbers[i] = byteCharacters.charCodeAt(i);
@@ -216,7 +232,9 @@ ShowFacCod64 = (texto64) => {
         };
         printDocument(facturaBlob);
         $("#WindowLoad").remove();
+        notif(3,"Rehimpreción registrada. ")
     } catch {
+        notif(4, 'Error en Visualzación ')
         console.log('CodIdFac: no se pudo imprimir');
     }
 }

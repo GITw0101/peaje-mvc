@@ -53,7 +53,7 @@ class TarifaController extends Controller
             ->select('fc_idDoc', 'fc_numFac', 'fc_tipo')
             ->where('fc_codigo', 200)
             ->where('id', '>', $idUltimaFactura)
-            ->limit(5)
+            ->limit(2)
             ->get();
         $datos = [
             "vehiCant" => $vehiCant,
