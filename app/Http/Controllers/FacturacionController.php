@@ -87,10 +87,6 @@ class FacturacionController extends Controller
         $response = Http::withToken(
             env('ENT_TOKEN')
         )->withOptions(["verify" => false])->post($urlClick, $data);
-
-
-        // return response(['estatus' => $response->status(), 'body' => json_decode($response->body())], 201);
-
         if ($response->status() == 200) {
             $facEmitida = json_decode($response->body());
             $fac = new facturacion();
@@ -107,7 +103,7 @@ class FacturacionController extends Controller
             $fac->fc_cuis = $facEmitida->cuis;
             $fac->fc_numFac = $facEmitida->numeroFactura;
             // $fac->fc_fechaEmi =  $facEmitida->fechaEmision;
-           
+
             $fac->fc_fechaEmi = Carbon::parse($facEmitida->fechaEmision)->format('Y-m-d h:i:s');
             $fac->fc_estDocFis = $facEmitida->estadoDocumentoFiscal;
             $fac->fc_docRecepSin = $facEmitida->codigoRecepcionSin;
@@ -121,6 +117,7 @@ class FacturacionController extends Controller
             $fac->ca_tipo = 'create';
             $fac->fc_tipo = ($tipo == 'A') ? 'v' : 'm';
             $res = $fac->save();
+           
 
             $idUltimaFactura = turno::where('t_idUsuario', Auth::user()->id)->latest('id')->where('t_idFinal', '!=', null)->where('t_idFinal', '!=', '')->value('t_idFinal') ?? 0;
 
@@ -146,7 +143,7 @@ class FacturacionController extends Controller
             ];
             return response($response, 201);
         }
-        return response(['estatus' => $response->status(), 'body' => json_decode($response->body())], 400);
+        return response(['estatus' => $response->status(), 'body' => json_decode($response->body())]);
     }
 
     public function showPdf($codFactura)
