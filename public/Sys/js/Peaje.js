@@ -101,7 +101,6 @@ btn_emFac = (tipo) => {
                     histFact(data.idFactura, data.nrofactura, tipo)
 
                 }
-
                 try {
                     const byteCharacters = atob(data.respansePDF);
                     const byteNumbers = new Array(byteCharacters.length);
@@ -115,10 +114,8 @@ btn_emFac = (tipo) => {
                         const iframe = document.createElement('iframe');
                         iframe.style.display = 'none';
                         iframe.src = `${blobURL}`;
-
                         // Agrega el iframe a la página actual
                         document.body.appendChild(iframe);
-
                         // Espera a que el iframe se cargue completamente antes de llamar a window.print()
                         iframe.addEventListener('load', () => {
                             iframe.contentWindow?.focus();
@@ -126,13 +123,10 @@ btn_emFac = (tipo) => {
                         });
                     };
                     printDocument(facturaBlob);
-
                 } catch (error) {
                     histFact(data.idFactura, data.nrofactura, tipo)
                     notif(4, 'Error, de impreción. #Factura agregada a la bitacora para rehimpreción')
                 }
-
-
             }
             if (data.status != 200) {
                 notif(5, "Error!. No se pudo emitir Factura Prevalodara")
@@ -145,7 +139,6 @@ btn_emFac = (tipo) => {
             notif(5, "Error Interno en el servidor")
         });
 }
-
 
 function entFac_1(data, tipo) {
 

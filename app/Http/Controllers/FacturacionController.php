@@ -21,7 +21,7 @@ class FacturacionController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(): Response
+    public function index()
     {
         //
     }
@@ -63,7 +63,7 @@ class FacturacionController extends Controller
             "montoTotalMoneda" => ($tipo == 'A') ? $costo_auto : $cost_moto,
             "montoTotal" => ($tipo == 'A') ? $costo_auto : $cost_moto,
             "montoTotalSujetoIva" => ($tipo == 'A') ? $costo_auto : $cost_moto,
-            "usuario" => "admin",
+            "usuario" => Auth::user()->name,
             "identificadorFormato" => "preValoradaRollo"
         ];
         $detalle = [
@@ -119,7 +119,6 @@ class FacturacionController extends Controller
             $fac->fc_tipo = ($tipo == 'A') ? 'v' : 'm';
             $res = $fac->save();
 
-
             $idUltimaFactura = turno::where('t_idUsuario', Auth::user()->id)->latest('id')->where('t_idFinal', '!=', null)->where('t_idFinal', '!=', '')->value('t_idFinal') ?? 0;
 
             if ($tipo == "A")
@@ -161,7 +160,7 @@ class FacturacionController extends Controller
         }
         if ($responsePDF['codigo'] == 200) {
             $newReimp = new bitacReinPrin();
-            $newReimp->id_factura = $codFactura;
+            $newReimp->id_factura = intval(facturacion::where('fc_idDoc', $codFactura)->latest('created_at')->value('id'));
             $newReimp->bi_fecha = Carbon::now()->format('Y-m-d H:i:s');
             $newReimp->bi_motivo = 'Error de Imprecion.';
             $newReimp->ca_est = 1;

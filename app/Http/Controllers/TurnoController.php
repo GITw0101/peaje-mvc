@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redis;
 use App\Http\Requests\StoreturnoRequest;
 use App\Http\Requests\UpdateturnoRequest;
+use App\Models\bitacReinPrin;
 use Illuminate\Http\Request as HttpRequest;
 use Illuminate\Http\Client\Request as ClientRequest;
 use Illuminate\Http\Response;
@@ -45,6 +46,8 @@ class TurnoController extends Controller
 
         $emitidaPrimera = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_codigo', 200)->where('id', '>', $idUltimaFactura)->min('id');
         $emitidaUltima = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_codigo', 200)->where('id', '>', $idUltimaFactura)->max('id');
+       return $RP = bitacReinPrin::whereIn('id_factura', [$emitidaPrimera, $idUltimaFactura])->get();
+        dd($RP);
 
         $make = new turno();
         $make->t_idUsuario = Auth::user()->id;
@@ -54,7 +57,14 @@ class TurnoController extends Controller
         $make->ca_est = 1;
         $make->ca_idUsu = Auth::user()->id;
         $make->ca_tipo = 'create';
-        $make->t_data =  serialize(['vehiculo' => $facVehiculo, 'moto' => $facMoto]);
+        $make->t_data =
+            serialize(
+                [
+                    'vehiculo' => $facVehiculo,
+                    'moto' => $facMoto,
+                    'facReim' => $facMoto
+                ]
+            );
         $res = $make->save();
 
         if ($res) {
