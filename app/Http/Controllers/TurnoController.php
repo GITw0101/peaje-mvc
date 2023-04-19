@@ -46,9 +46,12 @@ class TurnoController extends Controller
 
         $emitidaPrimera = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_codigo', 200)->where('id', '>', $idUltimaFactura)->min('id');
         $emitidaUltima = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_codigo', 200)->where('id', '>', $idUltimaFactura)->max('id');
-       return $RP = bitacReinPrin::whereIn('id_factura', [$emitidaPrimera, $idUltimaFactura])->get();
-        dd($RP);
-
+        $RP = bitacReinPrin::whereBetween('id_factura', [$emitidaPrimera, $emitidaUltima])->pluck('id_factura');
+        $datos = [
+            'vehiculo' => $facVehiculo,
+            'moto' => $facMoto,
+            // 'facReim' => serialize($RP),
+        ];
         $make = new turno();
         $make->t_idUsuario = Auth::user()->id;
         $make->t_idFacturaIncio = $emitidaPrimera;
@@ -57,20 +60,12 @@ class TurnoController extends Controller
         $make->ca_est = 1;
         $make->ca_idUsu = Auth::user()->id;
         $make->ca_tipo = 'create';
-        $make->t_data =
-            serialize(
-                [
-                    'vehiculo' => $facVehiculo,
-                    'moto' => $facMoto,
-                    'facReim' => $facMoto
-                ]
-            );
+        $make->t_data = serialize($datos);
         $res = $make->save();
-
         if ($res) {
-            return response(['estado' => true, 'data' => $idUltimaFactura], 200);
+            return response(['estado' => 200, 'data' => $idUltimaFactura], 200);
         }
-        return response(['estado' => false, 'data' => $idUltimaFactura], 401);
+        return response(['estado' => 400, 'data' => $idUltimaFactura], 401);
     }
 
     /**
@@ -81,7 +76,10 @@ class TurnoController extends Controller
 
         $turnos = turno::where('t_idUsuario', Auth::user()->id)->get();
         foreach ($turnos as $key => $value) {
-            $turnos[$key]['t_data_1'] = unserialize($value->t_data);
+            $datos = unserialize($value->t_data);
+            $turnos[$key]['vehiculo'] = $datos['vehiculo'];
+            $turnos[$key]['moto'] = $datos['moto'];
+            $turnos[$key]['RI'] = facturacion::
             $turnos[$key]['HORA'] = Carbon::parse($value->created_at)->format('d-m-Y h:i');
         }
         return datatables()->of($turnos)->toJson();

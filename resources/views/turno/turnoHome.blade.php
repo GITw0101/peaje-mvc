@@ -94,17 +94,7 @@
     }
 </script>
 <script>
-    function cierreTurno() {
-
-        fetch('turno/cierreTurno')
-            .then((response) => response.json())
-            .then((data) => {
-                console.log(data);
-                notif(3, 'Tuno Cerrado')
-                // menuInicio('turno')
-            })
-            .catch((error) => console.error(error))
-    }
+    
 
     table = $('#example4').DataTable({
         ajax: "turno/listaTurnos",
@@ -151,8 +141,8 @@
             {
                 "render": function(data, type, full, meta) {
                     return ttbody =
-                        'VEHICULOS:' + full.t_data_1.vehiculo + '<br/> ' +
-                        'MOTOS: ' + full.t_data_1.moto + '<br/> '
+                        'VEHICULOS:' + full.vehiculo + '<br/> ' +
+                        'MOTOS: ' + full.moto + '<br/> '
                 }
             },
             {
@@ -172,6 +162,21 @@
     table.buttons().container()
         .appendTo('#example4_wrapper .col-md-6:eq(0)');
     showData2("#example4", table);
+    function cierreTurno() {
+
+fetch('turno/cierreTurno')
+    .then((response) => response.json())
+    .then((data) => {
+        console.log(data);
+        if (data.estado == 200) {
+            notif(3, 'Tuno Cerrado');
+            // menuInicio('turno');
+            
+        }
+        notif(4, "Error!");
+    })
+    .catch((error) => console.error(error))
+}
 </script>
 <div id="contINformeUsu" class="" hidden>
 
