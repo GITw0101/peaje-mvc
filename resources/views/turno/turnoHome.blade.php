@@ -101,7 +101,7 @@
             .then((data) => {
                 console.log(data);
                 notif(3, 'Tuno Cerrado')
-                // menuInicio('turno')
+                // menuInicio('turno')                      
             })
             .catch((error) => console.error(error))
     }

@@ -46,7 +46,7 @@ class TurnoController extends Controller
 
         $emitidaPrimera = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_codigo', 200)->where('id', '>', $idUltimaFactura)->min('id');
         $emitidaUltima = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_codigo', 200)->where('id', '>', $idUltimaFactura)->max('id');
-       return $RP = bitacReinPrin::whereIn('id_factura', [$emitidaPrimera, $idUltimaFactura])->get();
+        $RP = bitacReinPrin::whereIn('id_factura', [$emitidaPrimera, $idUltimaFactura])->get();
         dd($RP);
 
         $make = new turno();
