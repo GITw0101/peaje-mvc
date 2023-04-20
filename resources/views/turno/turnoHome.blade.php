@@ -15,21 +15,28 @@
                         <div class="card-body">
                             <div class="d-flex flex-column align-items-center text-center">
                                 <img src="images/avatars/user.png" alt="Admin" class="rounded-circle p-1 bg-primary"
-                                    width="110">
+                                    width="90">
                                 <div class="mt-3">
-                                    <h4>Usuario</h4>
+                                    <h4>{{ Auth::User()->name}}</h4>
                                     <p class="text-secondary mb-1">Personal de Peaje</p>
 
                                 </div>
                             </div>
                             <hr class="my-4" />
-                            <button class="btn btn-block btn-danger" onclick="cierreTurno()">Realizar el Cierre de
-                                Turno</button>
+                            <div class="input-group mb-3">
+                                <button class="btn btn-danger" type="button" onclick="cierreTurno()">CERRAR
+                                    TURNO</button>
+                                <select class="form-select" id="inputGroupSelect03"
+                                    aria-label="Example select with button addon">
+                                    <option disabled style="background-color: rgba(255, 0, 0, 0.615)" selected value="0">
+                                        Peaje</option>
+                                    @foreach (json_decode(env('ENT_PEAJE')) as $p)
+                                        <option value="{{ $p }}">{{ $p }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="col-lg-8">
-
                     <div class="row">
                         <div class="col-sm-12">
                             <div class="card">
@@ -55,6 +62,8 @@
                             </div>
                         </div>
                     </div>
+                </div>
+                <div class="col-lg-8">
                     <div class="row">
                         <div class="col-xl-12 mx-auto">
                             <h6 class="mb-0 text-uppercase">RESUMEN DE CIERRE DE TURNOS</h6>
@@ -203,7 +212,7 @@
 
 
 
-            
+
         // $('#contINformeUsu').html(' Sin datos, Contactese con el Administrador del sistema.');
         // nombre = $('.nombreUsuario').html() ?? '*****';
         // html = `

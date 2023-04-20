@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Redis;
 use App\Http\Requests\StoreturnoRequest;
 use App\Http\Requests\UpdateturnoRequest;
 use App\Models\bitacReinPrin;
+use Illuminate\Foundation\Auth\User;
 use Illuminate\Http\Request as HttpRequest;
 use Illuminate\Http\Client\Request as ClientRequest;
 use Illuminate\Http\Response;
@@ -87,16 +88,26 @@ class TurnoController extends Controller
     public function repor_1($id, Request $request)
     {
         $turno = turno::where('id', $id)->first();
-
-        $facReimp = [];
-        foreach (json_decode($turno->t_data)->facReim as $key => $value) {
-            
-        }
-        // $user = $request->input('tipo');
+        $turno_data = json_decode($turno->t_data);
+        $$user = User::where('id', $turno->ca_idUsu);
         // $tiempo = $request->input('tipo');
-        // $fecha_i = $request->input('tipo');
-        // $fecha_f = $request->input('tipo');
-        // $tipo = $request->input('tipo');
+        $fac_i = facturacion::where('id', $turno->t_idFacturaInicio)->value('fc_numFac');
+        $fac_f = facturacion::where('id', $turno->t_idFacturaInicio)->value('fc_numFac');
+        $tota_v_TU = $turno->vehiculo;
+        $tota_m_TU = $turno->moto;
+        $tota_v_TB = $turno->vehiculo * env('ENT_COSTO_AUTO');
+        $tota_m_TB = $turno->moto * env('ENT_COSTO_MOTO');
+        
+        
+        
+        $tota_a_TB =
+            $tota_m_TU =
+            $tota_a_TB =
+
+
+            $facReimp = [];
+        foreach (json_decode($turno->t_data)->facReim as $key => $value) {
+        }
 
         // $turno = turno::where('t_idUsuario', $user)->select('t_idFacturaIncio', 't_idFinal', 't_Total', 't_data', 'create_at')->get();
         // return response()->json(['turno' => $turno]);
