@@ -69,6 +69,7 @@
                                                 <th scope="col">ULTIMA FACTURA</th>
                                                 <th scope="col">ESPECIFICO</th>
                                                 <th scope="col">TOTAL BS.-</th>
+                                                <th scope="col">TOTAL BS.-</th>
                                                 <th></th>
                                             </tr>
                                         </thead>
@@ -94,8 +95,6 @@
     }
 </script>
 <script>
-    
-
     table = $('#example4').DataTable({
         ajax: "turno/listaTurnos",
         lengthChange: true,
@@ -152,6 +151,16 @@
                 }
             },
             {
+                "title": "Reimpreciones",
+                "render": function(data, type, full, meta) {
+                    if (full.RI == 'noData') {
+                        return ttbody = '0'
+                    }
+                    return ttbody =
+                        'RP: ' + full.RI
+                }
+            },
+            {
                 "defaultContent": `<div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
                     <button type="button" class="editar btn btn-dark"><i class="bx bx-edit"></i>
                     </button>
@@ -162,21 +171,22 @@
     table.buttons().container()
         .appendTo('#example4_wrapper .col-md-6:eq(0)');
     showData2("#example4", table);
+
     function cierreTurno() {
 
-fetch('turno/cierreTurno')
-    .then((response) => response.json())
-    .then((data) => {
-        console.log(data);
-        if (data.estado == 200) {
-            notif(3, 'Tuno Cerrado');
-            // menuInicio('turno');
-            
-        }
-        notif(4, "Error!");
-    })
-    .catch((error) => console.error(error))
-}
+        fetch('turno/cierreTurno')
+            .then((response) => response.json())
+            .then((data) => {
+                console.log(data);
+                if (data.estado == 200) {
+                    notif(3, 'Tuno Cerrado');
+                    menuInicio('turno');
+                } else {
+                    notif(4, "Error!");
+                }
+            })
+            .catch((error) => console.error(error))
+    }
 </script>
 <div id="contINformeUsu" class="" hidden>
 
@@ -184,33 +194,43 @@ fetch('turno/cierreTurno')
 <br>
 <script>
     function listaTurnos(data) {
-        $('#contINformeUsu').html(' Sin datos, Contactese con el Administrador del sistema.');
-        nombre = $('.nombreUsuario').html() ?? '*****';
-        html = `
-        <p style="font-size: 11px">
-          Fecha: ${data.HORA} <br> 
-          ----------------------- <br>   
-          - Primer Numero de Factura: <br> ======> ${data.t_idFacturaIncio} <br>    
-          - Ultimo Numero de Factura: <br>  ======>  ${data.t_idFinal} <br>    
-          ----------------------- <br>   
+        fetch('turno/repor_1/' + data.id)
+            .then((response) => response.json())
+            .then((data) => console.log(data))
+            .catch((error) => console.log(error))
 
-          - Total Vehiculos: <br> ======> # ${data.t_data_1.vehiculo} <br>    
-          - Total Motos: <br>  ======> # ${data.t_data_1.moto} <br>    
-          ----------------------- <br>   
 
-          - Total en Bolivianos.-: <br> ======> BS.- ${data.t_Total}  <br>
-          <br><br><br><br>
-          ------------------------ <br>   
-          - Usuario ${nombre} <br>    
-        </p>
-        `
-        $('#contINformeUsu').html(html);
-        var ficha = document.getElementById('contINformeUsu');
-        var ventimp = window.open(' ', 'popimpr');
-        ventimp.document.write(ficha.innerHTML);
-        ventimp.document.close();
-        ventimp.print();
-        ventimp.close();
+
+
+
+            
+        // $('#contINformeUsu').html(' Sin datos, Contactese con el Administrador del sistema.');
+        // nombre = $('.nombreUsuario').html() ?? '*****';
+        // html = `
+        // <p style="font-size: 11px">
+        //   Fecha: ${data.HORA} <br> 
+        //   ----------------------- <br>   
+        //   - Primer Numero de Factura: <br> ======> ${data.t_idFacturaIncio} <br>    
+        //   - Ultimo Numero de Factura: <br>  ======>  ${data.t_idFinal} <br>    
+        //   ----------------------- <br>   
+
+        //   - Total Vehiculos: <br> ======> # ${data.t_data_1.vehiculo} <br>    
+        //   - Total Motos: <br>  ======> # ${data.t_data_1.moto} <br>    
+        //   ----------------------- <br>   
+
+        //   - Total en Bolivianos.-: <br> ======> BS.- ${data.t_Total}  <br>
+        //   <br><br><br><br>
+        //   ------------------------ <br>   
+        //   - Usuario ${nombre} <br>    
+        // </p>
+        // `
+        // $('#contINformeUsu').html(html);
+        // var ficha = document.getElementById('contINformeUsu');
+        // var ventimp = window.open(' ', 'popimpr');
+        // ventimp.document.write(ficha.innerHTML);
+        // ventimp.document.close();
+        // ventimp.print();
+        // ventimp.close();
 
     }
 </script>

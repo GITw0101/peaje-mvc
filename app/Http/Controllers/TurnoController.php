@@ -48,9 +48,9 @@ class TurnoController extends Controller
         $emitidaUltima = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_codigo', 200)->where('id', '>', $idUltimaFactura)->max('id');
         $RP = bitacReinPrin::whereBetween('id_factura', [$emitidaPrimera, $emitidaUltima])->pluck('id_factura');
         $datos = [
+            'facReim' => $RP,
             'vehiculo' => $facVehiculo,
             'moto' => $facMoto,
-            // 'facReim' => serialize($RP),
         ];
         $make = new turno();
         $make->t_idUsuario = Auth::user()->id;
@@ -60,7 +60,7 @@ class TurnoController extends Controller
         $make->ca_est = 1;
         $make->ca_idUsu = Auth::user()->id;
         $make->ca_tipo = 'create';
-        $make->t_data = serialize($datos);
+        $make->t_data = json_encode($datos);
         $res = $make->save();
         if ($res) {
             return response(['estado' => 200, 'data' => $idUltimaFactura], 200);
@@ -76,23 +76,29 @@ class TurnoController extends Controller
 
         $turnos = turno::where('t_idUsuario', Auth::user()->id)->get();
         foreach ($turnos as $key => $value) {
-            $datos = unserialize($value->t_data);
-            $turnos[$key]['vehiculo'] = $datos['vehiculo'];
-            $turnos[$key]['moto'] = $datos['moto'];
-            $turnos[$key]['RI'] = facturacion::
+            $datos = json_decode($value->t_data);
+            $turnos[$key]['vehiculo'] = $datos->vehiculo ?? '-';
+            $turnos[$key]['moto'] = $datos->moto ?? '-';
+            $turnos[$key]['RI'] = (isset($datos->facReim)) ? count($datos->facReim) : 'noData';
             $turnos[$key]['HORA'] = Carbon::parse($value->created_at)->format('d-m-Y h:i');
         }
         return datatables()->of($turnos)->toJson();
     }
-    public function repor_1(Request $request)
+    public function repor_1($id, Request $request)
     {
-        $user = $request->input('tipo');
-        $tiempo = $request->input('tipo');
-        $fecha_i = $request->input('tipo');
-        $fecha_f = $request->input('tipo');
-        $tipo = $request->input('tipo');
+        $turno = turno::where('id', $id)->first();
 
-        $turno = turno::where('t_idUsuario', $user)->select('t_idFacturaIncio', 't_idFinal', 't_Total', 't_data', 'create_at')->get();
-        return response()->json(['turno' => $turno]);
+        $facReimp = [];
+        foreach (json_decode($turno->t_data)->facReim as $key => $value) {
+            
+        }
+        // $user = $request->input('tipo');
+        // $tiempo = $request->input('tipo');
+        // $fecha_i = $request->input('tipo');
+        // $fecha_f = $request->input('tipo');
+        // $tipo = $request->input('tipo');
+
+        // $turno = turno::where('t_idUsuario', $user)->select('t_idFacturaIncio', 't_idFinal', 't_Total', 't_data', 'create_at')->get();
+        // return response()->json(['turno' => $turno]);
     }
 }
