@@ -11,7 +11,6 @@ SearchVeiculo = (event, text) => {
         .then((Response) => Response.json())
         .then((data) => viewDataVei(data))
 }
-
 viewDataVei = (data) => {
     if (data.estado == 'warning_0') {
         notif(5, 'Codigo Inexistente.');
@@ -67,7 +66,6 @@ viewDataVei = (data) => {
         $('#inp_searchVehiculo').focus();
         return
     }
-
     notif(3, 'Pase Autorizado');
     $('#inp_searchVehiculo').val('');
     $('#inp_searchVehiculo').focus();
@@ -99,7 +97,6 @@ btn_emFac = (tipo) => {
                     notif(4, 'Error, de impreción. #Factura agregada a la bitacora para rehimpreción')
                     blockOnOff(1, tipo);
                     histFact(data.idFactura, data.nrofactura, tipo)
-
                 }
                 try {
                     const byteCharacters = atob(data.respansePDF);
@@ -141,7 +138,6 @@ btn_emFac = (tipo) => {
 }
 
 function entFac_1(data, tipo) {
-
     // $('#ico_car').attr('class', 'bx bx-car');
     // $('#ico_mot').attr('class', 'bx bx-cycling');
     if (tipo == 'A') {
@@ -213,10 +209,8 @@ ShowFacCod64 = (data) => {
             const iframe = document.createElement('iframe');
             iframe.style.display = 'none';
             iframe.src = `${blobURL}`;
-
             // Agrega el iframe a la página actual
             document.body.appendChild(iframe);
-
             // Espera a que el iframe se cargue completamente antes de llamar a window.print()
             iframe.addEventListener('load', () => {
                 iframe.contentWindow?.focus();
@@ -225,7 +219,7 @@ ShowFacCod64 = (data) => {
         };
         printDocument(facturaBlob);
         $("#WindowLoad").remove();
-        notif(3,"Rehimpreción registrada. ")
+        notif(3, "Rehimpreción registrada. ")
     } catch {
         notif(4, 'Error en Visualzación ')
         console.log('CodIdFac: no se pudo imprimir');

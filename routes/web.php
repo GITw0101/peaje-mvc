@@ -74,5 +74,6 @@ Route::controller(turno::class)->group(function () {
 });
 Route::controller(reporteController::class)->group(function () {
     Route::get('query_report_t1','query_report_t1');
+    Route::get('query_report_p1','query_report_p1');
 });
 // todo =============>  RUTAS GENERALES  CONTROLADOR<===================

@@ -1,9 +1,7 @@
 <div class="page-content">
     <!--breadcrumb-->
     <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
-
         <div class="ms-auto">
-
         </div>
     </div>
     <!--end breadcrumb-->
@@ -19,7 +17,6 @@
                                 <div class="mt-3">
                                     <h4>{{ Auth::User()->name}}</h4>
                                     <p class="text-secondary mb-1">Personal de Peaje</p>
-
                                 </div>
                             </div>
                             <hr class="my-4" />
@@ -98,7 +95,6 @@
     showData2 = (tbody, table) => {
         $(tbody).on("click", "button.editar", function() {
             data = table.row($(this).parents("tr")).data();
-            console.log(data);
             listaTurnos(data)
         })
     }
@@ -207,10 +203,6 @@
             .then((response) => response.json())
             .then((data) => console.log(data))
             .catch((error) => console.log(error))
-
-
-
-
 
 
         // $('#contINformeUsu').html(' Sin datos, Contactese con el Administrador del sistema.');

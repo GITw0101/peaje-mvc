@@ -3,18 +3,19 @@
 namespace App\Http\Controllers;
 
 use Carbon\Carbon;
+use Dompdf\Dompdf;
 use App\Models\turno;
 use App\Models\facturacion;
 use Illuminate\Http\Request;
+use App\Models\bitacReinPrin;
+use Illuminate\Http\Response;
+use Illuminate\Foundation\Auth\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redis;
 use App\Http\Requests\StoreturnoRequest;
 use App\Http\Requests\UpdateturnoRequest;
-use App\Models\bitacReinPrin;
-use Illuminate\Foundation\Auth\User;
 use Illuminate\Http\Request as HttpRequest;
 use Illuminate\Http\Client\Request as ClientRequest;
-use Illuminate\Http\Response;
 
 class TurnoController extends Controller
 {
@@ -98,7 +99,19 @@ class TurnoController extends Controller
         $tota_v_TB = $turno->vehiculo * env('ENT_COSTO_AUTO');
         $tota_m_TB = $turno->moto * env('ENT_COSTO_MOTO');
         
-        
+        $data=[
+            'fi'=>$fac_i,
+            'ff'=>$fac_f,
+            'ta'=>$tota_v_TB,
+            'tm'=>$tota_m_TB,
+        ]
+        $pdf = new Dompdf();
+        $pdf->loadHtml(view('reporte.reporte_3', $data));
+        $pdf->setPaper('A4', 'letter');
+        $pdf->render();
+
+        // Generar el archivo PDF y enviarlo como descarga
+        return $pdf->stream('archivo.pdf', ['Attachment' => false]); 
         
         $tota_a_TB =
             $tota_m_TU =

@@ -137,27 +137,8 @@ class reporteController extends Controller
         return $pdf->stream('archivo.pdf', ['Attachment' => false]);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function query_report_p1(Request $request)
     {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        return view('reporte.reporte_3');
     }
 }
