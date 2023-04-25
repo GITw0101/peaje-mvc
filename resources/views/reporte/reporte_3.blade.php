@@ -41,29 +41,29 @@
         <strong>NAABOL </strong><br>
         <strong class="head"> AEROPUERTO INTERNACIONAL "VIRU VIRU" </strong> <br>
         <strong class="head"> DETALLE CIERRE DE TURNO </strong> <br>
-        Usuario: ---------- <br>
-        Fecha: --------- <br>
-        Peaje: --------- <br>
-        <strong> PEAJE: </strong> <br>
+        Usuario: {{$user}} <br>
+        Fecha: {{$fecha}} <br>
+        Peaje:  <br>
+        <strong> {{$peaje}}</strong> <br>
     </p>
     <hr>
     <p class="text body-text">
     <div class="detalle">
         - AUTOS: <br>
-        * Total Facturas: <br>
-        * Total Bs.- <br>
+        * Total Facturas: {{$ta}}<br>
+        * Total Bs.- {{$ta * env('ENT_COSTO_AUTO')}}<br>
         <br>
-        - MOTOS <br>
-        * Total Facturas: <br>
-        * Total Bs.- <br>
-        TOTAL RECAUDADO: <br>
+        - MOTOS: <br>
+        * Total Facturas: {{$tm}}<br>
+        * Total Bs.- {{$tm * env('ENT_COSTO_MOTO')}}<br>
+        TOTAL RECAUDADO: {{($ta * env('ENT_COSTO_AUTO'))+($tm * env('ENT_COSTO_MOTO'))}}<br>
     </div>
     </p>
     <hr>
     <p class="detalle">
         <strong>DETALLE CIERRE</strong> <br>
-        # de Factura Inicial: <br>
-        # de Factura Final : <br>
+        # de Factura Inicial: {{$fi}}<br>
+        # de Factura Final : {{$ff}}<br>
         Total Facutas Emitidas:
         <hr>
     </p>

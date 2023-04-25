@@ -90,29 +90,33 @@ class TurnoController extends Controller
     {
         $turno = turno::where('id', $id)->first();
         $turno_data = json_decode($turno->t_data);
-        $$user = User::where('id', $turno->ca_idUsu);
+        $user = User::where('id', $turno->ca_idUsu)->value('name');
         // $tiempo = $request->input('tipo');
         $fac_i = facturacion::where('id', $turno->t_idFacturaInicio)->value('fc_numFac');
         $fac_f = facturacion::where('id', $turno->t_idFacturaInicio)->value('fc_numFac');
-        $tota_v_TU = $turno->vehiculo;
-        $tota_m_TU = $turno->moto;
-        $tota_v_TB = $turno->vehiculo * env('ENT_COSTO_AUTO');
-        $tota_m_TB = $turno->moto * env('ENT_COSTO_MOTO');
-        
-        $data=[
-            'fi'=>$fac_i,
-            'ff'=>$fac_f,
-            'ta'=>$tota_v_TB,
-            'tm'=>$tota_m_TB,
-        ]
+        $tota_v_TU = $turno_data->vehiculo;
+        $tota_m_TU = $turno_data->moto;
+        $totalRec = $tota_m_TU + $tota_v_TU;
+        $nomPeaje = $turno->peaje ?? '---';
+
+        $data = [
+            'fi' => $fac_i,
+            'ff' => $fac_f,
+            'ta' => $tota_v_TU,
+            'tm' => $tota_m_TU,
+            'user' => $user,
+            'fecha' => Carbon::parse($turno->created_at)->format('d-m-Y h:i:s'),
+            'peaje' => $nomPeaje,
+            'totalRec' => $totalRec,
+        ];
         $pdf = new Dompdf();
         $pdf->loadHtml(view('reporte.reporte_3', $data));
         $pdf->setPaper('A4', 'letter');
         $pdf->render();
 
         // Generar el archivo PDF y enviarlo como descarga
-        return $pdf->stream('archivo.pdf', ['Attachment' => false]); 
-        
+        return $pdf->stream('archivo.pdf', ['Attachment' => false]);
+
         $tota_a_TB =
             $tota_m_TU =
             $tota_a_TB =
