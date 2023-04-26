@@ -20,6 +20,7 @@ return new class extends Migration
             $table->integer('t_idFinal')->nullable();
             $table->string('t_Total')->nullable();
             $table->longText('t_data')->nullable();
+            $table->string('t_carril')->nullable();
 
             $table->boolean('ca_est')->nullable();
             $table->integer('ca_idUsu')->nullable();

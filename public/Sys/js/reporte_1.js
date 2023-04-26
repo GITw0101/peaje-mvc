@@ -84,6 +84,7 @@ showOoptions = (data) => {
         return opt = `
         <tr>
             <th scope="row">T-${e.id}</th>
+            <td>${e.t_carril ?? '-'}</td>
             <td>${e.FECHA}</td>
             <td>${e.t_idFacturaIncio}</td>
             <td>${e.t_idFinal}</td>

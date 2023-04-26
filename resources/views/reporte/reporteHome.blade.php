@@ -172,6 +172,7 @@
                                         <thead>
                                             <tr>
                                                 <th scope="col">CODIGO</th>
+                                                <th scope="col">CARRIL</th>
                                                 <th scope="col">FECHA</th>
                                                 <th scope="col"># FAC. INI.</th>
                                                 <th scope="col"># FAC. FIN.</th>

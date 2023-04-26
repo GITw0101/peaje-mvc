@@ -39,7 +39,7 @@ class TurnoController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function cierreTurno()
+    public function cierreTurno(Request $request)
     {
         $idUltimaFactura = turno::where('t_idUsuario', Auth::user()->id)->latest('id')->where('t_idFinal', '!=', null)->where('t_idFinal', '!=', '')->value('t_idFinal') ?? 0;
 
@@ -63,6 +63,7 @@ class TurnoController extends Controller
         $make->ca_idUsu = Auth::user()->id;
         $make->ca_tipo = 'create';
         $make->t_data = json_encode($datos);
+        $make->t_carril = $request->input('carril');
         $res = $make->save();
         if ($res) {
             return response(['estado' => 200, 'data' => $idUltimaFactura], 200);
@@ -92,12 +93,12 @@ class TurnoController extends Controller
         $turno_data = json_decode($turno->t_data);
         $user = User::where('id', $turno->ca_idUsu)->value('name');
         // $tiempo = $request->input('tipo');
-        $fac_i = facturacion::where('id', $turno->t_idFacturaInicio)->value('fc_numFac');
-        $fac_f = facturacion::where('id', $turno->t_idFacturaInicio)->value('fc_numFac');
+        $fac_i = facturacion::where('id', intval($turno->t_idFacturaIncio))->value('fc_numFac');
+        $fac_f = facturacion::where('id', intval($turno->t_idFinal))->value('fc_numFac');
         $tota_v_TU = $turno_data->vehiculo;
         $tota_m_TU = $turno_data->moto;
         $totalRec = $tota_m_TU + $tota_v_TU;
-        $nomPeaje = $turno->peaje ?? '---';
+        $carril = $turno->t_carril ?? '---';
 
         $data = [
             'fi' => $fac_i,
@@ -106,27 +107,21 @@ class TurnoController extends Controller
             'tm' => $tota_m_TU,
             'user' => $user,
             'fecha' => Carbon::parse($turno->created_at)->format('d-m-Y h:i:s'),
-            'peaje' => $nomPeaje,
+            'cr' => $carril,
             'totalRec' => $totalRec,
         ];
+        // return view('reporte.reporte_3',$data);
         $pdf = new Dompdf();
         $pdf->loadHtml(view('reporte.reporte_3', $data));
-        $pdf->setPaper('A4', 'letter');
+        // $pdf->set_margin(0);
+        $pdf->set_paper(array(0, 0, 200, 1000), 'portrait');
+        // $pdf->setOptions([
+        //     'autoScriptToSize' => true,
+        // ]);
         $pdf->render();
-
         // Generar el archivo PDF y enviarlo como descarga
-        return $pdf->stream('archivo.pdf', ['Attachment' => false]);
+        //  $pdf->stream('NaabolReporte.pdf', ['Attachment' => false]);
+        return base64_encode($pdf->output());
 
-        $tota_a_TB =
-            $tota_m_TU =
-            $tota_a_TB =
-
-
-            $facReimp = [];
-        foreach (json_decode($turno->t_data)->facReim as $key => $value) {
-        }
-
-        // $turno = turno::where('t_idUsuario', $user)->select('t_idFacturaIncio', 't_idFinal', 't_Total', 't_data', 'create_at')->get();
-        // return response()->json(['turno' => $turno]);
     }
 }

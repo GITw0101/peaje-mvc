@@ -8,11 +8,11 @@
     <title>Document</title>
     <style>
         body {
-            width: 290px;
+            /* width: 0px; */
             /* to centre page on screen*/
             margin-left: auto;
             margin-right: auto;
-            border: 1px solid red
+            /* border: 1px solid red */
         }
 
         .detalle {
@@ -32,19 +32,23 @@
         .head {
             font-size: 18px;
         }
+        @page {
+		margin-left: 0cm;
+		margin-right: 0;
+	}
     </style>
 
 </head>
 
 <body>
     <p class="text">
-        <strong>NAABOL </strong><br>
-        <strong class="head"> AEROPUERTO INTERNACIONAL "VIRU VIRU" </strong> <br>
-        <strong class="head"> DETALLE CIERRE DE TURNO </strong> <br>
+        <strong class="head">NAABOL </strong><br>
+        <strong class=""> AEROPUERTO INTERNACIONAL "{{env('ENT_NOM_AERO')}}" </strong> <br><br>
+        <strong class=""> DETALLE CIERRE DE TURNO </strong> <br>
         Usuario: {{$user}} <br>
         Fecha: {{$fecha}} <br>
-        Peaje:  <br>
-        <strong> {{$peaje}}</strong> <br>
+        Carril:  
+        <strong> {{$cr}}</strong> <br>
     </p>
     <hr>
     <p class="text body-text">
@@ -64,7 +68,7 @@
         <strong>DETALLE CIERRE</strong> <br>
         # de Factura Inicial: {{$fi}}<br>
         # de Factura Final : {{$ff}}<br>
-        Total Facutas Emitidas:
+        Total Facutas Emitidas:{{$ta + $tm}}
         <hr>
     </p>
 </body>

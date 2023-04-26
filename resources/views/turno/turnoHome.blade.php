@@ -15,7 +15,7 @@
                                 <img src="images/avatars/user.png" alt="Admin" class="rounded-circle p-1 bg-primary"
                                     width="90">
                                 <div class="mt-3">
-                                    <h4>{{ Auth::User()->name}}</h4>
+                                    <h4>{{ Auth::User()->name }}</h4>
                                     <p class="text-secondary mb-1">Personal de Peaje</p>
                                 </div>
                             </div>
@@ -23,9 +23,9 @@
                             <div class="input-group mb-3">
                                 <button class="btn btn-danger" type="button" onclick="cierreTurno()">CERRAR
                                     TURNO</button>
-                                <select class="form-select" id="inputGroupSelect03"
-                                    aria-label="Example select with button addon">
-                                    <option disabled style="background-color: rgba(255, 0, 0, 0.615)" selected value="0">
+                                <select class="form-select" id="turno_carril" aria-label="">
+                                    <option disabled style="background-color: rgba(255, 0, 0, 0.615)" selected
+                                        value="0">
                                         Peaje</option>
                                     @foreach (json_decode(env('ENT_PEAJE')) as $p)
                                         <option value="{{ $p }}">{{ $p }}</option>
@@ -70,6 +70,7 @@
                                     <table class="table mb-0" id="example4" width="100%">
                                         <thead class="table-dark">
                                             <tr>
+                                                <th scope="col">CARRIL</th>
                                                 <th scope="col">FECHA</th>
                                                 <th scope="col">PRIMERA FACTURA</th>
                                                 <th scope="col">ULTIMA FACTURA</th>
@@ -134,6 +135,9 @@
         ],
         language: idioma_espanol,
         columns: [{
+                data:'t_carril',
+            },
+            {
                 data: 'HORA'
             },
             {
@@ -178,8 +182,12 @@
     showData2("#example4", table);
 
     function cierreTurno() {
-
-        fetch('turno/cierreTurno')
+        carril = document.querySelector('#turno_carril')
+        if (carril.value == 0) {
+            notif(4, "Seleccione Carril !")
+            return
+        }
+        fetch('turno/cierreTurno/?carril=' + carril.value)
             .then((response) => response.json())
             .then((data) => {
                 console.log(data);
@@ -200,8 +208,8 @@
 <script>
     function listaTurnos(data) {
         fetch('turno/repor_1/' + data.id)
-            .then((response) => response.json())
-            .then((data) => console.log(data))
+            .then((response) => response.text())
+            .then((data) => showPDF(data))
             .catch((error) => console.log(error))
 
 
@@ -233,5 +241,35 @@
         // ventimp.print();
         // ventimp.close();
 
+    }
+    showPDF = (pdf) => {
+        try {
+            const byteCharacters = atob(pdf);
+            const byteNumbers = new Array(byteCharacters.length);
+            for (let i = 0; i < byteCharacters.length; i++) {
+                byteNumbers[i] = byteCharacters.charCodeAt(i);
+            }
+            const byteArray = new Uint8Array(byteNumbers);
+            const facturaBlob = new Blob([byteArray], {
+                type: 'application/pdf'
+            });
+            const printDocument = (doc) => {
+                const blobURL = URL.createObjectURL(doc);
+                const iframe = document.createElement('iframe');
+                iframe.style.display = 'none';
+                iframe.src = `${blobURL}`;
+                // Agrega el iframe a la página actual
+                document.body.appendChild(iframe);
+                // Espera a que el iframe se cargue completamente antes de llamar a window.print()
+                iframe.addEventListener('load', () => {
+                    iframe.contentWindow?.focus();
+                    iframe.contentWindow?.print();
+                });
+            };
+            printDocument(facturaBlob);
+        } catch (error) {
+            // histFact(data.idFactura, data.nrofactura, tipo)
+            notif(4, 'Error de visualización')
+        }
     }
 </script>
