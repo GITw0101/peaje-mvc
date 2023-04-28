@@ -46,14 +46,17 @@ class reporteController extends Controller
      */
     public function query_report_t1(Request $request)
     {
+        $f1 = Carbon::parse($request->f1);
+        $carriles = turno::whereDate('turnos.created_at', $f1->format('Y-m-d'))->groupBy('t_carril')->pluck('t_carril');
         $nombreImagen = "images/naabol.jpg";
         $imagenBase64 = "data:image/png;base64," . base64_encode(file_get_contents($nombreImagen));
-        $f1 = Carbon::parse($request->f1);
         if ($request->input('tipo') == 'dia') {
             $turnos = turno::whereDate('turnos.created_at', $f1->format('Y-m-d'))->join('users', 'users.id', 'turnos.ca_idUsu')->select('turnos.*', 'users.name')->get();
             $totalA = intval(0);
             $totalM = intval(0);
             $totalT = 0;
+
+
             foreach ($turnos as $key => $value) {
                 $value->id;
                 $num_fac_f = facturacion::where('id', intval($value->t_idFinal))->select('created_at', 'fc_numFac')->first();
@@ -65,10 +68,20 @@ class reporteController extends Controller
                     $turnos[$key]['dato_1'] = ["num" => null, "fecha" => null];
                     $turnos[$key]['dato_2'] = ["num" => null, "fecha" => null];
                 }
-                $turnos[$key]['data'] = ($value->t_data != null) ? unserialize($value->t_data) : ['vehiculo' => 0, 'moto' => 0];
+
+                //todo DIFERENCIAR ENTRE SEREALIZADO Y JSON_ENCODE
+                if ($value->t_data[0] == 'a') {
+                    $turnos[$key]['data'] = ($value->t_data != null) ? unserialize($value->t_data) : ['vehiculo' => 0, 'moto' => 0];
+                    $totalA += $turnos[$key]['data']['vehiculo'] * env('ENT_COSTO_AUTO');
+                    $totalM += $turnos[$key]['data']['moto'] * env('ENT_COSTO_MOTO');
+                } else {
+                    $turnos[$key]['data'] = ($value->t_data != null) ? get_object_vars(json_decode($value->t_data)) : ['vehiculo' => 0, 'moto' => 0];
+                    $totalA += $turnos[$key]['data']['vehiculo'] * env('ENT_COSTO_AUTO');
+                    $totalM += $turnos[$key]['data']['moto'] * env('ENT_COSTO_MOTO');
+                }
+                //    return gettype($turnos[$key]['data']);
+
                 $turnos[$key]['hora'] = Carbon::parse($value->created_at)->format('H:i');
-                $totalA += $turnos[$key]['data']['vehiculo'] * env('ENT_COSTO_AUTO');
-                $totalM += $turnos[$key]['data']['moto'] * env('ENT_COSTO_MOTO');
                 $totalT += $value->t_Total;
             }
             $data = [
@@ -77,12 +90,13 @@ class reporteController extends Controller
                 'ta' => $totalA,
                 'tm' => $totalM,
                 'img' => $imagenBase64,
-                'fecha' => $f1->format('d-m-Y')
+                'fecha' => $f1->format('d-m-Y'),
+                'carriles' => $carriles,
             ];
-            return view('reporte.reporte_2', $data);
+            // return view('reporte.reporte_2', $data);
             $pdf = new Dompdf();
             $pdf->loadHtml(view('reporte.reporte_2', $data));
-            $pdf->setPaper('letter', 'letter');
+            // $pdf->setPaper('letter', 'letter');
             $pdf->render();
 
             // Generar el archivo PDF y enviarlo como descarga
