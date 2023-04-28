@@ -79,6 +79,7 @@ class reporteController extends Controller
                 'img' => $imagenBase64,
                 'fecha' => $f1->format('d-m-Y')
             ];
+            return view('reporte.reporte_2', $data);
             $pdf = new Dompdf();
             $pdf->loadHtml(view('reporte.reporte_2', $data));
             $pdf->setPaper('letter', 'letter');

@@ -90,8 +90,9 @@
 
         .invoice table td,
         .invoice table th {
+            color: white;
             padding: 15px;
-            background: #eee;
+            background: rgb(15, 36, 62);
             border-bottom: 1px solid #fff
         }
 
@@ -154,7 +155,7 @@
             flex-direction: column;
             min-width: 0;
             word-wrap: break-word;
-            background-color: #fff;
+            background-color: #2f1313;
             background-clip: border-box;
             border: 0px solid rgba(0, 0, 0, 0);
             border-radius: .25rem;
@@ -222,7 +223,7 @@
                                                     height="120px">
                                             </p>
                                         </td>
-                                        <td style="background-color: white">
+                                        <td style="background-color: white; color:#000102">
                                             <div class="col company-details">
                                                 <h2 class="name">
                                                     NAABOL
@@ -241,14 +242,19 @@
                             <div class="address">Fecha: {{ $fecha }} </div>
                         </div>
                         <table style="width: 100%">
-                            <thead>
+                            <thead >
                                 <tr>
-                                    {{-- <th>#</th> --}}
-                                    <th class="text-left" style="width: 5%">H.C.</th>
-                                    <th class="text-left" style="width: 10%">Nombre</th>
-                                    <th class="text-right" style="width: 30%"><strong> Inicio - Final</strong></th>
-                                    <th class="text-right" style="width: 35%"><strong> Detalle</strong></th>
-                                    <th class="text-right" style="width: 10%">Total </th>
+                                    <th class="text-left" rowspan="2">Hora <br> Cierre</th>
+                                    <th class="text-left" rowspan="2">Nombre Operador</th>
+                                    <th class="text-right" colspan="2"> Moto ({{ env('ENT_COSTO_MOTO') }} Bs.-)</th>
+                                    <th class="text-right" colspan="2"> Auto ({{ env('ENT_COSTO_AUTO') }} Bs.-)</th>
+                                    <th class="text-right" rowspan="2">Total </th>
+                                </tr>
+                                <tr>
+                                    <th class="text-right" style="font-size: 12px">Cantidad</th>
+                                    <th class="text-right" style="font-size: 12px">Bolivianos</th>
+                                    <th class="text-right" style="font-size: 12px">Cantidad</th>
+                                    <th class="text-right" style="font-size: 12px">Bolivianos</th>
                                 </tr>
                             </thead>
                             <tbody>
