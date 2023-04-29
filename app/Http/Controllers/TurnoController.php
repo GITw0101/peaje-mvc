@@ -39,8 +39,40 @@ class TurnoController extends Controller
     /**
      * Show the form for creating a new resource.
      */
+    public function inicioTurno(Request $request)
+    {
+        $verTurno = turno::where('t_estado', true)->where('t_idUsuario', Auth::user()->id)->count();
+        if ($verTurno != 0) {
+            return response(['estado' => 400, 'mesage' => 'Turno ya iniciado', 'cod' => 2], 401);
+        }
+        $datos = [
+            'facReim' => [],
+            'vehiculo' => '',
+            'moto' => '',
+        ];
+        $make = new turno();
+        $make->t_idUsuario = Auth::user()->id;
+        $make->t_idFacturaIncio = null;
+        $make->t_idFinal = null;
+        $make->t_Total =  null;
+        $make->t_data = json_encode($datos);
+        $make->t_carril = $request->input('carril');
+        $make->t_estado = true;
+        $make->ca_est = 1;
+        $make->ca_idUsu = Auth::user()->id;
+        $make->ca_tipo = 'create';
+        $res = $make->save();
+        if ($res) {
+            return response(['estado' => 200, 'mensaje' => 'Turno Iniciado'], 200);
+        }
+        return response(['estado' => 400, 'data' => 'Error de registro'], 401);
+    }
     public function cierreTurno(Request $request)
     {
+        $verTurno = turno::where('t_idUsuario', Auth::user()->id)->latest('id')->select('id', 't_estado')->first();
+        if ($verTurno['t_estado'] != true) {
+            return response(['estado' => 400, 'mesage' => 'Incie Turno', 'cod' => 2], 401);
+        }
         $idUltimaFactura = turno::where('t_idUsuario', Auth::user()->id)->latest('id')->where('t_idFinal', '!=', null)->where('t_idFinal', '!=', '')->value('t_idFinal') ?? 0;
 
         $facVehiculo = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_tipo', 'v')->where('fc_codigo', 200)->where('id', '>', $idUltimaFactura)->count('id');
@@ -54,8 +86,8 @@ class TurnoController extends Controller
             'vehiculo' => $facVehiculo,
             'moto' => $facMoto,
         ];
-        $make = new turno();
-        $make->t_idUsuario = Auth::user()->id;
+        $make =  turno::find($verTurno['id']);
+        // $make->t_idUsuario = Auth::user()->id;
         $make->t_idFacturaIncio = $emitidaPrimera;
         $make->t_idFinal = $emitidaUltima;
         $make->t_Total = (intval($facVehiculo) * env('ENT_COSTO_AUTO')) + (intval($facMoto) * env('ENT_COSTO_MOTO'));
@@ -64,6 +96,7 @@ class TurnoController extends Controller
         $make->ca_tipo = 'create';
         $make->t_data = json_encode($datos);
         $make->t_carril = $request->input('carril');
+        $make->t_estado = false;
         $res = $make->save();
         if ($res) {
             return response(['estado' => 200, 'data' => $idUltimaFactura], 200);
@@ -79,10 +112,14 @@ class TurnoController extends Controller
 
         $turnos = turno::where('t_idUsuario', Auth::user()->id)->get();
         foreach ($turnos as $key => $value) {
-            $datos = json_decode($value->t_data);
-            $turnos[$key]['vehiculo'] = $datos->vehiculo ?? '-';
-            $turnos[$key]['moto'] = $datos->moto ?? '-';
-            $turnos[$key]['RI'] = (isset($datos->facReim)) ? count($datos->facReim) : 'noData';
+            if ($value->t_data[0] == 'a') {
+                $turno_data = unserialize($value->t_data);
+            } else {
+                $turno_data = get_object_vars(json_decode($value->t_data));
+            }
+            $turnos[$key]['vehiculo'] = $turno_data->vehiculo ?? '-';
+            $turnos[$key]['moto'] = $turno_data->moto ?? '-';
+            $turnos[$key]['RI'] = (isset($turno_data['facReim'])) ? count($turno_data['facReim']) : 'noData';
             $turnos[$key]['HORA'] = Carbon::parse($value->created_at)->format('d-m-Y h:i');
         }
         return datatables()->of($turnos)->toJson();
@@ -90,15 +127,32 @@ class TurnoController extends Controller
     public function repor_1($id, Request $request)
     {
         $turno = turno::where('id', $id)->first();
-        $turno_data = json_decode($turno->t_data);
+
+
+        if ($turno->t_data[0] == 'a') {
+            $turno_data = unserialize($turno->t_data);
+        } else {
+            $turno_data = get_object_vars(json_decode($turno->t_data));
+        }
+
         $user = User::where('id', $turno->ca_idUsu)->value('name');
         // $tiempo = $request->input('tipo');
         $fac_i = facturacion::where('id', intval($turno->t_idFacturaIncio))->value('fc_numFac');
         $fac_f = facturacion::where('id', intval($turno->t_idFinal))->value('fc_numFac');
-        $tota_v_TU = $turno_data->vehiculo;
-        $tota_m_TU = $turno_data->moto;
+        $tota_v_TU = $turno_data['vehiculo'];
+        $tota_m_TU = $turno_data['moto'];
         $totalRec = $tota_m_TU + $tota_v_TU;
         $carril = $turno->t_carril ?? '---';
+
+        if (isset($turno_data['facReim'])) {
+            $listReim = bitacReinPrin::whereIn('id_factura', $turno_data['facReim'])->get();
+            foreach ($listReim as $key => $value) {
+                $listReim[$key]['hora'] = Carbon::parse($value->created_at)->format('H:i:s');
+            }
+        } else {
+            $listReim = 'noData';
+        }
+
 
         $data = [
             'fi' => $fac_i,
@@ -109,6 +163,8 @@ class TurnoController extends Controller
             'fecha' => Carbon::parse($turno->created_at)->format('d-m-Y h:i:s'),
             'cr' => $carril,
             'totalRec' => $totalRec,
+            'RI' => (isset($turno_data['facReim'])) ? count($turno_data['facReim']) : 'noData',
+            'LRI' =>  $listReim,
         ];
         // return view('reporte.reporte_3',$data);
         $pdf = new Dompdf();
@@ -122,6 +178,5 @@ class TurnoController extends Controller
         // Generar el archivo PDF y enviarlo como descarga
         //  $pdf->stream('NaabolReporte.pdf', ['Attachment' => false]);
         return base64_encode($pdf->output());
-
     }
 }

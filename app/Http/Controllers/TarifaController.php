@@ -26,6 +26,11 @@ class TarifaController extends Controller
      */
     public function viewHome()
     {
+        $verTurno = turno::where('t_idUsuario', Auth::user()->id)->latest('id')->select('id', 't_estado')->first() ?? ["t_estado" => false];
+        if ($verTurno['t_estado'] != true) {
+            return 'false';
+            // return response(['estado' => 400, 'mesage' => 'Incie Turno', 'cod' => 2], 401);
+        }
         $idUltimaFactura = turno::where('t_idUsuario', Auth::user()->id)->latest('id')->where('t_idFinal', '!=', null)->where('t_idFinal', '!=', '')->value('t_idFinal') ?? 0;
         $idUltimaFactura = intval($idUltimaFactura);
         //$idUltimaFactura = turno::where('t_idUsuario', Auth::user()->id)->latest('id')->value('t_idFinal') ?? 0;

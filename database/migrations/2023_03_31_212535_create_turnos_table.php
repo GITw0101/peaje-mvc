@@ -21,6 +21,7 @@ return new class extends Migration
             $table->string('t_Total')->nullable();
             $table->longText('t_data')->nullable();
             $table->string('t_carril')->nullable();
+            $table->boolean('t_estado')->nullable();
 
             $table->boolean('ca_est')->nullable();
             $table->integer('ca_idUsu')->nullable();

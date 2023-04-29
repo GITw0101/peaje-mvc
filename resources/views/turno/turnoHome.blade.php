@@ -21,7 +21,7 @@
                             </div>
                             <hr class="my-4" />
                             <div class="input-group mb-3">
-                                <button class="btn btn-danger" type="button" onclick="cierreTurno()">CERRAR
+                                <button class="btn btn-success" type="button" onclick="inicioTurno()">INICIAR
                                     TURNO</button>
                                 <select class="form-select" id="turno_carril" aria-label="">
                                     <option disabled style="background-color: rgba(255, 0, 0, 0.615)" selected
@@ -33,6 +33,7 @@
                                 </select>
                             </div>
                         </div>
+                        <button class="btn btn-block btn-danger" onclick="cierreTurno()">Cerrar Turno </button>
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
@@ -135,7 +136,7 @@
         ],
         language: idioma_espanol,
         columns: [{
-                data:'t_carril',
+                data: 't_carril',
             },
             {
                 data: 'HORA'
@@ -170,12 +171,21 @@
                 }
             },
             {
-                "defaultContent": `<div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
-                    <button type="button" class="editar btn btn-dark"><i class="bx bx-edit"></i>
-                    </button>
-                </div>`
-            },
-        ],
+                "title": "Reimpreciones",
+
+                "render": function(data, type, full, meta) {
+                    if (full.t_estado) {
+                        return h = 'Iniciado'
+                    } else {
+                        return h = ` <div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
+                                            <button type="button" class="editar btn btn-dark"><i class="bx bx-edit"></i>
+                                            </button>
+                                        </div>`
+
+                    }
+                },
+            }
+        ]
     });
     table.buttons().container()
         .appendTo('#example4_wrapper .col-md-6:eq(0)');
@@ -195,7 +205,27 @@
                     notif(3, 'Tuno Cerrado');
                     menuInicio('turno');
                 } else {
-                    notif(4, "Error!");
+                    notif(data.cod, "Error!," + data.mesage);
+                }
+            })
+            .catch((error) => console.error(error))
+    }
+
+    function inicioTurno(param) {
+        carril = document.querySelector('#turno_carril')
+        if (carril.value == 0) {
+            notif(4, "Seleccione Carril !")
+            return
+        }
+        fetch('turno/inicioTurno/?carril=' + carril.value)
+            .then((response) => response.json())
+            .then((data) => {
+                console.log(data);
+                if (data.estado == 200) {
+                    notif(3, 'Turno Iniciado');
+                    menuInicio('turno');
+                } else {
+                    notif(data.cod, "Error!," + data.mesage);
                 }
             })
             .catch((error) => console.error(error))

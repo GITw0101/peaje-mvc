@@ -25,11 +25,19 @@ menuInicio = (menu) => {
             break;
     }
     fetch(url)
-        .catch((error) => console.error(error))
         .then((response) => response.text())
         .then((data) => {
-            $('#pag-content').html(data);
+            if (data == 'false') {
+                notif(2, "Error!, Inicie Turno para Continuar");
+                return
+            } else {
+                $('#pag-content').html(data);
+
+            }
         })
+        .catch((error) =>
+            console.log(error)
+        )
 }
 function notif(tipo, texto) {
     switch (tipo) {

@@ -8,7 +8,7 @@
     <!--favicon-->
     <link rel="icon" href="assets/images/favicon-32x32.png" type="image/png" />
     <!-- loader-->
-    <link href="plantilla/template/assets/css/pace.min.css"  />
+    <link href="plantilla/template/assets/css/pace.min.css" />
     <script src="js/pace.min.js"></script>
     <!-- Bootstrap CSS -->
     <link href="css/bootstrap.min.css" rel="stylesheet">
@@ -17,7 +17,7 @@
     <link href="css/app.css" rel="stylesheet">
     <link href="css/icons.css" rel="stylesheet">
     <link href="css1/col/col.css" rel="stylesheet">
-    
+
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>SONNER - PEAJE</title>
 </head>
@@ -31,10 +31,13 @@
                     <form id="formLogin" onsubmit="event.preventDefault();Login()">
                         <div class="p-4 rounded  border">
                             <div class="text-center">
-                                <img src="{{ asset('images/icons/LOGO_NAABOL_2.png') }}"
-                                    width="120" alt="" />
+                                <img src="{{ asset('images/icons/LOGO_NAABOL_2.png') }}" width="120"
+                                    alt="" />
                             </div>
-                            <h4 class="mt-5 font-weight-bold" style="text-align: center"> PEAJE </h4>
+                            <h4 class="mt-5 font-weight-bold" style="text-align: center">
+                                <strong>FASTLANE</strong> - PEAJE <br>
+                                {{env('ENT_NOM_AERO')}} - {{env('ENT_INF_CIUDAD')}}
+                            </h4>
                             <div class="my-4">
                                 <label class="form-label">Usuario | Contraseña</label>
                                 <input name="CodUser" type="text" class="form-control form-control-lg"

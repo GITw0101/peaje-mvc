@@ -32,10 +32,11 @@
         .head {
             font-size: 18px;
         }
+
         @page {
-		margin-left: 0cm;
-		margin-right: 0;
-	}
+            margin-left: 0cm;
+            margin-right: 0;
+        }
     </style>
 
 </head>
@@ -43,32 +44,41 @@
 <body>
     <p class="text">
         <strong class="head">NAABOL </strong><br>
-        <strong class=""> AEROPUERTO INTERNACIONAL "{{env('ENT_NOM_AERO')}}" </strong> <br><br>
+        <strong class=""> AEROPUERTO INTERNACIONAL "{{ env('ENT_NOM_AERO') }}" </strong> <br><br>
         <strong class=""> DETALLE CIERRE DE TURNO </strong> <br>
-        Usuario: {{$user}} <br>
-        Fecha: {{$fecha}} <br>
-        Carril:  
-        <strong> {{$cr}}</strong> <br>
+        Usuario: {{ $user }} <br>
+        Fecha: {{ $fecha }} <br>
+        Carril:
+        <strong> {{ $cr }}</strong> <br>
     </p>
     <hr>
     <p class="text body-text">
     <div class="detalle">
         - AUTOS: <br>
-        * Total Facturas: {{$ta}}<br>
-        * Total Bs.- {{$ta * env('ENT_COSTO_AUTO')}}<br>
+        * Total Facturas: {{ $ta }}<br>
+        * Total Bs.- {{ $ta * env('ENT_COSTO_AUTO') }}<br>
         <br>
         - MOTOS: <br>
-        * Total Facturas: {{$tm}}<br>
-        * Total Bs.- {{$tm * env('ENT_COSTO_MOTO')}}<br>
-        TOTAL RECAUDADO: {{($ta * env('ENT_COSTO_AUTO'))+($tm * env('ENT_COSTO_MOTO'))}}<br>
+        * Total Facturas: {{ $tm }}<br>
+        * Total Bs.- {{ $tm * env('ENT_COSTO_MOTO') }}<br>
+        TOTAL RECAUDADO: {{ $ta * env('ENT_COSTO_AUTO') + $tm * env('ENT_COSTO_MOTO') }}<br>
     </div>
     </p>
     <hr>
     <p class="detalle">
         <strong>DETALLE CIERRE</strong> <br>
-        # de Factura Inicial: {{$fi}}<br>
-        # de Factura Final : {{$ff}}<br>
-        Total Facutas Emitidas:{{$ta + $tm}}
+        # de Factura Inicial: {{ $fi }}<br>
+        # de Factura Final : {{ $ff }}<br>
+        Total Facutas Emitidas:{{ $ta + $tm }}
+        <hr>
+    </p>
+    <p class="detalle">
+        <strong>Observación: </strong> <br>
+        # de Factura Reimpresas: {{ $RI }}<br>
+        Listado : <br>
+        @foreach ($LRI as $l)
+          -  {{ $l->id_factura}} {{$l->hora}} <br>
+        @endforeach
         <hr>
     </p>
 </body>

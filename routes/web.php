@@ -55,6 +55,7 @@ Route::prefix('vehiculo')->middleware('auth')->group(
 Route::prefix('turno')->middleware('auth')->group(
     function () {
         Route::get('/', [TurnoController::class, 'index']);
+        Route::get('inicioTurno', [TurnoController::class, 'inicioTurno']);
         Route::get('cierreTurno', [TurnoController::class, 'cierreTurno']);
         Route::get('listaTurnos', [TurnoController::class, 'listaTurnos']);
         Route::get('repor_1/{id}', [TurnoController::class, 'repor_1']);
