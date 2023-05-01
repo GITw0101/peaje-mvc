@@ -14,10 +14,12 @@ class turno extends Model
     public function query_turnoUser_1($id, Request $request)
     {
         $meses = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
-        $data = turno::where('t_idUsuario', $id)->orderBy('created_at','desc')->get();
+        $data = turno::where('t_idUsuario', $id)->orderBy('created_at', 'desc')->get();
         $array_moto = array();
         $array_auto = array();
         $array_turno = array();
+        $moto = 0;
+        $vehiculo = 0;
         foreach ($data as $key => $value) {
             // $moto = json_decode($value->t_data)->moto;
             $data[$key]['FECHA'] = Carbon::parse($value->created_at)->format('d-m-Y H:i');
@@ -25,8 +27,16 @@ class turno extends Model
             $data[$key]['t_idFacturaIncio'] = facturacion::where('id', intval($value->t_idFacturaIncio))->value('fc_numFac') ?? "--";
             // $data[$key]['t_idFinal'] = facturacion::where('id', $value->t_idFinal)->value('fc_numFac') ?? "--";
             $data[$key]['t_idFinal'] = facturacion::where('id', intval($value->t_idFinal))->value('fc_numFac') ?? "--";
-            $moto = json_decode($value->t_data)->moto ?? 0 * env('ENT_COSTO_MOTO') ?? 0;
-            $vehiculo = json_decode($value->t_data)->vehiculo ?? 0 * env('ENT_COSTO_AUTO') ?? 0;
+
+            //todo DIFERENCIAR ENTRE SEREALIZADO Y JSON_ENCODE
+            if ($value->t_data[0] == 'a') {
+                $turnos[$key]['data'] = ($value->t_data != null) ? unserialize($value->t_data) : ['vehiculo' => 0, 'moto' => 0];
+            } else {
+                $turnos[$key]['data'] = ($value->t_data != null) ? get_object_vars(json_decode($value->t_data)) : ['vehiculo' => 0, 'moto' => 0];
+            }
+
+            $moto = $turnos[$key]['data']['moto'] ?? 0 * env('ENT_COSTO_MOTO') ?? 0;
+            $vehiculo = $turnos[$key]['data']['vehiculo'] ?? 0 * env('ENT_COSTO_AUTO') ?? 0;
             $turno_i = 'T-' . $value->id . ':' .
                 Carbon::parse($value->created_at)->format('d') . '-' .
                 $meses[Carbon::parse($value->created_at)->format('m') - 1];

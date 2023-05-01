@@ -168,29 +168,32 @@
                         <div class="tab-pane fade show active" id="dangerhome" role="tabpanel">
                             <div class="card">
                                 <div class="card-body">
-                                    <table class="table  table-striped" style="width: 900px">
-                                        <thead>
-                                            <tr>
-                                                <th scope="col">CODIGO</th>
-                                                <th scope="col">CARRIL</th>
-                                                <th scope="col">FECHA</th>
-                                                <th scope="col"># FAC. INI.</th>
-                                                <th scope="col"># FAC. FIN.</th>
-                                                <th scope="col">TOTAL BS.-</th>
-                                                <th scope="col">DETALLE</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="selct_turnos">
-                                            <tr>
-                                                <th scope="row">---</th>
-                                                <td>---</td>
-                                                <td>---</td>
-                                                <td>---</td>
-                                                <td>---</td>
-                                                <td>---</td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
+                                    <div class="list-group list-group-flush review-list">
+
+                                        <table class="table  table-striped" style="width: 900px">
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">CODIGO</th>
+                                                    <th scope="col">CARRIL</th>
+                                                    <th scope="col">FECHA</th>
+                                                    <th scope="col"># FAC. INI.</th>
+                                                    <th scope="col"># FAC. FIN.</th>
+                                                    <th scope="col">TOTAL BS.-</th>
+                                                    <th scope="col">DETALLE</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="selct_turnos">
+                                                <tr>
+                                                    <th scope="row">---</th>
+                                                    <td>---</td>
+                                                    <td>---</td>
+                                                    <td>---</td>
+                                                    <td>---</td>
+                                                    <td>---</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -272,7 +275,8 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body" style="text-align:center">
-               <embed id="emb_pdf_repor1" src="" type="" width="900px" height="900px" type="application/pdf">
+                <embed id="emb_pdf_repor1" src="" type="" width="900px" height="900px"
+                    type="application/pdf">
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>

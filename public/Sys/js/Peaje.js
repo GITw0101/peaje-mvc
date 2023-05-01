@@ -113,8 +113,8 @@ btn_emFac = (tipo) => {
                         iframe.src = `${blobURL}`;
                         // Agrega el iframe a la página actual
                         document.body.appendChild(iframe);
-                        // Espera a que el iframe se cargue completamente antes de llamar a window.print()
                         iframe.addEventListener('load', () => {
+                            // Espera a que el iframe se cargue completamente antes de llamar a window.print()
                             iframe.contentWindow?.focus();
                             iframe.contentWindow?.print();
                         });

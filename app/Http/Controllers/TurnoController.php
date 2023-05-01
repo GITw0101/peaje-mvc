@@ -24,6 +24,9 @@ class TurnoController extends Controller
      */
     public function index()
     {
+        $estadoTurno = turno::where('t_estado', true)->where('t_idUsuario', Auth::user()->id)->count() ?? 0;
+        $dataTurno = ($estadoTurno > 0) ? turno::where('t_idUsuario', Auth::user()->id)->latest('id')->first() : '';
+
         $idUltimaFactura = turno::where('t_idUsuario', Auth::user()->id)->latest('id')->where('t_idFinal', '!=', null)->where('t_idFinal', '!=', '')->value('t_idFinal') ?? 0;
         $facVehiculo = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_tipo', 'v')->where('fc_codigo', 200)->where('id', '>', $idUltimaFactura)->count('id');
         $facMoto = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_tipo', 'm')->where('fc_codigo', 200)->where('id', '>', $idUltimaFactura)->count('id');
@@ -32,6 +35,8 @@ class TurnoController extends Controller
             'Bv' => intval($facVehiculo) * env('ENT_COSTO_AUTO'),
             'Tm' => intval($facMoto),
             'Bm' => intval($facMoto) * env('ENT_COSTO_MOTO'),
+            'estadoTuno' => $estadoTurno,
+            'dataTuno' => $dataTurno,
         ];
         return view('turno.turnoHome')->with('datos', $datos);
     }

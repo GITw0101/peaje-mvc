@@ -16,13 +16,21 @@
                                     width="90">
                                 <div class="mt-3">
                                     <h4>{{ Auth::User()->name }}</h4>
-                                    <p class="text-secondary mb-1">Personal de Peaje</p>
+                                    <p class="text-secondary mb-1">
+                                        Personal de Peaje <br>
+                                        @if ($datos['estadoTuno'] == 0)
+                                            <strong style="color:rgb(228, 7, 7)
+                                            "> Turno no iniciado</strong>
+                                        @else
+                                            <strong style="color:rgb(13, 153, 3)
+                                            "> Turno iniciado: {{ $datos['dataTuno']['created_at'] }} <br>
+                                            Carril: {{ $datos['dataTuno']['t_carril'] }}</strong>
+                                        @endif
+                                    </p>
                                 </div>
                             </div>
                             <hr class="my-4" />
                             <div class="input-group mb-3">
-                                <button class="btn btn-success" type="button" onclick="inicioTurno()">INICIAR
-                                    TURNO</button>
                                 <select class="form-select" id="turno_carril" aria-label="">
                                     <option disabled style="background-color: rgba(255, 0, 0, 0.615)" selected
                                         value="0">
@@ -33,7 +41,11 @@
                                 </select>
                             </div>
                         </div>
-                        <button class="btn btn-block btn-danger" onclick="cierreTurno()">Cerrar Turno </button>
+                        @if ($datos['estadoTuno'] == 0)
+                            <button class="btn btn-block btn-success" onclick="inicioTurno()">Iniciar Turno</button>
+                        @else
+                            <button class="btn btn-block btn-danger" onclick="cierreTurno()">Cerrar Turno </button>
+                        @endif
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
@@ -67,12 +79,12 @@
                             <h6 class="mb-0 text-uppercase">RESUMEN DE CIERRE DE TURNOS</h6>
                             <hr />
                             <div class="card">
-                                <div class="card-body">
-                                    <table class="table mb-0" id="example4" width="100%">
+                                <div class="card-body table-responsive-lg">
+                                    <table class="table mb-0 " id="example4" width="100%">
                                         <thead class="table-dark">
                                             <tr>
                                                 <th scope="col">CARRIL</th>
-                                                <th scope="col">FECHA</th>
+                                                <th scope="col">F.Inicio</th>
                                                 <th scope="col">PRIMERA FACTURA</th>
                                                 <th scope="col">ULTIMA FACTURA</th>
                                                 <th scope="col">ESPECIFICO</th>
@@ -106,6 +118,9 @@
         ajax: "turno/listaTurnos",
         lengthChange: true,
         dom: 'lBfrtip',
+        order: [
+            [1, 'asc']
+        ],
         buttons: [{
                 extend: 'excelHtml5',
                 text: `<i class="bx bx-file"></i>`,
@@ -171,7 +186,7 @@
                 }
             },
             {
-                "title": "Reimpreciones",
+                "title": "",
 
                 "render": function(data, type, full, meta) {
                     if (full.t_estado) {

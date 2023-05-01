@@ -17,10 +17,10 @@ class reporteController extends Controller
      */
     public function index()
     {
-        $users = User::get();
+        $users = User::orderBy('tipo', 'desc')->get();
 
         foreach ($users as $key => $value) {
-            $users[$key]['t_monto'] = turno::where('ca_idUsu', $value->id)->pluck('t_Total')->sum();
+            $users[$key]['t_monto'] = turno::where('ca_idUsu', $value->id)->whereMonth('created_at', Carbon::now()->format('m'))->pluck('t_Total')->sum();
         }
         $total = 0;
         $moto = 0;
@@ -28,8 +28,8 @@ class reporteController extends Controller
         // $turno=
 
 
-        $moto = facturacion::where('fc_codigo', 200)->where('fc_tipo', 'm')->count() * env('ENT_COSTO_MOTO');
-        $auto = facturacion::where('fc_codigo', 200)->where('fc_tipo', 'v')->count() * env('ENT_COSTO_AUTO');
+        $moto = facturacion::where('fc_codigo', 200)->where('fc_tipo', 'm')->whereMonth('created_at', Carbon::now()->format('m'))->count() * env('ENT_COSTO_MOTO');
+        $auto = facturacion::where('fc_codigo', 200)->where('fc_tipo', 'v')->whereMonth('created_at', Carbon::now()->format('m'))->count() * env('ENT_COSTO_AUTO');
         $total = $moto + $auto;
         $data = [
             'users' => $users,
@@ -46,16 +46,26 @@ class reporteController extends Controller
      */
     public function query_report_t1(Request $request)
     {
-        $f1 = Carbon::parse($request->f1);
-        $carriles = turno::whereDate('turnos.created_at', $f1->format('Y-m-d'))->groupBy('t_carril')->pluck('t_carril');
+        $f1 = Carbon::parse($request->f1)->format('Y-m-d');
+        $carriles = turno::whereDate('turnos.created_at', $f1)->groupBy('t_carril')->pluck('t_carril');
         $nombreImagen = "images/naabol.jpg";
         $imagenBase64 = "data:image/png;base64," . base64_encode(file_get_contents($nombreImagen));
+
         if ($request->input('tipo') == 'dia') {
-            $turnos = turno::whereDate('turnos.created_at', $f1->format('Y-m-d'))->join('users', 'users.id', 'turnos.ca_idUsu')->select('turnos.*', 'users.name')->get();
+            $turnos = turno::whereDate('turnos.created_at', $f1)
+                ->join('users', 'users.id', 'turnos.ca_idUsu')
+                ->select('turnos.*', 'users.name')
+                ->where(function ($query) {
+                    $query
+                        ->where('t_estado', false)
+                        ->orWhereNull('t_estado')
+                        // ->orWhere('t_estado', '')
+                    ;
+                })
+                ->get();
             $totalA = intval(0);
             $totalM = intval(0);
             $totalT = 0;
-
 
             foreach ($turnos as $key => $value) {
                 $value->id;
@@ -81,7 +91,8 @@ class reporteController extends Controller
                 }
                 //    return gettype($turnos[$key]['data']);
 
-                $turnos[$key]['hora'] = Carbon::parse($value->created_at)->format('H:i');
+                $turnos[$key]['hora1'] = Carbon::parse($value->created_at)->format('H:i');
+                $turnos[$key]['hora2'] = Carbon::parse($value->updated_at)->format('H:i');
                 $totalT += $value->t_Total;
             }
             $data = [
@@ -90,7 +101,7 @@ class reporteController extends Controller
                 'ta' => $totalA,
                 'tm' => $totalM,
                 'img' => $imagenBase64,
-                'fecha' => $f1->format('d-m-Y'),
+                'fecha' => $f1,
                 'carriles' => $carriles,
             ];
             // return view('reporte.reporte_2', $data);
