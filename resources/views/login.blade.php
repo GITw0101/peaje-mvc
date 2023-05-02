@@ -35,8 +35,8 @@
                                     alt="" />
                             </div>
                             <h4 class="mt-5 font-weight-bold" style="text-align: center">
-                                <strong>FASTLANE</strong> - PEAJE <br>
-                                {{env('ENT_NOM_AERO')}} - {{env('ENT_INF_CIUDAD')}}
+                                PEAJE <br>
+                                {{env('ENT_NOM_AERO')}} <br> {{env('ENT_INF_CIUDAD')}}
                             </h4>
                             <div class="my-4">
                                 <label class="form-label">Usuario | Contraseña</label>

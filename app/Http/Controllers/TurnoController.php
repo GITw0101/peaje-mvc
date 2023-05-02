@@ -24,14 +24,27 @@ class TurnoController extends Controller
      */
     public function index()
     {
+        $estadoTurno = turno::where('t_estado', true)->where('t_idUsuario', Auth::user()->id)->count() ?? 0;
+        $dataTurno = ($estadoTurno > 0) ? turno::where('t_idUsuario', Auth::user()->id)->latest('id')->first() : '';
+
         $idUltimaFactura = turno::where('t_idUsuario', Auth::user()->id)->latest('id')->where('t_idFinal', '!=', null)->where('t_idFinal', '!=', '')->value('t_idFinal') ?? 0;
-        $facVehiculo = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_tipo', 'v')->where('fc_codigo', 200)->where('id', '>', $idUltimaFactura)->count('id');
-        $facMoto = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_tipo', 'm')->where('fc_codigo', 200)->where('id', '>', $idUltimaFactura)->count('id');
+        $facVehiculo = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_tipo', 'v')->where('fc_estDocFis', 'VERIFICADO')->where('id', '>', $idUltimaFactura)->count('id');
+        $facMoto = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_tipo', 'm')->where('fc_estDocFis', 'VERIFICADO')->where('id', '>', $idUltimaFactura)->count('id');
+
+        $estVehi = ($facVehiculo / ($facVehiculo + $facMoto)) * 100;
+        $estMoto = ($facMoto / ($facVehiculo + $facMoto)) * 100;
+        $est = [
+            'v_est' => $estVehi, 'm_est' => $estMoto
+        ];
+
         $datos = [
             'Tv' =>  intval($facVehiculo),
             'Bv' => intval($facVehiculo) * env('ENT_COSTO_AUTO'),
             'Tm' => intval($facMoto),
             'Bm' => intval($facMoto) * env('ENT_COSTO_MOTO'),
+            'estadoTuno' => $estadoTurno,
+            'dataTuno' => $dataTurno,
+            'EST' => $est,
         ];
         return view('turno.turnoHome')->with('datos', $datos);
     }
@@ -75,11 +88,11 @@ class TurnoController extends Controller
         }
         $idUltimaFactura = turno::where('t_idUsuario', Auth::user()->id)->latest('id')->where('t_idFinal', '!=', null)->where('t_idFinal', '!=', '')->value('t_idFinal') ?? 0;
 
-        $facVehiculo = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_tipo', 'v')->where('fc_codigo', 200)->where('id', '>', $idUltimaFactura)->count('id');
-        $facMoto = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_tipo', 'm')->where('fc_codigo', 200)->where('id', '>', $idUltimaFactura)->count('id');
+        $facVehiculo = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_tipo', 'v')->where('fc_estDocFis', 'VERIFICADO')->where('id', '>', $idUltimaFactura)->count('id');
+        $facMoto = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_tipo', 'm')->where('fc_estDocFis', 'VERIFICADO')->where('id', '>', $idUltimaFactura)->count('id');
 
-        $emitidaPrimera = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_codigo', 200)->where('id', '>', $idUltimaFactura)->min('id');
-        $emitidaUltima = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_codigo', 200)->where('id', '>', $idUltimaFactura)->max('id');
+        $emitidaPrimera = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_estDocFis', 'VERIFICADO')->where('id', '>', $idUltimaFactura)->min('id');
+        $emitidaUltima = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_estDocFis', 'VERIFICADO')->where('id', '>', $idUltimaFactura)->max('id');
         $RP = bitacReinPrin::whereBetween('id_factura', [$emitidaPrimera, $emitidaUltima])->pluck('id_factura');
         $datos = [
             'facReim' => $RP,
@@ -120,7 +133,7 @@ class TurnoController extends Controller
             $turnos[$key]['vehiculo'] = $turno_data->vehiculo ?? '-';
             $turnos[$key]['moto'] = $turno_data->moto ?? '-';
             $turnos[$key]['RI'] = (isset($turno_data['facReim'])) ? count($turno_data['facReim']) : 'noData';
-            $turnos[$key]['HORA'] = Carbon::parse($value->created_at)->format('d-m-Y h:i');
+            $turnos[$key]['HORA'] = Carbon::parse($value->created_at)->format('d-m-Y H:i');
         }
         return datatables()->of($turnos)->toJson();
     }
