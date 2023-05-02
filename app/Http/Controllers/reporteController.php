@@ -28,8 +28,8 @@ class reporteController extends Controller
         // $turno=
 
 
-        $moto = facturacion::where('fc_codigo', 200)->where('fc_tipo', 'm')->whereMonth('created_at', Carbon::now()->format('m'))->count() * env('ENT_COSTO_MOTO');
-        $auto = facturacion::where('fc_codigo', 200)->where('fc_tipo', 'v')->whereMonth('created_at', Carbon::now()->format('m'))->count() * env('ENT_COSTO_AUTO');
+        $moto = facturacion::where('fc_estDocFis', 'VERIFICADO')->where('fc_tipo', 'm')->whereMonth('created_at', Carbon::now()->format('m'))->count() * env('ENT_COSTO_MOTO');
+        $auto = facturacion::where('fc_estDocFis', 'VERIFICADO')->where('fc_tipo', 'v')->whereMonth('created_at', Carbon::now()->format('m'))->count() * env('ENT_COSTO_AUTO');
         $total = $moto + $auto;
         $data = [
             'users' => $users,
@@ -129,8 +129,8 @@ class reporteController extends Controller
         $fecha_2 = Carbon::parse($request->input('f2'))->format('Y-m-d');
         $usu = user::get();
         foreach ($usu as $key => $value) {
-            $motoU = facturacion::where('fc_codigo', 200)->where('ca_idUsu', $value->id)->where('fc_tipo', 'm')->whereDate('created_at', '>=', $fecha_1)->whereDate('created_at', '<=', $fecha_2)->count();
-            $autoU = facturacion::where('fc_codigo', 200)->where('ca_idUsu', $value->id)->where('fc_tipo', 'v')->whereDate('created_at', '>=', $fecha_1)->whereDate('created_at', '<=', $fecha_2)->count();
+            $motoU = facturacion::where('fc_estDocFis', 'VERIFICADO')->where('ca_idUsu', $value->id)->where('fc_tipo', 'm')->whereDate('created_at', '>=', $fecha_1)->whereDate('created_at', '<=', $fecha_2)->count();
+            $autoU = facturacion::where('fc_estDocFis', 'VERIFICADO')->where('ca_idUsu', $value->id)->where('fc_tipo', 'v')->whereDate('created_at', '>=', $fecha_1)->whereDate('created_at', '<=', $fecha_2)->count();
             $usu[$key]['motoU'] = $motoU;
             $usu[$key]['autoU'] = $autoU;
             $usu[$key]['moto'] = $motoU  * env('ENT_COSTO_MOTO');
@@ -139,8 +139,8 @@ class reporteController extends Controller
         }
         $total = array();
 
-        $total['tMoto'] = facturacion::where('fc_codigo', 200)->where('fc_tipo', 'm')->whereDate('created_at', '>=', $fecha_1)->whereDate('created_at', '<=', $fecha_2)->count() * env('ENT_COSTO_MOTO');
-        $total['tAuto'] = facturacion::where('fc_codigo', 200)->where('fc_tipo', 'v')->whereDate('created_at', '>=', $fecha_1)->whereDate('created_at', '<=', $fecha_2)->count() * env('ENT_COSTO_AUTO');
+        $total['tMoto'] = facturacion::where('fc_estDocFis', 'VERIFICADO')->where('fc_tipo', 'm')->whereDate('created_at', '>=', $fecha_1)->whereDate('created_at', '<=', $fecha_2)->count() * env('ENT_COSTO_MOTO');
+        $total['tAuto'] = facturacion::where('fc_estDocFis', 'VERIFICADO')->where('fc_tipo', 'v')->whereDate('created_at', '>=', $fecha_1)->whereDate('created_at', '<=', $fecha_2)->count() * env('ENT_COSTO_AUTO');
         $total['tGen'] = $total['tMoto'] + $total['tAuto'];
         $total['fecha'] = Carbon::parse($request->input('f1'))->format('d-m-Y') . ' a ' . Carbon::parse($request->input('f2'))->format('d-m-Y');
 

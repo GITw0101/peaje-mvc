@@ -238,3 +238,57 @@ genReport = (tipo = 1) => {
         $('#md_pdf1').modal('show');
     }
 }
+// todo =======MOD ANULACION DE FACUTURA==================
+codFacturaAnulacion = 0
+BuscarFac = () => {
+    numFac = document.querySelector('#a_numFac').value;
+    fecFac = document.querySelector('#a_fechaFac').value;
+    fetch('query_searchFac?' + 'num=' + numFac + '&fec=' + fecFac)
+        .then((response) => response.json())
+        .then((data) => showRespFac(data))
+        .catch((error) => console.log(error))
+}
+showRespFac = (dat) => {
+    if (dat.data == 'no-data') {
+        notif(2, 'No se encontro Información')
+        return
+    }
+    codFacturaAnulacion = dat.data.id;
+    var html = `
+        Numero de Factura: <strong>${dat.data.fc_numFac}</strong><br>
+        Fecha: <strong>${dat.data.fc_fechaEmi}</strong><br>
+        Usuario: <strong>${dat.data.name}</strong><br>
+        Detalle: <strong>${(dat.data.fc_tipo == 'm') ? 'Moto' : 'Auto'}</strong><br>
+    `;
+    $('#contFacAnulacion').html(html);
+
+}
+AnularFac = () => {
+    if (codFacturaAnulacion <= 0 || codFacturaAnulacion == '') {
+        notif(1, 'Seleccione Factura a Anular')
+        return
+    }
+    jsShowWindowLoad()
+    fetch('query_anularFacuta?' + 'id=' + codFacturaAnulacion)
+        .then((response) => response.json())
+        .then((data) => AnularFac_res(data))
+        .catch((error) => console.log('Error!.' + error))
+}
+AnularFac_res = (resp) => {
+    console.log(resp.data);
+    if (resp.estAnu == 200 && resp.act == 1) {
+        notif(3, 'Anulacion Exitosa')
+        $("#WindowLoad").remove()
+        return
+    }
+    if (resp.estAnu == 200 && resp.act == 0) {
+        notif(4, "Funcion no Sincronica. Notifique a Sistemas")
+        $("#WindowLoad").remove()
+        return
+    }
+    if (resp.data.codigo != 200) {
+        notif(4, 'Factura ya fue Anulada ' + resp.data.respuesta)
+        $("#WindowLoad").remove()
+    }
+}
+// TODO============================================

@@ -8,7 +8,7 @@
     <div class="container">
         <div class="main-body">
             <div class="row">
-                <div class="col-lg-4">
+                <div class="col-lg-3">
                     <div class="card">
                         <div class="card-body">
                             <div class="d-flex flex-column align-items-center text-center">
@@ -19,12 +19,16 @@
                                     <p class="text-secondary mb-1">
                                         Personal de Peaje <br>
                                         @if ($datos['estadoTuno'] == 0)
-                                            <strong style="color:rgb(228, 7, 7)
-                                            "> Turno no iniciado</strong>
+                                            <strong
+                                                style="color:rgb(228, 7, 7)
+                                            ">
+                                                Turno no iniciado</strong>
                                         @else
-                                            <strong style="color:rgb(13, 153, 3)
-                                            "> Turno iniciado: {{ $datos['dataTuno']['created_at'] }} <br>
-                                            Carril: {{ $datos['dataTuno']['t_carril'] }}</strong>
+                                            <strong
+                                                style="color:rgb(13, 153, 3)
+                                            ">
+                                                Turno iniciado: {{ $datos['dataTuno']['created_at'] }} <br>
+                                                Carril: {{ $datos['dataTuno']['t_carril'] }}</strong>
                                         @endif
                                     </p>
                                 </div>
@@ -51,38 +55,36 @@
                         <div class="col-sm-12">
                             <div class="card">
                                 <div class="card-body">
-                                    <h5 class="d-flex align-items-center mb-3">Resumen Turno Actual</h5>
-                                    <p>Facturas Vehiculos: Cantidad: {{ $datos['Tv'] }}, Monto Bs.- {{ $datos['Bv'] }}
+                                    <h5 class="d-flex align-items-center mb-3">Total Emiciones</h5>
+                                    <p> Vehiculos: {{ $datos['Tv'] }}, Monto Bs.- {{ $datos['Bv'] }}
                                     </p>
                                     <div class="progress mb-3" style="height: 5px">
-                                        <div class="progress-bar bg-primary" role="progressbar" style="width: 80%"
-                                            aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+                                        <div class="progress-bar bg-primary" role="progressbar"
+                                            style="width: {{ $datos['EST']['v_est'] }}%" aria-valuenow="80" aria-valuemin="0"
+                                            aria-valuemax="100"></div>
                                     </div>
-                                    <p>Facturas Moto Cantidad: {{ $datos['Tm'] }}, Monto Bs.- {{ $datos['Bm'] }}</p>
+                                    <p>Moto: {{ $datos['Tm'] }}, Monto Bs.- {{ $datos['Bm'] }}</p>
                                     <div class="progress mb-3" style="height: 5px">
-                                        <div class="progress-bar bg-danger" role="progressbar" style="width: 72%"
-                                            aria-valuenow="72" aria-valuemin="0" aria-valuemax="100"></div>
-                                    </div>
-                                    <p>Vehiculos con Suscripción Cantidad: 10</p>
-                                    <div class="progress mb-3" style="height: 5px">
-                                        <div class="progress-bar bg-success" role="progressbar" style="width: 89%"
-                                            aria-valuenow="89" aria-valuemin="0" aria-valuemax="100"></div>
+                                        <div class="progress-bar bg-danger" role="progressbar"
+                                            style="width: {{ $datos['EST']['m_est'] }}%" aria-valuenow="72" aria-valuemin="0"
+                                            aria-valuemax="100"></div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-8">
+                <div class="col-lg-9">
                     <div class="row">
                         <div class="col-xl-12 mx-auto">
-                            <h6 class="mb-0 text-uppercase">RESUMEN DE CIERRE DE TURNOS</h6>
-                            <hr />
                             <div class="card">
                                 <div class="card-body table-responsive-lg">
+                                    <h6 class="mb-0 text-uppercase">Detalle Apertura y Cierre de turno.</h6>
+
                                     <table class="table mb-0 " id="example4" width="100%">
                                         <thead class="table-dark">
                                             <tr>
+                                                <th scope="col">Cod</th>
                                                 <th scope="col">CARRIL</th>
                                                 <th scope="col">F.Inicio</th>
                                                 <th scope="col">PRIMERA FACTURA</th>
@@ -119,7 +121,7 @@
         lengthChange: true,
         dom: 'lBfrtip',
         order: [
-            [1, 'asc']
+            [0, 'desc']
         ],
         buttons: [{
                 extend: 'excelHtml5',
@@ -151,6 +153,11 @@
         ],
         language: idioma_espanol,
         columns: [{
+                "render": function(data, type, full, meta) {
+                    return codTurno = 'T-' + full.id
+                },
+            },
+            {
                 data: 't_carril',
             },
             {

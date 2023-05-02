@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
+use Symfony\Component\Console\Input\Input;
 
 class turno extends Model
 {
@@ -45,5 +46,15 @@ class turno extends Model
             array_push($array_turno, $turno_i);
         }
         return ['turnos' => $data, 'moto' => $array_moto, 'auto' => $array_auto, 'turno_i' => $array_turno];
+    }
+    public function query_searchFac(Request $request)
+    {
+        $factura = facturacion::where('fc_numFac', $request->Input('num'))
+            ->whereDate('facturacions.created_at', $request->input('fec'))
+            ->join('users as u', 'u.id', 'facturacions.ca_idUsu')
+            ->select('facturacions.*', 'u.name')
+            ->first()
+            ?? 'no-data';
+        return response(['data' => $factura], 200);
     }
 }
