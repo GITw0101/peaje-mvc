@@ -84,8 +84,6 @@
                         </tr>
                     @endif
                 @endforeach
-
-
             </tbody>
             <tfoot style="background-color: rgb(213, 208, 208)">
                 <tr>
