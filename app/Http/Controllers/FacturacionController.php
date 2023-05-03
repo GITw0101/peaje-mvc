@@ -122,9 +122,19 @@ class FacturacionController extends Controller
             $idUltimaFactura = turno::where('t_idUsuario', Auth::user()->id)->latest('id')->where('t_idFinal', '!=', null)->where('t_idFinal', '!=', '')->value('t_idFinal') ?? 0;
 
             if ($tipo == "A")
-                $cantidadFacturas = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_tipo', 'v')->where('fc_estDocFis', 'VERIFICADO')->orWhere('fc_estDocFis', 'FACTURA_GENERADO')->where('id', '>', $idUltimaFactura)->count('id');
+                $cantidadFacturas = facturacion::where('ca_idUsu', Auth::user()->id)
+                    ->where('fc_tipo', 'v')
+                    ->where('id', '>', $idUltimaFactura)
+                    ->where(function ($query) {
+                        $query->where('fc_estDocFis', 'VERIFICADO')
+                            ->orWhere('fc_estDocFis', 'FACTURA_GENERADO');
+                    })
+                    ->count('id');
             else {
-                $cantidadFacturas = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_tipo', 'm')->where('fc_estDocFis', 'VERIFICADO')->orWhere('fc_estDocFis', 'FACTURA_GENERADO')->where('id', '>', $idUltimaFactura)->count('id');
+                $cantidadFacturas = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_tipo', 'm')->where(function ($query) {
+                    $query->where('fc_estDocFis', 'VERIFICADO')
+                        ->orWhere('fc_estDocFis', 'FACTURA_GENERADO');
+                })->where('id', '>', $idUltimaFactura)->count('id');
             }
             // todo ---- rescatar PDF 
             $urlClick_obtenerPdf = env('ENT_URL') . "clic-core/facturas/";

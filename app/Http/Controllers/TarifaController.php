@@ -36,28 +36,44 @@ class TarifaController extends Controller
         //$idUltimaFactura = turno::where('t_idUsuario', Auth::user()->id)->latest('id')->value('t_idFinal') ?? 0;
 
         $vehiCant = facturacion::where('ca_idUsu', Auth::user()->id)
-            ->where('fc_tipo', 'v')->where('fc_estDocFis', 'VERIFICADO')->orWhere('fc_estDocFis', 'FACTURA_GENERADO')
+            ->where('fc_tipo', 'v')
             ->where('id', '>', $idUltimaFactura)
+            ->where(function ($query) {
+                $query->where('fc_estDocFis', 'VERIFICADO')
+                    ->orWhere('fc_estDocFis', 'FACTURA_GENERADO');
+            })
             ->count('id');
         $vehiFacNum = facturacion::where('ca_idUsu', Auth::user()->id)
             ->latest('created_at')
-            ->where('fc_tipo', 'v')->where('fc_estDocFis', 'VERIFICADO')->orWhere('fc_estDocFis', 'FACTURA_GENERADO')
             ->where('id', '>', $idUltimaFactura)
+            ->where('fc_tipo', 'v')->where(function ($query) {
+                $query->where('fc_estDocFis', 'VERIFICADO')
+                    ->orWhere('fc_estDocFis', 'FACTURA_GENERADO');
+            })
             ->first()['fc_numFac'] ?? "---";
         $motoCant = facturacion::where('ca_idUsu', Auth::user()->id)
-            ->where('fc_tipo', 'm')->where('fc_estDocFis', 'VERIFICADO')->orWhere('fc_estDocFis', 'FACTURA_GENERADO')
             ->where('id', '>', $idUltimaFactura)
+            ->where('fc_tipo', 'm')->where(function ($query) {
+                $query->where('fc_estDocFis', 'VERIFICADO')
+                    ->orWhere('fc_estDocFis', 'FACTURA_GENERADO');
+            })
             ->count('id');
         $motoFacNum = facturacion::where('ca_idUsu', Auth::user()->id)
             ->latest('created_at')
-            ->where('fc_tipo', 'm')->where('fc_estDocFis', 'VERIFICADO')->orWhere('fc_estDocFis', 'FACTURA_GENERADO')
             ->where('id', '>', $idUltimaFactura)
+            ->where('fc_tipo', 'm')->where(function ($query) {
+                $query->where('fc_estDocFis', 'VERIFICADO')
+                    ->orWhere('fc_estDocFis', 'FACTURA_GENERADO');
+            })
             ->first()['fc_numFac'] ?? "---";
         $ultimasFacturas = facturacion::latest('created_at')
             ->where('ca_idUsu', Auth::user()->id)
             ->select('fc_idDoc', 'fc_numFac', 'fc_tipo')
-            ->where('fc_estDocFis', 'VERIFICADO')->orWhere('fc_estDocFis', 'FACTURA_GENERADO')
             ->where('id', '>', $idUltimaFactura)
+            ->where(function ($query) {
+                $query->where('fc_estDocFis', 'VERIFICADO')
+                    ->orWhere('fc_estDocFis', 'FACTURA_GENERADO');
+            })
             ->limit(2)
             ->get();
         $datos = [
