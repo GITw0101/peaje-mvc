@@ -29,8 +29,8 @@ class TurnoController extends Controller
         $dataTurno = ($estadoTurno > 0) ? turno::where('t_idUsuario', Auth::user()->id)->latest('id')->first() : '';
 
         $idUltimaFactura = turno::where('t_idUsuario', Auth::user()->id)->latest('id')->where('t_idFinal', '!=', null)->where('t_idFinal', '!=', '')->value('t_idFinal') ?? 0;
-        $facVehiculo = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_tipo', 'v')->where('fc_estDocFis', 'VERIFICADO')->where('id', '>', $idUltimaFactura)->count('id') ?? 0;
-        $facMoto = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_tipo', 'm')->where('fc_estDocFis', 'VERIFICADO')->where('id', '>', $idUltimaFactura)->count('id') ?? 0;
+        $facVehiculo = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_tipo', 'v')->where('fc_estDocFis', 'VERIFICADO')->orWhere('fc_estDocFis', 'FACTURA_GENERADO')->where('id', '>', $idUltimaFactura)->count('id') ?? 0;
+        $facMoto = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_tipo', 'm')->where('fc_estDocFis', 'VERIFICADO')->orWhere('fc_estDocFis', 'FACTURA_GENERADO')->where('id', '>', $idUltimaFactura)->count('id') ?? 0;
 
 
         $estVehi = ($facMoto + $facVehiculo  > 0) ? ($facVehiculo / ($facVehiculo + $facMoto)) * 100 : 0;
@@ -91,10 +91,10 @@ class TurnoController extends Controller
         $idUltimaFactura = turno::where('t_idUsuario', Auth::user()->id)->latest('id')->where('t_idFinal', '!=', null)->where('t_idFinal', '!=', '')->value('t_idFinal') ?? 0;
 
 
-        $emitidaPrimera = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_estDocFis', 'VERIFICADO')->where('id', '>', $idUltimaFactura)->min('id');
-        $emitidaUltima = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_estDocFis', 'VERIFICADO')->where('id', '>', $idUltimaFactura)->max('id');
-        $facVehiculo = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_tipo', 'v')->where('fc_estDocFis', 'VERIFICADO')->where('id', '>', $idUltimaFactura)->count('id');
-        $facMoto = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_tipo', 'm')->where('fc_estDocFis', 'VERIFICADO')->where('id', '>', $idUltimaFactura)->count('id');
+        $emitidaPrimera = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_estDocFis', 'VERIFICADO')->orWhere('fc_estDocFis', 'FACTURA_GENERADO')->where('id', '>', $idUltimaFactura)->min('id');
+        $emitidaUltima = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_estDocFis', 'VERIFICADO')->orWhere('fc_estDocFis', 'FACTURA_GENERADO')->where('id', '>', $idUltimaFactura)->max('id');
+        $facVehiculo = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_tipo', 'v')->where('fc_estDocFis', 'VERIFICADO')->orWhere('fc_estDocFis', 'FACTURA_GENERADO')->where('id', '>', $idUltimaFactura)->count('id');
+        $facMoto = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_tipo', 'm')->where('fc_estDocFis', 'VERIFICADO')->orWhere('fc_estDocFis', 'FACTURA_GENERADO')->where('id', '>', $idUltimaFactura)->count('id');
         $RP = bitacReinPrin::whereBetween('id_factura', [$emitidaPrimera, $emitidaUltima])->pluck('id_factura');
         $datos = [
             'facReim' => $RP,

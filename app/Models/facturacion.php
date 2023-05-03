@@ -52,8 +52,8 @@ class facturacion extends Model
         if ($response['codigo'] == 200) {
             $upfac = facturacion::where('id', $id)->update(['fc_estDocFis' => 'ANULADO']);
             if ($turnoOrigin->t_estado == false) {
-                $facMoto = facturacion::whereBetween('id', [$turnoOrigin->t_idFacturaIncio, $turnoOrigin->t_idFinal])->where('fc_estDocFis', 'VERIFICADO')->where('fc_tipo', 'm')->count();
-                $facVehiculo = facturacion::whereBetween('id', [$turnoOrigin->t_idFacturaIncio, $turnoOrigin->t_idFinal])->where('fc_estDocFis', 'VERIFICADO')->where('fc_tipo', 'v')->count();
+                $facMoto = facturacion::whereBetween('id', [$turnoOrigin->t_idFacturaIncio, $turnoOrigin->t_idFinal])->where('fc_estDocFis', 'VERIFICADO')->orWhere('fc_estDocFis', 'FACTURA_GENERADO')->where('fc_tipo', 'm')->count();
+                $facVehiculo = facturacion::whereBetween('id', [$turnoOrigin->t_idFacturaIncio, $turnoOrigin->t_idFinal])->where('fc_estDocFis', 'VERIFICADO')->orWhere('fc_estDocFis', 'FACTURA_GENERADO')->where('fc_tipo', 'v')->count();
                 $RP = bitacReinPrin::whereBetween('id_factura', [$turnoOrigin->t_idFacturaIncio, $turnoOrigin->t_idFinal])->pluck('id_factura');
                 $totaBs = ($facMoto * env('ENT_COSTO_MOTO')) + ($facVehiculo * env('ENT_COSTO_AUTO'));
                 $metaDat = [

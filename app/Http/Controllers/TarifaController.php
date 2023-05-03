@@ -36,27 +36,27 @@ class TarifaController extends Controller
         //$idUltimaFactura = turno::where('t_idUsuario', Auth::user()->id)->latest('id')->value('t_idFinal') ?? 0;
 
         $vehiCant = facturacion::where('ca_idUsu', Auth::user()->id)
-            ->where('fc_tipo', 'v')->where('fc_estDocFis', 'VERIFICADO')
+            ->where('fc_tipo', 'v')->where('fc_estDocFis', 'VERIFICADO')->orWhere('fc_estDocFis', 'FACTURA_GENERADO')
             ->where('id', '>', $idUltimaFactura)
             ->count('id');
         $vehiFacNum = facturacion::where('ca_idUsu', Auth::user()->id)
             ->latest('created_at')
-            ->where('fc_tipo', 'v')->where('fc_estDocFis', 'VERIFICADO')
+            ->where('fc_tipo', 'v')->where('fc_estDocFis', 'VERIFICADO')->orWhere('fc_estDocFis', 'FACTURA_GENERADO')
             ->where('id', '>', $idUltimaFactura)
             ->first()['fc_numFac'] ?? "---";
         $motoCant = facturacion::where('ca_idUsu', Auth::user()->id)
-            ->where('fc_tipo', 'm')->where('fc_estDocFis', 'VERIFICADO')
+            ->where('fc_tipo', 'm')->where('fc_estDocFis', 'VERIFICADO')->orWhere('fc_estDocFis', 'FACTURA_GENERADO')
             ->where('id', '>', $idUltimaFactura)
             ->count('id');
         $motoFacNum = facturacion::where('ca_idUsu', Auth::user()->id)
             ->latest('created_at')
-            ->where('fc_tipo', 'm')->where('fc_estDocFis', 'VERIFICADO')
+            ->where('fc_tipo', 'm')->where('fc_estDocFis', 'VERIFICADO')->orWhere('fc_estDocFis', 'FACTURA_GENERADO')
             ->where('id', '>', $idUltimaFactura)
             ->first()['fc_numFac'] ?? "---";
         $ultimasFacturas = facturacion::latest('created_at')
             ->where('ca_idUsu', Auth::user()->id)
             ->select('fc_idDoc', 'fc_numFac', 'fc_tipo')
-            ->where('fc_estDocFis', 'VERIFICADO')
+            ->where('fc_estDocFis', 'VERIFICADO')->orWhere('fc_estDocFis', 'FACTURA_GENERADO')
             ->where('id', '>', $idUltimaFactura)
             ->limit(2)
             ->get();
