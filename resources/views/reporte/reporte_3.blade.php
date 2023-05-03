@@ -76,9 +76,11 @@
         <strong>Observación: </strong> <br>
         # de Factura Reimpresas: {{ $RI }}<br>
         Listado : <br>
-        @foreach ($LRI as $l)
-          -  {{ $l->id_factura}} {{$l->hora}} <br>
-        @endforeach
+        @if ($LRI != "noData")
+            @foreach ($LRI as $l)
+                - {{ $l->id_factura }} {{ $l->hora }} <br>
+            @endforeach
+        @endif
         <hr>
     </p>
 </body>
