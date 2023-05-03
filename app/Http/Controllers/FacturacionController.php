@@ -111,7 +111,7 @@ class FacturacionController extends Controller
             $fac->fc_codIntegracion = $facEmitida->codigoIntegracion;
             $fac->fc_urlSin = $facEmitida->urlSin;
             $fac->fc_idCliente = null;
-            $fac->fc_idTurnos = null;
+            $fac->fc_idTurnos = turno::where('t_estado', true)->where('ca_idUsu', Auth::user()->id)->max('id');
             $fac->fc_data = serialize($response->body());
             $fac->ca_est = 1;
             $fac->ca_idUsu = Auth::user()->id;

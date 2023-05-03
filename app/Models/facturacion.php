@@ -18,8 +18,7 @@ class facturacion extends Model
         $inicio = $turno->t_idFacturaIncio ?? 0;
         $fin = $turno->t_idFinal ?? 0;
 
-        $listFact = facturacion::where('fc_estDocFis', 'VERIFICADO')
-            ->whereBetween('id', [intval($inicio), intval($fin)])
+        $listFact = facturacion::whereBetween('id', [intval($inicio), intval($fin)])
             ->get();
         return datatables()->of($listFact)->toJson();
     }
@@ -27,9 +26,9 @@ class facturacion extends Model
     {
         $id = $request->input('id');
         $fac = facturacion::where('id', $id)->first();
+        $turnoOrigin = turno::where('id', $fac->fc_idTurnos)->first();
         $urlClick = env('ENT_URL') . "clic-core/facturas/anular";
         $sucursal = env('ENT_SUCURSAL');
-
         $datosGenerales = [
             "nitEmisor" => "419945029",
             "sucursalEmisor" =>  $sucursal,
@@ -52,6 +51,18 @@ class facturacion extends Model
         $upfac = 0;
         if ($response['codigo'] == 200) {
             $upfac = facturacion::where('id', $id)->update(['fc_estDocFis' => 'ANULADO']);
+            if ($turnoOrigin->t_estado == false) {
+                $facMoto = facturacion::whereBetween('id', [$turnoOrigin->t_idFacturaIncio, $turnoOrigin->t_idFinal])->where('fc_estDocFis', 'VERIFICADO')->where('fc_tipo', 'm')->count();
+                $facVehiculo = facturacion::whereBetween('id', [$turnoOrigin->t_idFacturaIncio, $turnoOrigin->t_idFinal])->where('fc_estDocFis', 'VERIFICADO')->where('fc_tipo', 'v')->count();
+                $RP = bitacReinPrin::whereBetween('id_factura', [$turnoOrigin->t_idFacturaIncio, $turnoOrigin->t_idFinal])->pluck('id_factura');
+                $totaBs = ($facMoto * env('ENT_COSTO_MOTO')) + ($facVehiculo * env('ENT_COSTO_AUTO'));
+                $metaDat = [
+                    'facReim' => $RP,
+                    'vehiculo' => $facVehiculo,
+                    'moto' => $facMoto,
+                ];
+                $upTurno = turno::where('id', $fac->fc_idTurnos)->update(['t_data' => json_encode($metaDat), 't_Total' => $totaBs]);
+            }
         }
         $estData = [
             'act' => $upfac,

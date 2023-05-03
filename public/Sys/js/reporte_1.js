@@ -275,6 +275,7 @@ AnularFac = () => {
         .catch((error) => console.log('Error!.' + error))
 }
 AnularFac_res = (resp) => {
+    console.log(resp);
     console.log(resp.data);
     if (resp.estAnu == 200 && resp.act == 1) {
         notif(3, 'Anulacion Exitosa')

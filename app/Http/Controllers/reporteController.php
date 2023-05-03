@@ -27,7 +27,6 @@ class reporteController extends Controller
         $auto = 0;
         // $turno=
 
-
         $moto = facturacion::where('fc_estDocFis', 'VERIFICADO')->where('fc_tipo', 'm')->whereMonth('created_at', Carbon::now()->format('m'))->count() * env('ENT_COSTO_MOTO');
         $auto = facturacion::where('fc_estDocFis', 'VERIFICADO')->where('fc_tipo', 'v')->whereMonth('created_at', Carbon::now()->format('m'))->count() * env('ENT_COSTO_AUTO');
         $total = $moto + $auto;
@@ -113,17 +112,6 @@ class reporteController extends Controller
             // Generar el archivo PDF y enviarlo como descarga
             return $pdf->stream('archivo.pdf', ['Attachment' => false]);
         }
-
-
-
-
-
-
-
-
-
-
-
 
         $fecha_1 = Carbon::parse($request->input('f1'))->format('Y-m-d');
         $fecha_2 = Carbon::parse($request->input('f2'))->format('Y-m-d');
