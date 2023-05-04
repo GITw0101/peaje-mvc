@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -28,3 +29,10 @@ Route::get('text', [UserController::class, 'index'])->middleware('auth:api');
 //     Route::get('logout', 'logout');
 //     Route::get('text', 'index');
 // })->middleware('auth');
+
+
+Route::get('factura/conciliacion', function () {
+    $facPeaje = DB::connection('pgsql')->table('facturacions')->where('fc_codigo', 200)->count();
+    $facClic = DB::connection('sqlsrv_clic')->table('sfe_documento_fiscal')->where('tipo_factura', 'FACTURA_PREVALORADA')->count();
+    return $facClic - $facPeaje;
+});

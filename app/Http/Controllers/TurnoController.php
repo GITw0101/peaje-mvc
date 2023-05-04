@@ -153,7 +153,7 @@ class TurnoController extends Controller
         $make->ca_idUsu = Auth::user()->id;
         $make->ca_tipo = 'create';
         $make->t_data = json_encode($datos);
-        $make->t_carril = $request->input('carril');
+        // $make->t_carril = $request->input('carril');
         $make->t_estado = false;
         $res = $make->save();
         if ($res) {

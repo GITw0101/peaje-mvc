@@ -35,14 +35,17 @@
                             </div>
                             <hr class="my-4" />
                             <div class="input-group mb-3">
-                                <select class="form-select" id="turno_carril" aria-label="">
-                                    <option disabled style="background-color: rgba(255, 0, 0, 0.615)" selected
-                                        value="0">
-                                        Peaje</option>
-                                    @foreach (json_decode(env('ENT_PEAJE')) as $p)
-                                        <option value="{{ $p }}">{{ $p }}</option>
-                                    @endforeach
-                                </select>
+                                @if ($datos['estadoTuno'] == 0)
+                                    <select class="form-select" id="turno_carril" aria-label="">
+                                        <option disabled style="background-color: rgba(255, 0, 0, 0.615)" selected
+                                            value="0">
+                                            Peaje</option>
+                                        @foreach (json_decode(env('ENT_PEAJE')) as $p)
+                                            <option value="{{ $p }}">{{ $p }}</option>
+                                        @endforeach
+
+                                    </select>
+                                @endif
                             </div>
                         </div>
                         @if ($datos['estadoTuno'] == 0)
@@ -60,14 +63,14 @@
                                     </p>
                                     <div class="progress mb-3" style="height: 5px">
                                         <div class="progress-bar bg-primary" role="progressbar"
-                                            style="width: {{ $datos['EST']['v_est'] }}%" aria-valuenow="80" aria-valuemin="0"
-                                            aria-valuemax="100"></div>
+                                            style="width: {{ $datos['EST']['v_est'] }}%" aria-valuenow="80"
+                                            aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                     <p>Moto: {{ $datos['Tm'] }}, Monto Bs.- {{ $datos['Bm'] }}</p>
                                     <div class="progress mb-3" style="height: 5px">
                                         <div class="progress-bar bg-danger" role="progressbar"
-                                            style="width: {{ $datos['EST']['m_est'] }}%" aria-valuenow="72" aria-valuemin="0"
-                                            aria-valuemax="100"></div>
+                                            style="width: {{ $datos['EST']['m_est'] }}%" aria-valuenow="72"
+                                            aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
                             </div>
@@ -214,12 +217,12 @@
     showData2("#example4", table);
 
     function cierreTurno() {
-        carril = document.querySelector('#turno_carril')
-        if (carril.value == 0) {
-            notif(4, "Seleccione Carril !")
-            return
-        }
-        fetch('turno/cierreTurno/?carril=' + carril.value)
+        // carril = document.querySelector('#turno_carril')
+        // if (carril.value == 0) {
+        //     notif(4, "Seleccione Carril !")
+        //     return
+        // }
+        fetch('turno/cierreTurno/')
             .then((response) => response.json())
             .then((data) => {
                 console.log(data);
