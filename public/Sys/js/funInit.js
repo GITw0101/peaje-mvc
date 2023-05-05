@@ -169,3 +169,33 @@ idioma_espanol = {
 
 
 let history = []
+
+
+// todo ---- callVisorPdf
+callVisorPdf = (pdfCod64) => {
+    try {
+        const byteCharacters = atob(pdfCod64);
+        const byteNumbers = new Array(byteCharacters.length);
+        for (let i = 0; i < byteCharacters.length; i++) {
+            byteNumbers[i] = byteCharacters.charCodeAt(i);
+        }
+        const byteArray = new Uint8Array(byteNumbers);
+        const facturaBlob = new Blob([byteArray], { type: 'application/pdf' });
+        const printDocument = (doc) => {
+            const blobURL = URL.createObjectURL(doc);
+            const iframe = document.createElement('iframe');
+            iframe.style.display = 'none';
+            iframe.src = `${blobURL}`;
+            // Agrega el iframe a la página actual
+            document.body.appendChild(iframe);
+            iframe.addEventListener('load', () => {
+                // Espera a que el iframe se cargue completamente antes de llamar a window.print()
+                iframe.contentWindow?.focus();
+                iframe.contentWindow?.print();
+            });
+        };
+        printDocument(facturaBlob);
+    } catch (error) {
+        notif(4, 'Error, de impreción. #Factura agregada a la bitacora para rehimpreción')
+    }
+}

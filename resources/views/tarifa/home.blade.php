@@ -131,12 +131,10 @@
                 display: inline-block;
                 animation: girar 2s infinite linear;
             }
-
             @keyframes girar {
                 from {
                     transform: rotate(0deg);
                 }
-
                 to {
                     transform: rotate(360deg);
                 }

@@ -74,16 +74,16 @@ viewDataVei = (data) => {
     $('#rest_3').text(data.datos.contadores['rest_3']);
 }
 suma = 0
-btn_emFac = (tipo) => {
+btn_emFac_1 = (tipo) => {
     // todo----- bloqueo de botones 
     blockOnOff(0, tipo)
 
     // todod------- evento solicitud y mostrar factura
     fetch('factura/emitir/' + tipo)
         .then(response => {
-            if (!response.ok) {
-                throw Error(response.statusText);
-            }
+            // if (!response.ok) {
+            //     throw Error(response.statusText);
+            // }
             return response.json();
         })
         .then(data => {
@@ -137,6 +137,41 @@ btn_emFac = (tipo) => {
         });
 }
 
+async function btn_emFac(tipo) {
+    blockOnOff(0, tipo)
+
+    try {
+        const respuesta = await fetch('factura/emitir/' + tipo);
+        const data = await respuesta.json();
+        console.log(data);
+        if (data.status == 200) {
+            entFac_1(data, tipo);
+            blockOnOff(1, tipo)
+            notif(3, "Facturación Exitosa!")
+            histFact(data.idFactura, data.nrofactura, tipo)
+            if (data.status == 200 && data.respansePDF == null || data.respansePDF == '') {
+                notif(4, 'Error, de impreción. #Factura agregada a la bitacora para rehimpreción')
+                blockOnOff(1, tipo);
+                histFact(data.idFactura, data.nrofactura, tipo)
+            }
+            try {
+                callVisorPdf(data.respansePDF)
+            } catch (error) {
+                notif(4, 'Error, de impreción. Dirijase a Imprecion de emergencia.')
+            }
+        }
+        if (data.status != 200) {
+            notif(5, "Error!. No se pudo emitir Factura Prevalodara")
+            blockOnOff(1, tipo)
+        }
+    } catch (error) {
+        notif(5, 'Tiempo de espera exedido, Recargue y Verifique!.')
+        blockOnOff(1, tipo)
+        console.log('Tiempo de espera exedido, Recargue y Verifique!.');
+    }
+}
+
+
 function entFac_1(data, tipo) {
     // $('#ico_car').attr('class', 'bx bx-car');
     // $('#ico_mot').attr('class', 'bx bx-cycling');
@@ -160,7 +195,7 @@ histFact = (idFfac, nroFac, tipo) => {
     console.log(idFfac, nroFac, tipo);
     datos = { idFfac: idFfac, nroFac: nroFac, tipo: tipo }
     history.push(datos)
-    if (history.length == 6) {
+    if (history.length == 3) {
         history.shift()
     }
     let hisInvertido = [];
