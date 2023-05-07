@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->timestamps();
 
+            $table->integer('id_f')->nullable();
             $table->integer('fc_codigo')->nullable();
             $table->string('fc_respuesta')->nullable();
             $table->string('fc_mensaje')->nullable();

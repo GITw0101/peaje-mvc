@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->timestamps();
 
+            $table->string('id_f')->nullable();
             $table->string('t_idUsuario')->nullable();
             $table->integer('t_idFacturaIncio')->nullable();
             $table->integer('t_idFinal')->nullable();
