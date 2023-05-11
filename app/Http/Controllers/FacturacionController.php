@@ -137,7 +137,7 @@ class FacturacionController extends Controller
                 })->where('id', '>', $idUltimaFactura)->count('id');
             }
             // todo ---- rescatar PDF 
-            sleep(10);
+            sleep(2);
             $urlClick_obtenerPdf = env('ENT_URL') . "clic-core/facturas/";
             $responsePDF = Http::withToken(
                 env('ENT_TOKEN')

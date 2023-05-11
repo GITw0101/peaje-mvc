@@ -195,7 +195,8 @@ callVisorPdf = (pdfCod64) => {
             });
         };
         printDocument(facturaBlob);
+        return 'success'
     } catch (error) {
-        notif(4, 'Error, de impreción. #Factura agregada a la bitacora para rehimpreción')
+        return 'fail'
     }
 }

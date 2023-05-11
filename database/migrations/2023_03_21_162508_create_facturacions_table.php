@@ -13,12 +13,10 @@ return new class extends Migration
     {
         Schema::create('facturacions', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
-
-            $table->integer('id_f')->nullable();
+            $table->integer('fc_id')->nullable();
             $table->integer('fc_codigo')->nullable();
             $table->string('fc_respuesta')->nullable();
-            $table->string('fc_mensaje')->nullable();
+            $table->longText('fc_mensaje')->nullable();
             $table->string('fc_urlDoc')->nullable();
             $table->integer('fc_idDoc')->nullable();
             $table->longText('fc_leyenda')->nullable();
@@ -41,6 +39,8 @@ return new class extends Migration
             $table->boolean('ca_est')->nullable();
             $table->integer('ca_idUsu')->nullable();
             $table->string('ca_tipo')->nullable();
+
+            $table->timestamps();
         });
     }
 

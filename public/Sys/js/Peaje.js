@@ -73,73 +73,8 @@ viewDataVei = (data) => {
     $('#rest_2').text(data.datos.contadores['rest_2']);
     $('#rest_3').text(data.datos.contadores['rest_3']);
 }
-suma = 0
-btn_emFac_1 = (tipo) => {
-    // todo----- bloqueo de botones 
-    blockOnOff(0, tipo)
-
-    // todod------- evento solicitud y mostrar factura
-    fetch('factura/emitir/' + tipo)
-        .then(response => {
-            // if (!response.ok) {
-            //     throw Error(response.statusText);
-            // }
-            return response.json();
-        })
-        .then(data => {
-            console.log(data);
-            if (data.status == 200) {
-                entFac_1(data, tipo);
-                blockOnOff(1, tipo)
-                notif(3, "Facturación Exitosa!")
-                // ShowFacCod64(data.respansePDF)
-                if (data.status == 200 && data.respansePDF == null || data.respansePDF == '') {
-                    notif(4, 'Error, de impreción. #Factura agregada a la bitacora para rehimpreción')
-                    blockOnOff(1, tipo);
-                    histFact(data.idFactura, data.nrofactura, tipo)
-                }
-                try {
-                    const byteCharacters = atob(data.respansePDF);
-                    const byteNumbers = new Array(byteCharacters.length);
-                    for (let i = 0; i < byteCharacters.length; i++) {
-                        byteNumbers[i] = byteCharacters.charCodeAt(i);
-                    }
-                    const byteArray = new Uint8Array(byteNumbers);
-                    const facturaBlob = new Blob([byteArray], { type: 'application/pdf' });
-                    const printDocument = (doc) => {
-                        const blobURL = URL.createObjectURL(doc);
-                        const iframe = document.createElement('iframe');
-                        iframe.style.display = 'none';
-                        iframe.src = `${blobURL}`;
-                        // Agrega el iframe a la página actual
-                        document.body.appendChild(iframe);
-                        iframe.addEventListener('load', () => {
-                            // Espera a que el iframe se cargue completamente antes de llamar a window.print()
-                            iframe.contentWindow?.focus();
-                            iframe.contentWindow?.print();
-                        });
-                    };
-                    printDocument(facturaBlob);
-                } catch (error) {
-                    histFact(data.idFactura, data.nrofactura, tipo)
-                    notif(4, 'Error, de impreción. #Factura agregada a la bitacora para rehimpreción')
-                }
-            }
-            if (data.status != 200) {
-                notif(5, "Error!. No se pudo emitir Factura Prevalodara")
-                blockOnOff(1, tipo)
-            }
-        })
-        .catch(error => {
-            console.log(error);
-            blockOnOff(1, tipo)
-            notif(5, "Error Interno en el servidor")
-        });
-}
-
 async function btn_emFac(tipo) {
     blockOnOff(0, tipo)
-
     try {
         const respuesta = await fetch('factura/emitir/' + tipo);
         const data = await respuesta.json();
@@ -152,11 +87,10 @@ async function btn_emFac(tipo) {
             if (data.status == 200 && data.respansePDF == null || data.respansePDF == '') {
                 notif(4, 'Error, de impreción. #Factura agregada a la bitacora para rehimpreción')
                 blockOnOff(1, tipo);
-                histFact(data.idFactura, data.nrofactura, tipo)
+                // histFact(data.idFactura, data.nrofactura, tipo)
             }
-            try {
-                callVisorPdf(data.respansePDF)
-            } catch (error) {
+            if (callVisorPdf(data.respansePDF) == 'fail') {
+                // histFact(data.idFactura, data.nrofactura, tipo)
                 notif(4, 'Error, de impreción. Dirijase a Imprecion de emergencia.')
             }
         }
@@ -165,12 +99,10 @@ async function btn_emFac(tipo) {
             blockOnOff(1, tipo)
         }
     } catch (error) {
-        notif(5, 'Tiempo de espera exedido, Recargue y Verifique!.')
+        notif(5, 'Tiempo de respuesta exedido RECARGUE Y VERIFIQUE CONTADOR!.')
         blockOnOff(1, tipo)
-        console.log('Tiempo de espera exedido, Recargue y Verifique!.');
     }
 }
-
 
 function entFac_1(data, tipo) {
     // $('#ico_car').attr('class', 'bx bx-car');
@@ -192,7 +124,6 @@ blockOnOff = (est, tipo) => {
 }
 
 histFact = (idFfac, nroFac, tipo) => {
-    console.log(idFfac, nroFac, tipo);
     datos = { idFfac: idFfac, nroFac: nroFac, tipo: tipo }
     history.push(datos)
     if (history.length == 3) {
@@ -213,55 +144,17 @@ histFact = (idFfac, nroFac, tipo) => {
         </div>
         `
     })
-    console.log(html);
     $('#contSecFac').html(html);
 }
 recuperaFac = (idFactura) => {
     fetch('factura/showPdf/' + idFactura)
         .then((response) => response.json())
-        .then((dato) => ShowFacCod64(dato))
+        .then((dato) => {
+            if (callVisorPdf(dato['pdf64']) == 'success') {
+                notif(2, 'Re Visualización, Correcta y registrada');
+            } else {
+                notif(4, 'Error de recuperación');
+            }
+        })
         .catch((error) => notif(5, "Error de conexión."));
 }
-ShowFacCod64 = (data) => {
-    console.log(data);
-    if (data['status'] == 504) {
-        notif(4, 'Error de conexión con el servidor');
-        return
-    } if (data['status'] != 200) {
-        notif(4, 'Error de recuperación');
-        return
-    }
-    try {
-        const byteCharacters = atob(data['pdf64']);
-        const byteNumbers = new Array(byteCharacters.length);
-        for (let i = 0; i < byteCharacters.length; i++) {
-            byteNumbers[i] = byteCharacters.charCodeAt(i);
-        }
-        const byteArray = new Uint8Array(byteNumbers);
-        const facturaBlob = new Blob([byteArray], { type: 'application/pdf' });
-        const printDocument = (doc) => {
-            const blobURL = URL.createObjectURL(doc);
-            const iframe = document.createElement('iframe');
-            iframe.style.display = 'none';
-            iframe.src = `${blobURL}`;
-            // Agrega el iframe a la página actual
-            document.body.appendChild(iframe);
-            // Espera a que el iframe se cargue completamente antes de llamar a window.print()
-            iframe.addEventListener('load', () => {
-                iframe.contentWindow?.focus();
-                iframe.contentWindow?.print();
-            });
-        };
-        printDocument(facturaBlob);
-        $("#WindowLoad").remove();
-        notif(3, "Rehimpreción registrada. ")
-    } catch {
-        notif(4, 'Error en Visualzación ')
-        console.log('CodIdFac: no se pudo imprimir');
-    }
-}
-
-
-
-
-

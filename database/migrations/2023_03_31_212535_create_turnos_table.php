@@ -13,9 +13,7 @@ return new class extends Migration
     {
         Schema::create('turnos', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
-
-            $table->string('id_f')->nullable();
+            $table->integer('t_id')->nullable();
             $table->string('t_idUsuario')->nullable();
             $table->integer('t_idFacturaIncio')->nullable();
             $table->integer('t_idFinal')->nullable();
@@ -27,6 +25,8 @@ return new class extends Migration
             $table->boolean('ca_est')->nullable();
             $table->integer('ca_idUsu')->nullable();
             $table->string('ca_tipo', 10)->nullable();
+
+            $table->timestamps();
         });
     }
 

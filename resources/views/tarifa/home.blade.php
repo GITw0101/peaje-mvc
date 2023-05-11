@@ -131,10 +131,12 @@
                 display: inline-block;
                 animation: girar 2s infinite linear;
             }
+
             @keyframes girar {
                 from {
                     transform: rotate(0deg);
                 }
+
                 to {
                     transform: rotate(360deg);
                 }
@@ -148,8 +150,10 @@
                             <div class="d-flex align-items-center">
                                 <div>
                                     <p class="mb-0 text-white">Vehiculo</p>
-                                    <h4 class="my-1  text-white" id="text_fact_auto">Total:{{ $vehiCant }} |
-                                        NRO.FAC.: {{ $vehiFacNum }}</h4>
+                                    <h4 class="my-1  text-white" id="text_fact_auto" style="font-size: 1em">
+                                        <strong style="font-size: 2em"> Total: {{ $vehiCant }} </strong><br>
+                                        NRO.FAC.: {{ $vehiFacNum }}
+                                    </h4>
                                 </div>
 
                                 <div class="text-white ms-auto font-35"><i class='bx bx-car' id="ico_car"></i>
@@ -157,8 +161,7 @@
                             </div>
                         </div>
                         <button class=" btn btn-block btn-facebook" onclick="btn_emFac('A')" id="btn_fac_auto"
-                            accesskey="Q">Imprimir (
-                            Alt + Q)</button>
+                            accesskey="Q">FACTURAR AUTO</button>
                     </div>
                 </div>
 
@@ -168,26 +171,26 @@
                             <div class="d-flex align-items-center">
                                 <div>
                                     <p class="mb-0 text-white" id="cantMo">Moto</p>
-                                    <h4 class="my-1 text-white" id="text_fact_moto">Total:{{ $motoCant }} |
-                                        NRO.FAC.: {{ $motoFacNum }}</h4>
+                                    <h4 class="my-1 text-white" id="text_fact_moto" style="font-size: 1em">
+                                        <strong style="font-size: 2em"> Total: {{ $motoCant }} </strong><br>
+                                        NRO.FAC.: {{ $motoFacNum }}
+                                    </h4>
                                 </div>
                                 <div class="text-white ms-auto font-35"><i class='bx bx-cycling' id="ico_mot"></i>
                                 </div>
                             </div>
                         </div>
                         <button class=" btn btn-block btn-facebook" onclick="btn_emFac('B')" id="btn_fac_moto"
-                            accesskey="W">Imprimir
-                            ( Alt +
-                            W)</button>
+                            accesskey="W">FACTURAR MOTO</button>
                     </div>
                 </div>
                 <div class="col" id="miDiv">
                     <div class="card-body">
                         <h5 class="card-title">Ultimas Facturas Emitidas</h5>
-                        <p class=" text-bg-danger"> 
+                        <p class=" text-bg-danger">
                             Estas opciones deben ser usadas en caso de no imprimirse <br>
                             Su uso es monitorizado por sistema.
-                            
+
                         </p>
                         <hr />
                         <div class="row row-cols-auto g-3" id="contSecFac">

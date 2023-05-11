@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
-            $table->id();
-            $table->integer('id_f')->unique();
+            $table->id('id');
+            $table->integer('tempId')->nullable();
             $table->string('CodUser')->unique();
             $table->string('name')->nullable();
             $table->string('email')->unique()->nullable();
