@@ -78,29 +78,28 @@ async function btn_emFac(tipo) {
     try {
         const respuesta = await fetch('factura/emitir/' + tipo);
         const data = await respuesta.json();
-        console.log(data);
         if (data.status == 200) {
             entFac_1(data, tipo);
             blockOnOff(1, tipo)
             notif(3, "Facturación Exitosa!")
             histFact(data.idFactura, data.nrofactura, tipo)
-            if (data.status == 200 && data.respansePDF == null || data.respansePDF == '') {
-                notif(4, 'Error, de impreción. #Factura agregada a la bitacora para rehimpreción')
-                blockOnOff(1, tipo);
-                // histFact(data.idFactura, data.nrofactura, tipo)
-            }
             if (callVisorPdf(data.respansePDF) == 'fail') {
-                // histFact(data.idFactura, data.nrofactura, tipo)
                 notif(4, 'Error, de impreción. Dirijase a Imprecion de emergencia.')
             }
         }
         if (data.status != 200) {
-            notif(5, "Error!. No se pudo emitir Factura Prevalodara")
+            console.log(data);
             blockOnOff(1, tipo)
+            notif(5, "Error!. Latencia de conexión!")
         }
     } catch (error) {
-        notif(5, 'Tiempo de respuesta exedido RECARGUE Y VERIFIQUE CONTADOR!.')
         blockOnOff(1, tipo)
+        if (error instanceof TypeError) {
+            notif(5, 'warning')
+            // ...
+        } else {
+            notif(5, 'Error de conexion!.')
+        }
     }
 }
 
@@ -108,9 +107,11 @@ function entFac_1(data, tipo) {
     // $('#ico_car').attr('class', 'bx bx-car');
     // $('#ico_mot').attr('class', 'bx bx-cycling');
     if (tipo == 'A') {
-        $('#text_fact_auto').html(`Total:${data['cantidad']} | NRO.FAC.: ${data['nrofactura']}`);
+        $('#text_fact_auto').html(`<strong style="font-size: 2em"> Total:${data['cantidad']} </strong><br>
+        NRO.FAC.: ${data['nrofactura']}`);
     } else {
-        $('#text_fact_moto').html(`Total:${data['cantidad']} | NRO.FAC: ${data['nrofactura']}`);
+        $('#text_fact_moto').html(`<strong style="font-size: 2em"> Total:${data['cantidad']} </strong><br>
+        NRO.FAC.: ${data['nrofactura']}`);
     }
 }
 blockOnOff = (est, tipo) => {

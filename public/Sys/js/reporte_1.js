@@ -249,16 +249,19 @@ BuscarFac = () => {
         .catch((error) => console.log(error))
 }
 showRespFac = (dat) => {
+    codFacturaAnulacion = dat.data.id;
     if (dat.data == 'no-data') {
         notif(2, 'No se encontro Información')
+        $('#contFacAnulacion').html('FACTURA SEGUN PARAMETRO NO ENCONTRADA');
+
         return
     }
-    codFacturaAnulacion = dat.data.id;
     var html = `
         Numero de Factura: <strong>${dat.data.fc_numFac}</strong><br>
         Fecha: <strong>${dat.data.fc_fechaEmi}</strong><br>
         Usuario: <strong>${dat.data.name}</strong><br>
         Detalle: <strong>${(dat.data.fc_tipo == 'm') ? 'Moto' : 'Auto'}</strong><br>
+        Detalle: <strong>${dat.data.fc_estDocFis}</strong><br>
     `;
     $('#contFacAnulacion').html(html);
 
@@ -272,12 +275,11 @@ AnularFac = () => {
     fetch('query_anularFacuta?' + 'id=' + codFacturaAnulacion)
         .then((response) => response.json())
         .then((data) => AnularFac_res(data))
-        .catch((error) => console.log('Error!.' + error))
+        .catch((error) => console.error('Error!.' + error))
 }
 AnularFac_res = (resp) => {
     console.log(resp);
-    console.log(resp.data);
-    if (resp.estAnu == 200 && resp.act == 1) {
+    if (resp.status == 200) {
         notif(3, 'Anulacion Exitosa')
         $("#WindowLoad").remove()
         return
