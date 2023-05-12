@@ -275,11 +275,16 @@ AnularFac = () => {
     fetch('query_anularFacuta?' + 'id=' + codFacturaAnulacion)
         .then((response) => response.json())
         .then((data) => AnularFac_res(data))
-        .catch((error) => console.error('Error!.' + error))
+        .catch((error) => {
+            console.error('Error de anulación')
+            notif(4, 'Error de anulacion Verfique información.')
+            $("#WindowLoad").remove()
+
+        })
 }
 AnularFac_res = (resp) => {
     console.log(resp);
-    if (resp.status == 200) {
+    if (resp.status == 'OK') {
         notif(3, 'Anulacion Exitosa')
         $("#WindowLoad").remove()
         return

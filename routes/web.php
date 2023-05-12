@@ -1,15 +1,16 @@
 <?php
 
-use App\Http\Controllers\FacturacionController;
-use App\Http\Controllers\LoginController;
-use App\Http\Controllers\reporteController;
-use App\Http\Controllers\SuscripcionController;
-use App\Http\Controllers\TarifaController;
-use App\Http\Controllers\TurnoController;
-use App\Http\Controllers\VehiculoController;
-use App\Models\facturacion;
 use App\Models\turno;
+use App\Models\facturacion;
+use App\Models\bitacReinPrin;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\LoginController;
+use App\Http\Controllers\TurnoController;
+use App\Http\Controllers\TarifaController;
+use App\Http\Controllers\reporteController;
+use App\Http\Controllers\VehiculoController;
+use App\Http\Controllers\FacturacionController;
+use App\Http\Controllers\SuscripcionController;
 
 /*
 |--------------------------------------------------------------------------
@@ -80,3 +81,4 @@ Route::controller(reporteController::class)->group(function () {
     Route::get('query_report_p1', 'query_report_p1');
 });
 // todo =============>  RUTAS GENERALES  CONTROLADOR<===================
+

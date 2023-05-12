@@ -27,6 +27,11 @@ class facturacion extends Model
         $id = $request->input('id');
         $fac = facturacion::where('id', $id)->first();
         $turnoOrigin = turno::where('id', $fac->fc_idTurnos)->latest('created_at')->first() ?? null;
+        if (
+            $turnoOrigin == null
+        ) {
+            return response()->json(['status' => 'NOK', 'message' => 'Factura exede limite'], 200);
+        }
         $urlClick = env('ENT_URL') . "clic-core/facturas/anular";
         $sucursal = env('ENT_SUCURSAL');
         $datosGenerales = [
@@ -53,7 +58,7 @@ class facturacion extends Model
                 if ($turnoOrigin->t_estado == true) {
                     $upfac = facturacion::where('id', $id)->update(['fc_estDocFis' => 'ANULADO']);
 
-                    return response()->json(['status' => 200, 'messaje' => 'Factura Anulada', 'body' => $response->body()], $response->status());
+                    return response()->json(['status' => 'OK', 'messaje' => 'Factura Anulada', 'body' => $response->body()], $response->status());
                 }
                 if ($turnoOrigin->fc_itTurno == false) {
                     $upfac = facturacion::where('id', $id)->update(['fc_estDocFis' => 'ANULADO']);
@@ -82,35 +87,11 @@ class facturacion extends Model
                         'moto' => $facMoto,
                     ];
                     $upTurno = turno::where('id', $fac->fc_idTurnos)->update(['t_data' => json_encode($metaDat), 't_Total' => $totaBs]);
-                    return response()->json(['status' => 200, 'message' => 'Factura Anulada, Turno Actualizado'], 200);
+                    return response()->json(['status' => 'OK', 'message' => 'Factura Anulada, Turno Actualizado'], 200);
                 }
                 if ($turnoOrigin->fc_itTurno == null) {
-                    $trn = turno::where('t_id', $fac->fc_idTunos)->get();
-                    foreach ($trn as $key => $value) {
-                        $facMoto = facturacion::whereBetween('id', [$value->t_idFacturaIncio, $value->t_idFinal])
-                            ->where('fc_tipo', 'm')
-                            ->where(function ($query) {
-                                $query->where('fc_estDocFis', 'VERIFICADO')
-                                    ->orWhere('fc_estDocFis', 'FACTURA_GENERADO');
-                            })
-                            ->count();
-                        $facVehiculo = facturacion::whereBetween('id', [$value->t_idFacturaIncio, $value->t_idFinal])
-                            ->where('fc_tipo', 'v')
-                            ->where(function ($query) {
-                                $query->where('fc_estDocFis', 'VERIFICADO')
-                                    ->orWhere('fc_estDocFis', 'FACTURA_GENERADO');
-                            })
-                            ->count();
-                        $RP = bitacReinPrin::whereBetween('id_factura', [$value->t_idFacturaIncio, $value->t_idFinal])->pluck('id_factura');
-                        $totaBs = ($facMoto * env('ENT_COSTO_MOTO')) + ($facVehiculo * env('ENT_COSTO_AUTO'));
-                        $metaDat = [
-                            'facReim' => $RP,
-                            'vehiculo' => $facVehiculo,
-                            'moto' => $facMoto,
-                        ];
-                        $upTurno = turno::where('id', $fac->fc_idTurnos)->update(['t_data' => json_encode($metaDat), 't_Total' => $totaBs]);
-                    }
-                    return response()->json(['status' => 200, 'message' => 'Factura Anulada, Turnos Actualizados'], 200);
+
+                    return response()->json(['status' => 'NOK', 'message' => 'Factura exede limite'], 200);
                 }
             }
         } catch (\Throwable $th) {
