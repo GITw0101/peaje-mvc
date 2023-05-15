@@ -78,7 +78,7 @@
         Listado : <br>
         @if ($LRI != "noData")
             @foreach ($LRI as $l)
-                - {{ $l->id_factura }} {{ $l->hora }} <br>
+                - {{ $l->fc_numFac }} {{$l->tipoFac}} {{ $l->hora }} <br>
             @endforeach
         @endif
         <hr>

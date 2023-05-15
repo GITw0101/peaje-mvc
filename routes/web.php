@@ -71,6 +71,7 @@ Route::prefix('reporte')->middleware('auth')->group(function () {
 Route::controller(facturacion::class)->group(function () {
     Route::get('query_factura/{id}', 'queryDetalle_1');
     Route::get('query_anularFacuta', 'query_anularFacuta');
+    Route::get('query_show_fac_anuladas', 'query_show_fac_anuladas');
 });
 Route::controller(turno::class)->group(function () {
     Route::get('query_turnoUser_1/{id}', 'query_turnoUser_1');
@@ -81,4 +82,3 @@ Route::controller(reporteController::class)->group(function () {
     Route::get('query_report_p1', 'query_report_p1');
 });
 // todo =============>  RUTAS GENERALES  CONTROLADOR<===================
-

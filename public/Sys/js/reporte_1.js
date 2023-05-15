@@ -37,9 +37,7 @@ table = $('#histFact').DataTable({
     columns: [{
         data: 'fc_fechaEmi'
     },
-    {
-        data: 'fc_respuesta'
-    },
+
     {
         "render": function (data, type, full, meta) {
             text = '---'
@@ -55,7 +53,7 @@ table = $('#histFact').DataTable({
         "render": function (data, type, full, meta) {
             return ttbody =
                 `<a href="${full.fc_urlSin}" target="_blank">
-                <i class="bx bx-directions"></i> Abrir Link Siat Facturación
+                <i class="bx bx-directions"></i>
               </a>`
         }
     },
@@ -64,7 +62,10 @@ table = $('#histFact').DataTable({
         data: 'fc_numFac'
     },
     {
-        data: 'fc_estDocFis'
+        "render": function (d, t, f, m) {
+            estado = (f.fc_estDocFis == 'ANULADO') ? `<p style="font-size:12px; color:red">${f.fc_estDocFis}</p>` : `<p style="font-size:12px; color:green">${f.fc_estDocFis}</p>`;
+            return estado;
+        }
     },
     ],
 });
@@ -86,8 +87,7 @@ showOoptions = (data) => {
             <th scope="row">T-${e.id}</th>
             <td>${e.t_carril ?? '-'}</td>
             <td>${e.FECHA}</td>
-            <td>${e.t_idFacturaIncio}</td>
-            <td>${e.t_idFinal}</td>
+            <td>${e.t_idFacturaIncio} <br> ${e.t_idFinal}</td>
             <td>${e.t_Total}</td>
             <td><button class="btn btn-facebook btn-sm" onClick="showHistFact(${e.id})"><i class="bx bx-arrow-to-right"></i></button></td>
         </tr>
@@ -256,12 +256,13 @@ showRespFac = (dat) => {
 
         return
     }
+    estFac = (dat.data.fc_estDocFis == "ANULADO") ? "style='color:red'" : "style='color:green'";
     var html = `
         Numero de Factura: <strong>${dat.data.fc_numFac}</strong><br>
         Fecha: <strong>${dat.data.fc_fechaEmi}</strong><br>
         Usuario: <strong>${dat.data.name}</strong><br>
         Detalle: <strong>${(dat.data.fc_tipo == 'm') ? 'Moto' : 'Auto'}</strong><br>
-        Detalle: <strong>${dat.data.fc_estDocFis}</strong><br>
+        Detalle: <strong ${estFac}>${dat.data.fc_estDocFis}</strong><br>
     `;
     $('#contFacAnulacion').html(html);
 
@@ -300,3 +301,40 @@ AnularFac_res = (resp) => {
     }
 }
 // TODO============================================
+
+// todo-------- REPORTE ANULACION DE FACTURAS 
+async function fetchAnuladas(data) {
+    url = 'query_show_fac_anuladas' + data;
+    try {
+        const response = await fetch(url);
+        const result = await response.json();
+        return result;
+    } catch (error) {
+        console.error('Error de Server');
+        notif(5, "Error en Servidor");
+        return
+    }
+}
+
+
+function query_reportAnulacionFact() {
+    fi = document.getElementById('inp_report_f1').value;
+    ff = document.getElementById('inp_report_f2').value;
+    if (fi == '' || ff == '') {
+        notif(2, 'Info!. Complete rango de Fechas')
+        return
+    }
+    const data = '?fi=' + fi + '&ff=' + ff;
+    fetchAnuladas(data).then(result => {
+        console.log(result);
+        if (result.status == 'OK') {
+            callVisorPdf(result.pdf)
+        } else {
+            notif(4, 'Error! Verifique datos de ingreso')
+            console.log('La respuesta no está bien, estado HTTP:', result.status);
+        }
+    }).catch(error => {
+        console.log('Ops Error!' + error);
+    });
+}
+// todo============================================

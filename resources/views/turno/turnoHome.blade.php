@@ -87,14 +87,14 @@
                                     <table class="table mb-0 " id="example4" width="100%">
                                         <thead class="table-dark">
                                             <tr>
-                                                <th scope="col">Cod</th>
+                                                <th scope="col">COD</th>
                                                 <th scope="col">CARRIL</th>
-                                                <th scope="col">F.Inicio</th>
-                                                <th scope="col">PRIMERA FACTURA</th>
-                                                <th scope="col">ULTIMA FACTURA</th>
-                                                <th scope="col">ESPECIFICO</th>
-                                                <th scope="col">TOTAL BS.-</th>
-                                                <th scope="col">TOTAL BS.-</th>
+                                                <th scope="col">INICIO</th>
+                                                <th scope="col">CIERRE</th>
+                                                <th scope="col">FACTURA</th>
+                                                <th scope="col">DETALLE</th>
+                                                <th scope="col">TOTAL</th>
+                                                <th scope="col"></th>
                                                 <th></th>
                                             </tr>
                                         </thead>
@@ -167,10 +167,15 @@
                 data: 'HORA'
             },
             {
-                data: 't_idFacturaIncio'
+                data: 'HORA_2'
             },
+            
             {
-                data: 't_idFinal'
+                "render": function(data, type, full, meta) {
+                    return ttbody =
+                        'F/I:' + full.fac_i + '<br/> ' +
+                        'F/F: ' + full.fac_f 
+                }
             },
             {
                 "render": function(data, type, full, meta) {
@@ -186,7 +191,7 @@
                 }
             },
             {
-                "title": "Reimpreciones",
+                "title": "RE.IMP.",
                 "render": function(data, type, full, meta) {
                     if (full.RI == 'noData') {
                         return ttbody = '0'
