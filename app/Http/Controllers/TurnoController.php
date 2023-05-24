@@ -110,17 +110,9 @@ class TurnoController extends Controller
 
         $emitidaPrimera = facturacion::where('ca_idUsu', Auth::user()->id)
             ->where('id', '>', $idUltimaFactura)
-            ->where(function ($query) {
-                $query->where('fc_estDocFis', 'VERIFICADO')
-                    ->orWhere('fc_estDocFis', 'FACTURA_GENERADO');
-            })
             ->min('id');
         $emitidaUltima = facturacion::where('ca_idUsu', Auth::user()->id)
             ->where('id', '>', $idUltimaFactura)
-            ->where(function ($query) {
-                $query->where('fc_estDocFis', 'VERIFICADO')
-                    ->orWhere('fc_estDocFis', 'FACTURA_GENERADO');
-            })
             ->max('id');
         $facVehiculo = facturacion::where('ca_idUsu', Auth::user()->id)
             ->where('fc_tipo', 'v')
@@ -138,7 +130,8 @@ class TurnoController extends Controller
                     ->orWhere('fc_estDocFis', 'FACTURA_GENERADO');
             })
             ->count('id');
-        $RP = bitacReinPrin::whereBetween('id_factura', [$emitidaPrimera, $emitidaUltima])->pluck('id_factura');
+        $RP = bitacReinPrin::whereBetween('id_factura', [$emitidaPrimera, $emitidaUltima])
+            ->pluck('id_factura');
         $datos = [
             'facReim' => $RP,
             'vehiculo' => $facVehiculo,
@@ -168,17 +161,21 @@ class TurnoController extends Controller
     public function listaTurnos()
     {
 
-        $turnos = turno::where('t_idUsuario', Auth::user()->id)->get();
+        $turnos = turno::where('t_idUsuario', Auth::user()->id)
+        ->get();
         foreach ($turnos as $key => $value) {
             if ($value->t_data[0] == 'a') {
                 $turno_data = unserialize($value->t_data);
             } else {
                 $turno_data = get_object_vars(json_decode($value->t_data));
             }
-            $turnos[$key]['vehiculo'] = $turno_data->vehiculo ?? '-';
-            $turnos[$key]['moto'] = $turno_data->moto ?? '-';
+            $turnos[$key]['vehiculo'] = $turno_data['vehiculo'] ?? '-';
+            $turnos[$key]['moto'] = $turno_data['moto'] ?? '-';
             $turnos[$key]['RI'] = (isset($turno_data['facReim'])) ? count($turno_data['facReim']) : 'noData';
             $turnos[$key]['HORA'] = Carbon::parse($value->created_at)->format('d-m-Y H:i');
+            $turnos[$key]['HORA_2'] = Carbon::parse($value->updated_at)->format('d-m-Y H:i');
+            $turnos[$key]['fac_i'] = facturacion::where('id',$value->t_idFacturaIncio)->value('fc_numFac');
+            $turnos[$key]['fac_f'] = facturacion::where('id',$value->t_idFinal)->value('fc_numFac');
         }
         return datatables()->of($turnos)->toJson();
     }
@@ -203,9 +200,13 @@ class TurnoController extends Controller
         $carril = $turno->t_carril ?? '---';
 
         if (isset($turno_data['facReim'])) {
-            $listReim = bitacReinPrin::whereIn('id_factura', $turno_data['facReim'])->get();
+            $listReim = bitacReinPrin::whereIn('id_factura', $turno_data['facReim'])
+                ->join('facturacions as f', 'f.id', 'id_factura')
+                ->select('bitac_rein_prins.*', 'f.fc_numFac', 'f.fc_tipo')
+                ->get();
             foreach ($listReim as $key => $value) {
                 $listReim[$key]['hora'] = Carbon::parse($value->created_at)->format('H:i:s');
+                $listReim[$key]['tipoFac'] = ($value->fc_tipo == 'v') ? 'Auto' : 'Moto';
             }
         } else {
             $listReim = 'noData';

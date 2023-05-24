@@ -2,11 +2,12 @@
 
 namespace App\Models;
 
+use Dompdf\Dompdf;
 use Illuminate\Http\Request;
+use PhpParser\Node\Stmt\TryCatch;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use PhpParser\Node\Stmt\TryCatch;
 
 class facturacion extends Model
 {
@@ -17,8 +18,11 @@ class facturacion extends Model
         $turno = turno::find($id);
         $inicio = $turno->t_idFacturaIncio ?? 0;
         $fin = $turno->t_idFinal ?? 0;
+        $user = $turno->ca_idUsu;
 
-        $listFact = facturacion::whereBetween('id', [intval($inicio), intval($fin)])
+        $listFact = facturacion::where('ca_idUsu', $user)
+            // ->whereBetween('id', [intval($inicio), intval($fin)])
+            ->where('fc_idTurnos', $turno->id)
             ->get();
         return datatables()->of($listFact)->toJson();
     }
@@ -97,5 +101,28 @@ class facturacion extends Model
         } catch (\Throwable $th) {
             return response()->json(['estatus' => 501, 'message' => 'ERROR! COMUNIQUESE CON SISTEMAS'], 501);
         }
+    }
+    public function query_show_fac_anuladas(Request $request)
+    {
+        try {
+            $data = facturacion::where('fc_estDocFis', 'ANULADO')->whereBetween('fc_fechaEmi', [$request->input('fi'), $request->input('ff')])->get();
+        } catch (\Throwable $th) {
+            return response()->json(['status' => 'NOK', 'message' => 'Error de consulta'], 404);
+        }
+
+
+
+        $pdf = new Dompdf();
+        $pdf->loadHtml(view('reporte.reporte_4', ['data' => $data]));
+        // $pdf->set_margin(0);
+        $pdf->set_paper('letter', 'portrait');
+        // $pdf->setOptions([
+        //     'autoScriptToSize' => true,
+        // ]);
+        $pdf->render();
+        // Generar el archivo PDF y enviarlo como descarga
+        //  $pdf->stream('NaabolReporte.pdf', ['Attachment' => false]);
+        $pdfBase64 = base64_encode($pdf->output());
+        return response()->json(['status' => 'OK', 'pdf' => $pdfBase64], 200);
     }
 }

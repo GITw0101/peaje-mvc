@@ -122,6 +122,7 @@ class reporteController extends Controller
         $fecha_1 = Carbon::parse($request->input('f1'))->format('Y-m-d');
         $fecha_2 = Carbon::parse($request->input('f2'))->format('Y-m-d');
         $usu = user::get();
+        $turnos = turno::whereBetween('created_at', [$fecha_1, $fecha_2])->get();
         foreach ($usu as $key => $value) {
             $motoU = facturacion::where('ca_idUsu', $value->id)->where('fc_tipo', 'm')->whereDate('created_at', '>=', $fecha_1)->whereDate('created_at', '<=', $fecha_2)->where(function ($query) {
                 $query->where('fc_estDocFis', 'VERIFICADO')
