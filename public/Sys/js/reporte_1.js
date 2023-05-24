@@ -1,6 +1,6 @@
 
 
-url = "query_factura/5"
+url = "query_factura/carga"
 table = $('#histFact').DataTable({
     ajax: url,
     lengthChange: true,
@@ -72,7 +72,8 @@ table = $('#histFact').DataTable({
 
 
 selct_turnos = (id) => {
-    console.log(id);
+    nameUser = document.querySelector('#datU-' + id).html
+    console.log(nameUser);
     $('#selct_turnos').html('----------------->');
     fetch('query_turnoUser_1/' + id)
         .then((res) => res.json())
@@ -84,12 +85,15 @@ showOoptions = (data) => {
     option = data.turnos.map(function (e, i) {
         return opt = `
         <tr>
-            <th scope="row">T-${e.id}</th>
-            <td>${e.t_carril ?? '-'}</td>
-            <td>${e.FECHA}</td>
-            <td>${e.t_idFacturaIncio} <br> ${e.t_idFinal}</td>
-            <td>${e.t_Total}</td>
-            <td><button class="btn btn-facebook btn-sm" onClick="showHistFact(${e.id})"><i class="bx bx-arrow-to-right"></i></button></td>
+            <th scope="row">${e.id2}</th>
+            <td>${e.t_carril ?? '-'} <br> <strong style="font-size:10px">${e.FECHA}</strong> </td>
+            <td style="font-size:11px">${e.datmoto} <br>${e.datauto}</td>
+            <td style="font-size:11px" ># ${e.t_idFacturaIncio} <br># ${e.t_idFinal}</td>
+            <td>Bs.- ${e.t_Total}</td>
+            <td>
+                <button class="btn btn-youtube btn-sm"  onClick="printPDF_turnoReport(${e.id})"><i class="bx bx-printer "></i></button>
+                <button class="btn btn-facebook btn-sm" onClick="showHistFact(${e.id})"><i class="bx bx-table"></i></button>
+            </td>
         </tr>
         `
     });
@@ -238,7 +242,7 @@ genReport = (tipo = 1) => {
         $('#md_pdf1').modal('show');
     }
 }
-// todo =======MOD ANULACION DE FACUTURA==================
+// todo ======= start MOD ANULACION DE FACUTURA==================
 codFacturaAnulacion = 0
 BuscarFac = () => {
     numFac = document.querySelector('#a_numFac').value;
@@ -300,7 +304,7 @@ AnularFac_res = (resp) => {
         $("#WindowLoad").remove()
     }
 }
-// TODO============================================
+// TODO======= end =====================================
 
 // todo-------- REPORTE ANULACION DE FACTURAS 
 async function fetchAnuladas(data) {
@@ -337,4 +341,19 @@ function query_reportAnulacionFact() {
         console.log('Ops Error!' + error);
     });
 }
-// todo============================================
+// todo================END====================
+
+// todo ====== print ========
+async function printPDF_turnoReport(id) {
+    url = 'turno/repor_1/' + id
+    try {
+        const api = await fetch(url)
+        const result = await api.text();
+        console.log(result);
+        callVisorPdf(result)
+    } catch (error) {
+        console.error('Error de Server' + error);
+        notif(5, "Error en Servidor");
+        return
+    }
+}

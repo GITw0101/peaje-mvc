@@ -162,7 +162,7 @@ class TurnoController extends Controller
     {
 
         $turnos = turno::where('t_idUsuario', Auth::user()->id)
-        ->get();
+            ->get();
         foreach ($turnos as $key => $value) {
             if ($value->t_data[0] == 'a') {
                 $turno_data = unserialize($value->t_data);
@@ -174,12 +174,12 @@ class TurnoController extends Controller
             $turnos[$key]['RI'] = (isset($turno_data['facReim'])) ? count($turno_data['facReim']) : 'noData';
             $turnos[$key]['HORA'] = Carbon::parse($value->created_at)->format('d-m-Y H:i');
             $turnos[$key]['HORA_2'] = Carbon::parse($value->updated_at)->format('d-m-Y H:i');
-            $turnos[$key]['fac_i'] = facturacion::where('id',$value->t_idFacturaIncio)->value('fc_numFac');
-            $turnos[$key]['fac_f'] = facturacion::where('id',$value->t_idFinal)->value('fc_numFac');
+            $turnos[$key]['fac_i'] = facturacion::where('id', $value->t_idFacturaIncio)->value('fc_numFac');
+            $turnos[$key]['fac_f'] = facturacion::where('id', $value->t_idFinal)->value('fc_numFac');
         }
         return datatables()->of($turnos)->toJson();
     }
-    public function repor_1($id, Request $request)
+    public function repor_1($id)
     {
         $turno = turno::where('id', $id)->first();
 

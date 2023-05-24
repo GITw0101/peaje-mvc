@@ -16,6 +16,7 @@ class turno extends Model
     {
         $meses = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
         $data = turno::where('t_idUsuario', $id)->orderBy('created_at', 'desc')->get();
+        // $usuarioData = $data[0];
         $array_moto = array();
         $array_auto = array();
         $array_turno = array();
@@ -35,12 +36,15 @@ class turno extends Model
             } else {
                 $turnos[$key]['data'] = ($value->t_data != null) ? get_object_vars(json_decode($value->t_data)) : ['vehiculo' => 0, 'moto' => 0];
             }
+            $moto = ($turnos[$key]['data']['moto'] ?? 0) * (env('ENT_COSTO_MOTO') ?? 1);
+            $vehiculo = ($turnos[$key]['data']['vehiculo'] ?? 0) * (env('ENT_COSTO_AUTO') ?? 1);
 
-            $moto = $turnos[$key]['data']['moto'] ?? 0 * env('ENT_COSTO_MOTO') ?? 0;
-            $vehiculo = $turnos[$key]['data']['vehiculo'] ?? 0 * env('ENT_COSTO_AUTO') ?? 0;
-            $turno_i = 'T-' . $value->id . ':' .
+            $data[$key]['datmoto'] = ($turnos[$key]['data']['moto'] ?? 0) . '-> Bs.- ' . $moto;
+            $data[$key]['datauto'] = ($turnos[$key]['data']['vehiculo'] ?? 0) . '-> Bs.- ' . $vehiculo;
+            $turno_i = 'T-' . $value->id . ' | ' .
                 Carbon::parse($value->created_at)->format('d') . '-' .
                 $meses[Carbon::parse($value->created_at)->format('m') - 1];
+            $data[$key]['id2'] = $turno_i;
             array_push($array_moto, $moto);
             array_push($array_auto, $vehiculo);
             array_push($array_turno, $turno_i);

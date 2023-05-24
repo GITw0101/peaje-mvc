@@ -14,15 +14,19 @@ class facturacion extends Model
     use HasFactory;
     public function queryDetalle_1($id, Request $request)
     {
+        if ($id == 'carga') {
+            return [];
+        }
         $tipo = $request->input('tipo');
         $turno = turno::find($id);
         $inicio = $turno->t_idFacturaIncio ?? 0;
         $fin = $turno->t_idFinal ?? 0;
         $user = $turno->ca_idUsu;
 
-        $listFact = facturacion::where('ca_idUsu', $user)
+        $listFact = facturacion::where('facturacions.ca_idUsu', $user)
             // ->whereBetween('id', [intval($inicio), intval($fin)])
-            ->where('fc_idTurnos', $turno->id)
+            // ->lefjoin('users as u', 'facturacions.ca_idUsu', 'u.id')
+            ->where('facturacions.fc_idTurnos', $turno->id)
             ->get();
         return datatables()->of($listFact)->toJson();
     }

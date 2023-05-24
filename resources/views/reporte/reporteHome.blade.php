@@ -125,7 +125,7 @@
                                     <h6 class="mb-0">Cod: {{ $u->CodUser }} <span style="font-size: 11px">|
                                             IdSis:{{ $u->id }}</span>
                                     </h6>
-                                    <p class="mb-0 small-font">{{ $u->name }}
+                                    <p class="mb-0 small-font" id="datU-{{ $u->id }}">{{ $u->name }}
                                     </p>
                                 </div>
                             </div>
@@ -182,6 +182,7 @@
                         </ul>
                         <div class="tab-content py-3">
                             <div class="tab-pane fade show active" id="tab1" role="tabpanel">
+                                <div id="cabezeraTab1Turno"></div>
                                 <table class="table  table-striped">
                                     <thead>
                                         <tr>
@@ -222,7 +223,8 @@
                                         <button class=" btn btn-block btn-facebook btn-sm"
                                             onclick="genReport()">Visualizar</button>
                                         <button class=" btn btn-block btn-danger btn-sm"
-                                            onclick="query_reportAnulacionFact()">Visualizar Reporte de FACTURAS ANULADAS</button>
+                                            onclick="query_reportAnulacionFact()">Visualizar Reporte de FACTURAS
+                                            ANULADAS</button>
                                     </div>
                                     <div class=" col-6">
                                         <input class=" form-control" type="date" id="inp_report_dia">
