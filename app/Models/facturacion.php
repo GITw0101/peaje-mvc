@@ -21,7 +21,8 @@ class facturacion extends Model
         $user = $turno->ca_idUsu;
 
         $listFact = facturacion::where('ca_idUsu', $user)
-            ->whereBetween('id', [intval($inicio), intval($fin)])
+            // ->whereBetween('id', [intval($inicio), intval($fin)])
+            ->where('fc_idTurnos', $turno->id)
             ->get();
         return datatables()->of($listFact)->toJson();
     }
