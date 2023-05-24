@@ -8,4 +8,5 @@ use Illuminate\Database\Eloquent\Model;
 class bitacReinPrin extends Model
 {
     use HasFactory;
+    
 }

@@ -36,7 +36,7 @@
         @page {
             margin-left: 0cm;
             margin-right: 0;
-        }
+        }       
     </style>
 
 </head>
@@ -44,7 +44,7 @@
 <body>
     <p class="text">
         <strong class="head">NAABOL </strong><br>
-        <strong class=""> AEROPUERTO INTERNACIONAL "{{ env('ENT_NOM_AERO') }}" </strong> <br><br>
+        <strong class=""> AEROPUERTO <br> "{{ env('ENT_NOM_AERO') }}" </strong> <br><br>
         <strong class=""> DETALLE CIERRE DE TURNO </strong> <br>
         Usuario: {{ $user }} <br>
         Fecha: {{ $fecha }} <br>

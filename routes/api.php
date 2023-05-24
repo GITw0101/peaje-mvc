@@ -31,33 +31,33 @@ Route::get('text', [UserController::class, 'index'])->middleware('auth:api');
 // })->middleware('auth');
 
 
-Route::get('factura/conciliacion', function () {
-    // return $facPeaje = DB::connection('pgsql')->table('facturacions')->where('fc_numFac', 202320)->get();
+// Route::get('factura/conciliacion', function () {
+//     return $facPeaje = DB::connection('pgsql')->table('facturacions')->where('fc_numFac', 202320)->get();
 
 
-    //    return $facClic = DB::connection('sqlsrv_clic')
-    //         ->table('sfe_documento_fiscal')
-    //         // ->where('tipo_factura', 'FACTURA_PREVALORADA')
-    //         ->count();
-    //     // return 'hola mundo/';
+//        return $facClic = DB::connection('sqlsrv_clic')
+//             ->table('sfe_documento_fiscal')
+//             // ->where('tipo_factura', 'FACTURA_PREVALORADA')
+//             ->count();
+//         // return 'hola mundo/';
 
 
-    // return $facClic = DB::connection('sqlsrv_clic')
-    //     ->table('sfe_detalle_documento_fiscal')
-    //     // ->join('sfe_documento_fiscal as df','df.id','sfe_detalle_documento_fiscal.id_sfe_documento_fiscal')
-    //     ->join('pgsql_l.facturacions', 'sfe_detalle_documento_fiscal.numero_factura', '=', 'pgsql_l.peaje_copia_lp.facturacions.fc_numFac')
-    //     ->first();
-    return $facClic = DB::join('sqlsrv_clic.sfe_detalle_documento_fiscal', 'pgsql_l.facturacions.fc_numFac', '=', 'sqlsrv_clic.sfe_detalle_documento_fiscal.numero_factura')
-        ->select('facturacions.id')
-        ->first();
-
-
-
+//     return $facClic = DB::connection('sqlsrv_clic')
+//         ->table('sfe_detalle_documento_fiscal')
+//         // ->join('sfe_documento_fiscal as df','df.id','sfe_detalle_documento_fiscal.id_sfe_documento_fiscal')
+//         ->join('pgsql_l.facturacions', 'sfe_detalle_documento_fiscal.numero_factura', '=', 'pgsql_l.peaje_copia_lp.facturacions.fc_numFac')
+//         ->first();
+//     return $facClic = DB::join('sqlsrv_clic.sfe_detalle_documento_fiscal', 'pgsql_l.facturacions.fc_numFac', '=', 'sqlsrv_clic.sfe_detalle_documento_fiscal.numero_factura')
+//         ->select('facturacions.id')
+//         ->first();
 
 
 
 
 
 
-    // return $facClic - $facPeaje;
-});
+
+
+
+//     // return $facClic - $facPeaje;
+// });

@@ -15,6 +15,7 @@ class UserController extends Controller
      */
     public function login(Request $request)
     {
+        // return 'hola mundo';
         $input = $request->all();
         if (!Auth::attempt($input)) {
             return response(['data' => 'Error', 'Message' => 'Credenciales incorrectas'], 401);

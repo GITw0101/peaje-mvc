@@ -199,14 +199,14 @@
                 "title": "",
 
                 "render": function(data, type, full, meta) {
-                    if (full.t_estado) {
+                    if (full.t_estado || 1) {
                         return h = 'Iniciado'
                     } else {
-                        return h = ` <div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
+                        return h =
+                            `<div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
                                             <button type="button" class="editar btn btn-dark"><i class="bx bx-edit"></i>
                                             </button>
-                                        </div>`
-
+                            </div>`
                     }
                 },
             }
