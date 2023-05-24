@@ -18,8 +18,10 @@ class facturacion extends Model
         $turno = turno::find($id);
         $inicio = $turno->t_idFacturaIncio ?? 0;
         $fin = $turno->t_idFinal ?? 0;
+        $user = $turno->ca_idUsu;
 
-        $listFact = facturacion::whereBetween('id', [intval($inicio), intval($fin)])
+        $listFact = facturacion::where('ca_idUsu', $user)
+            ->whereBetween('id', [intval($inicio), intval($fin)])
             ->get();
         return datatables()->of($listFact)->toJson();
     }

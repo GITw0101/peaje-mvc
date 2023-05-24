@@ -241,17 +241,19 @@
                         </div>
                         <table>
                             <thead>
-                                <tr>
+                                <tr  >
                                     {{-- <th>#</th> --}}
-                                    <th class="text-left">FECHA</th>
-                                    <th class="text-right" colspan="1">ESTADO</th>
-                                    <th class="text-right" colspan="2">DETALLE</th>
+                                    <th style="font-size: 12px" class="text-left">FECHA</th>
+                                    <th style="font-size: 12px" class="text-left">FECHA</th>
+                                    <th style="font-size: 12px" class="text-right" colspan="1">ESTADO</th>
+                                    <th style="font-size: 12px" class="text-right" colspan="2">DETALLE</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($data as $d)
                                     <tr>
-                                        <td class="text-left">{{ $d->created_at }}</td>
+                                        <td class="text-left" style="font-size: 12px">{{ $d->created_at }}</td>
+                                        <td class="text-left">{{ $d->fc_numFac }}</td>
                                         <td class="unit">{{ $d->fc_estDocFis }}</td>
                                         <td class="unit">SIN: {{ $d->fc_docRecepSin }}
                                             <br>Cod.Int.:{{ $d->fc_codIntegracion }}</td>
