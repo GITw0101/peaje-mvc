@@ -13,7 +13,7 @@ class UserController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function login(Request $request)
+     public function login(Request $request)
     {
         // return 'hola mundo';
         $input = $request->all();

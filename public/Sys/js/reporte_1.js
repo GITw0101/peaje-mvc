@@ -53,7 +53,7 @@ table = $('#histFact').DataTable({
         "render": function (data, type, full, meta) {
             return ttbody =
                 `<a href="${full.fc_urlSin}" target="_blank">
-                <i class="bx bx-directions"></i>
+                <i class="bx bx-link-alt "></i>
               </a>`
         }
     },
@@ -72,8 +72,10 @@ table = $('#histFact').DataTable({
 
 
 selct_turnos = (id) => {
-    nameUser = document.querySelector('#datU-' + id).html
+    nameUser = 'Usuario: ' + document.querySelector('#datU-' + id).innerHTML
     console.log(nameUser);
+    document.querySelector('#cabezeraTab1Turno').innerHTML = nameUser
+    document.querySelector('#cabezeraTab1Grafico').innerHTML = nameUser
     $('#selct_turnos').html('----------------->');
     fetch('query_turnoUser_1/' + id)
         .then((res) => res.json())

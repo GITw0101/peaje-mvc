@@ -9,6 +9,24 @@
         opacity: 0.65;
         background: #999;
     }
+
+    .tabla-scroll_1 {
+        max-height: 50vh;
+        /* Altura máxima del 70% del viewport */
+        overflow-y: scroll;
+        /* Agrega desplazamiento vertical */
+    }
+
+
+    .table-list-factura tbody td {
+        font-size: 12px;
+    }
+
+    .table-list-factura tbody td:first-child {
+        font-weight: bold;
+        color: rgb(8, 19, 81);
+        font-size: 10px
+    }
 </style>
 <div class="page-content">
     <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4">
@@ -183,30 +201,35 @@
                         <div class="tab-content py-3">
                             <div class="tab-pane fade show active" id="tab1" role="tabpanel">
                                 <div id="cabezeraTab1Turno"></div>
-                                <table class="table  table-striped">
-                                    <thead>
-                                        <tr>
-                                            <th scope="col">COD</th>
-                                            <th scope="col">CARRIL</th>
-                                            <th scope="col">FECHA</th>
-                                            <th scope="col">#F.:I/F</th>
-                                            <th scope="col">TOTAL</th>
-                                            <th scope="col">DETALLE</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="selct_turnos">
-                                        <tr>
-                                            <th scope="row">---</th>
-                                            <td>---</td>
-                                            <td>---</td>
-                                            <td>---</td>
-                                            <td>---</td>
-                                            <td>---</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
+
+                                <div class="tabla-scroll_1">
+                                    <table class=" table  table-striped ">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">COD</th>
+                                                <th scope="col">CARRIL</th>
+                                                <th scope="col">FECHA</th>
+                                                <th scope="col">#F.:I/F</th>
+                                                <th scope="col">TOTAL</th>
+                                                <th scope="col">DETALLE</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="selct_turnos">
+                                            <tr>
+                                                <th scope="row">---</th>
+                                                <td>---</td>
+                                                <td>---</td>
+                                                <td>---</td>
+                                                <td>---</td>
+                                                <td>---</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                </div>
                             </div>
                             <div class="tab-pane fade" id="tab2" role="tabpanel">
+                                <div id="cabezeraTab1Grafico"></div>
                                 <div id="grafico1"></div>
                             </div>
                             <div class="tab-pane fade" id="tab3" role="tabpanel">
@@ -266,8 +289,8 @@
         </div>
         <div class="col-12 col-lg-6 col-xl-4 d-flex">
             <div class="card">
-                <div class="card-body">
-                    <table class="table " style="width: 500px" id="histFact">
+                <div class="card-body ">
+                    <table class="table table-striped table-list-factura" style="width: 500px" id="histFact">
                         <thead class="table-light">
                             <tr>
                                 <th>FECHA</th>

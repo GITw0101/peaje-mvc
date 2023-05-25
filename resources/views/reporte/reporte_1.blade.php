@@ -7,294 +7,167 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Document</title>
     <style>
-        body {
-            margin-top: 20px;
-            background-color: #f7f7ff;
-        }
-
-        #invoice {
-            padding: 0px;
-        }
-
-        .invoice {
-            position: relative;
-            background-color: #FFF;
-            min-height: 680px;
-            padding: 15px
-        }
-
-        .invoice header {
-            padding: 10px 0;
-            margin-bottom: 20px;
-            border-bottom: 1px solid #0d6efd
-        }
-
-        .invoice .company-details {
-            text-align: right
-        }
-
-        .invoice .company-details .name {
-            margin-top: 0;
-            margin-bottom: 0
-        }
-
-        .invoice .contacts {
-            margin-bottom: 20px
-        }
-
-        .invoice .invoice-to {
-            text-align: left
-        }
-
-        .invoice .invoice-to .to {
-            margin-top: 0;
-            margin-bottom: 0
-        }
-
-        .invoice .invoice-details {
-            text-align: right
-        }
-
-        .invoice .invoice-details .invoice-id {
-            margin-top: 0;
-            color: #0d6efd
-        }
-
-        .invoice main {
-            padding-bottom: 50px
-        }
-
-        .invoice main .thanks {
-            margin-top: -100px;
-            font-size: 2em;
-            margin-bottom: 50px
-        }
-
-        .invoice main .notices {
-            padding-left: 6px;
-            border-left: 6px solid #0d6efd;
-            background: #e7f2ff;
-            padding: 10px;
-        }
-
-        .invoice main .notices .notice {
-            font-size: 1.2em
-        }
-
-        .invoice table {
+        .doc_head {
             width: 100%;
-            border-collapse: collapse;
-            border-spacing: 0;
-            margin-bottom: 20px
         }
 
-        .invoice table td,
-        .invoice table th {
-            padding: 15px;
-            background: #eee;
-            border-bottom: 1px solid #fff
-        }
-
-        .invoice table th {
-            white-space: nowrap;
-            font-weight: 400;
-            font-size: 16px
-        }
-
-        .invoice table td h3 {
-            margin: 0;
-            font-weight: 400;
-            color: #0d6efd;
-            font-size: 1em
-        }
-
-        .invoice table .qty,
-        .invoice table .total,
-        .invoice table .unit {
+        .head_text {
             text-align: right;
-            font-size: 1em
         }
 
-        .invoice table .no {
-            color: #fff;
-            font-size: 1em;
-            background: #0d6efd
+        .imagenhead {
+            text-align: left;
         }
 
-        .invoice table .unit {
-            background: #ddd
+        .parrafo_1 {
+            font-size: 10px;
         }
 
-        .invoice table .total {
-            background: #4b4e52;
-            color: #fff
+        #cont_tableHead2 td {
+            background-color: red
         }
 
-        .invoice table tbody tr:last-child td {
-            border: none
+        .datos_1 tr td {
+            font-size: 10px;
+            border: 1px solid black;
+            padding: 1px;
+            font-family: Arial, Helvetica, sans-serif
         }
 
-        .invoice table tfoot td {
-            background: 0 0;
-            border-bottom: none;
-            white-space: nowrap;
-            text-align: right;
-            padding: 10px 20px;
-            font-size: 1em;
-            border-top: 1px solid #aaa
+        .datos_1 tr:nth-child(even) {
+            background-color: #79797a6c;
+            /* Color de fondo para las filas pares */
         }
 
-        .invoice table tfoot tr:first-child td {
-            border-top: none
+        .datos_1 tr:nth-child(odd) {
+            background-color: #ffffff;
+            /* Color de fondo para las filas impares */
         }
 
-        .card {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            min-width: 0;
-            word-wrap: break-word;
-            background-color: #fff;
-            background-clip: border-box;
-            border: 0px solid rgba(0, 0, 0, 0);
-            border-radius: .25rem;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 2px 6px 0 rgb(218 218 253 / 65%), 0 2px 6px 0 rgb(206 206 238 / 54%);
-        }
-
-        .invoice table tfoot tr:last-child td {
-            color: #000102;
-            font-size: 1.4em;
-            border-top: 1px solid #0d6efd
-        }
-
-        .invoice table tfoot tr td:first-child {
-            border: none
-        }
-
-        .invoice footer {
-            width: 100%;
-            text-align: center;
-            color: #777;
-            border-top: 1px solid #aaa;
-            padding: 8px 0
-        }
-
-        @media print {
-            .invoice {
-                font-size: 11px !important;
-                overflow: hidden !important
-            }
-
-            .invoice footer {
-                position: absolute;
-                bottom: 10px;
-                page-break-after: always
-            }
-
-            .invoice>div:last-child {
-                page-break-before: always
-            }
-        }
-
-        .invoice main .notices {
-            padding-left: 6px;
-            border-left: 6px solid #0d6efd;
-            background: #e7f2ff;
-            padding: 10px;
+        .datos_cabezera tr th {
+            border: 1px solid rgb(3, 3, 55);
+            padding: 1px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 10px;
+            color: white;
+            background-color: rgba(0, 0, 0, 0.664)
         }
     </style>
 </head>
 
 <body>
-    <div class="container">
-        <div class="card">
-            <div class="card-body">
-                <div id="invoice">
-                    <div class="invoice overflow-auto">
-                        <div style="min-width: 600px;">
-                            <header>
-                                <table>
-                                    <tr>
-                                        <td style="background-color: white">
-                                            <p>
-                                                <img src="{{ $img }}" alt="" width="150px"
-                                                    height="120px">
-                                            </p>
-                                        </td>
-                                        <td style="background-color: white">
-                                            <div class="col company-details">
-                                                <h2 class="name">
-                                                    NAABOL
-                                                </h2>
-                                                <div>Calle Reyes Ortiz # 74 Edificio:Fedepetrol Piso 4</div>
-                                                <div>Telf: 231-9686</div>
-                                                <div>La Paz - Bolivia</div>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                </table>
-                            </header>
-                        </div>
-                        <div class="col invoice-to">
-                            <h2 class="to">Informe de Recaudación:</h2>
-                            <div class="address">Fecha: {{ $total['fecha'] }} </div>
-                        </div>
-                        <table>
-                            <thead>
-                                <tr>
-                                    {{-- <th>#</th> --}}
-                                    <th class="text-left">Nombre</th>
-                                    <th class="text-right" colspan="2">Auto</th>
-                                    <th class="text-right" colspan="2">Moto</th>
-                                    <th class="text-right">Total </th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach ($user as $u)
-                                    <tr>
-                                        <td class="text-left">{{ $u->name }}</td>
-                                        <td class="unit">{{ $u->autoU }}</td>
-                                        <td class="unit">Bs.- {{ $u->auto }}</td>
-                                        <td class="qty">{{ $u->motoU }}</td>
-                                        <td class="qty">Bs.- {{ $u->moto }}</td>
-                                        <td class="total">Bs.- {{ $u->total }}</td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                            <tfoot>
-                                <tr>
-                                    <td colspan="3"></td>
-                                    <td colspan="2">AUTO</td>
-                                    <td>Bs.- {{ $total['tAuto'] }}</td>
-                                </tr>
-                                <tr>
-                                    <td colspan="3"></td>
-                                    <td colspan="2">MOTO</td>
-                                    <td>Bs.- {{ $total['tMoto'] }}</td>
-                                </tr>
-                                <tr>
-                                    <td colspan="3"></td>
-                                    <td colspan="2">Total </td>
-                                    <td>Bs.- {{ $total['tGen'] }}</td>
-                                </tr>
-                            </tfoot>
-                        </table>
-                        {{-- <div class="thanks">Thank you!</div>
-                        <div class="notices">
-                            <div>NOTICE:</div>
-                            <div class="notice">A finance charge of 1.5% will be made on unpaid balances after
-                                30 days.</div>
-                        </div>
-                        </main>
-                        <footer>Invoice was created on a computer and is valid without the signature and seal.
-                        </footer> --}}
-                    </div>
+    <table class="doc_head">
+        <tr>
+            <td class="imagenhead">
+                <img src="{{ $img }}" alt="">
+            </td>
+            <td class="head_text">
+                <p class="parrafo_1">
+                    Calle Reyes Ortiz # 74 Edificio:Fedepetrol
+                    Telf:231-9686 <br>
+                    LA PAZ - Bolivia <br>
+                </p>
+            </td>
+        </tr>
+    </table>
+    <table class="doc_head">
+        <tr>
+            <td class="texto_1">
+                <p>
+                    {{ env('ENT_NOM_AERO') }} <br>
+                    <strong style="font-size:12px ">REPORTE RECAUDACION - PEAJE <br>
+                        De: {{ $fechaParametros }}
+                    </strong>
+                </p>
+            </td>
+            <td>
+                <p class="parrafo_1">
+                    Usuario: {{ Auth::user()->name }} <br>
+                    Fecha: {{ $fecha }}<br>
+                </p>
+            </td>
+        </tr>
+    </table>
+    <table style="width: 100%;border-collapse:collapse">
+        <thead class="datos_cabezera">
+            <tr class="cont_tableHead1">
+                <th colspan="2"></th>
+                <th colspan="2">MOTOS - Bs.- {{ env('ENT_COSTO_MOTO') }}</th>
+                <th colspan="2">AUTOS - Bs.- {{ env('ENT_COSTO_AUTO') }}</th>
+            </tr>
+            <tr>
+                <th>CARRIL</th>
+                <th>USUARIO</th>
+                <th>CANTIDAD</th>
+                <th>EFECTIVO</th>
+                <th>CANTIDAD</th>
+                <th>EFECTIVO</th>
+            </tr>
+        </thead>
+        <tbody class="datos_1">
+            <?php
+            $ta1 = 0;
+            $ta2 = 0;
+            $tm1 = 0;
+            $tm2 = 0;
+            $usu = null;
+            ?>
 
-                </div>
-            </div>
-        </div>
-    </div>
+            @foreach ($Turnos as $t)
+                @if ($usu != $t->ca_idUsu)
+                    @if (!is_null($usu))
+                        <tr style="background-color: black;color:white">
+                            <td colspan="2">TOTAL BS.- </td>
+                            <td>{{ $tm1 }}</td>
+                            <td>Bs.- {{ $tm2 }}</td>
+                            <td>{{ $ta1 }}</td>
+                            <td>Bs.- {{ $ta2 }}</td>
+                        </tr>
+                    @endif
+                    <?php
+                    $ta1 = 0;
+                    $ta2 = 0;
+                    $tm1 = 0;
+                    $tm2 = 0;
+                    $usu = $t->ca_idUsu;
+                    ?>
+                @endif
+                <tr>
+                    <td>{{ $t->t_carril }}</td>
+                    <td>{{ $t->name }}</td>
+                    <td>{{ $t->motoCant }}</td>
+                    <td>Bs.- {{ $t->motoTotal }}</td>
+                    <td>{{ $t->autoCant }}</td>
+                    <td>Bs.- {{ $t->autoTotal }}</td>
+                </tr>
+
+                <?php
+                $ta1 += intval($t->autoCant);
+                $ta2 += intval($t->autoTotal);
+                $tm1 += intval($t->motoCant);
+                $tm2 += intval($t->motoTotal);
+                ?>
+            @endforeach
+            @if (!is_null($usu))
+                <tr style="background-color: black;color:white">
+                    <td colspan="2">TOTAL BS.- </td>
+                    <td>{{ $tm1 }}</td>
+                    <td>Bs.- {{ $tm2 }}</td>
+                    <td>{{ $ta1 }}</td>
+                    <td>Bs.- {{ $ta2 }}</td>
+                </tr>
+            @endif
+        </tbody>
+        <tfoot class="datos_1">
+            <tr style="background-color: black;color:white">
+                <td colspan="2">TOTAL</td>
+                <td>{{ $TM_1 }}</td>
+                <td>Bs.- {{ $TM_2 }}</td>
+                <td>{{ $TA_1 }}</td>
+                <td>Bs.- {{ $TA_2 }}</td>
+            </tr>
+        </tfoot>
+    </table>
 
 </body>
 
