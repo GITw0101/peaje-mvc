@@ -1,0 +1,59 @@
+    <div class="page-content">
+        <h6 class="mb-0 text-uppercase">Conciliación de Facturas</h6>
+        <hr />
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <form class="row g-3 needs-validation" onsubmit="event.preventDefault();procesar_1(this)">
+                        <div class="col-md-2">
+                            <label for="validationCustomUsername" class="form-label">Fecha inicio</label>
+                            <div class="input-group has-validation"> <span class="input-group-text"
+                                    id="inputGroupPrepend"><i class="bx bx-calendar-alt"></i></span>
+                                <input type="date" class="form-control" id="f1"
+                                    aria-describedby="inputGroupPrepend" required>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="validationCustomUsername" class="form-label">Fecha Final</label>
+                            <div class="input-group has-validation"> <span class="input-group-text"
+                                    id="inputGroupPrepend"><i class="bx bx-calendar-alt"></i></span>
+                                <input type="date" class="form-control" id="f2"
+                                    aria-describedby="inputGroupPrepend" required>
+                            </div>
+                        </div>
+                        <div class="col-md-2" style="position:relative">
+                            <button class="btn btn-danger btn-sm" style="position:absolute; bottom:0;">Realizar
+                                Conciliación</button>
+                        </div>
+                    </form>
+                </div>
+                <hr>
+                <div class="table-responsive">
+                    <table id="example2" class="table table-striped table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Position</th>
+                                <th>Office</th>
+                                <th>Age</th>
+                                <th>Start date</th>
+                                <th>Salary</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                        <tfoot>
+                            <tr>
+                                <th>Name</th>
+                                <th>Position</th>
+                                <th>Office</th>
+                                <th>Age</th>
+                                <th>Start date</th>
+                                <th>Salary</th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="{{ asset('Sys/js/conciFac.js') }}"></script>

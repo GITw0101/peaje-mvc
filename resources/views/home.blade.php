@@ -125,6 +125,13 @@
                             <div class="menu-title">Reportes</div>
                         </a>
                     </li>
+                    <li>
+                        <a href="#" onclick="menuInicio('conciliacion')">
+                            <div class="parent-icon"><i class="bx bxs-report"></i>
+                            </div>
+                            <div class="menu-title">Conciliación </div>
+                        </a>
+                    </li>
                 @endif
             </ul>
             <!--end navigation-->

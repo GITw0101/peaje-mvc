@@ -19,6 +19,9 @@ menuInicio = (menu) => {
         case 'reporte':
             url = 'reporte'
             break;
+        case 'conciliacion':
+            url = 'conciliacion'
+            break;
         case value:
             break;
         default:

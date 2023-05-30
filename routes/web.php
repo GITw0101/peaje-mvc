@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\conciController;
 use App\Models\turno;
 use App\Models\facturacion;
 use App\Models\bitacReinPrin;
@@ -65,6 +66,15 @@ Route::prefix('turno')->middleware('auth')->group(
 Route::prefix('reporte')->middleware('auth')->group(function () {
     Route::get('/', [reporteController::class, 'index']);
 });
+
+Route::prefix('conciliacion')->group(function () {
+    Route::get('/', [conciController::class, 'index']);
+    Route::get('filtro_1', [conciController::class, 'filtro_1']);
+});
+
+
+
+
 
 // todo =============>  RUTAS GENERALES  CONTROLADOR<===================
 

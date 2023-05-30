@@ -169,12 +169,12 @@
             {
                 data: 'HORA_2'
             },
-            
+
             {
                 "render": function(data, type, full, meta) {
                     return ttbody =
                         'F/I:' + full.fac_i + '<br/> ' +
-                        'F/F: ' + full.fac_f 
+                        'F/F: ' + full.fac_f
                 }
             },
             {
@@ -204,7 +204,7 @@
                 "title": "",
 
                 "render": function(data, type, full, meta) {
-                    if (full.t_estado || 1) {
+                    if (full.t_estado == true || full.t_estado == 1) {
                         return h = 'Iniciado'
                     } else {
                         return h =

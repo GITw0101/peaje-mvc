@@ -65,12 +65,13 @@ class facturacion extends Model
             if ($response->status() == 200) {
                 if ($turnoOrigin->t_estado == true) {
                     $upfac = facturacion::where('id', $id)->update(['fc_estDocFis' => 'ANULADO']);
-
                     return response()->json(['status' => 'OK', 'messaje' => 'Factura Anulada', 'body' => $response->body()], $response->status());
                 }
                 if ($turnoOrigin->fc_itTurno == false) {
                     $upfac = facturacion::where('id', $id)->update(['fc_estDocFis' => 'ANULADO']);
-                    $facMoto = facturacion::where('ca_idUsu', $turnoOrigin->t_idUsuario)
+
+                    $facMoto = facturacion::
+                        where('ca_idUsu', $turnoOrigin->t_idUsuario)
                         ->whereBetween('id', [$turnoOrigin->t_idFacturaIncio, $turnoOrigin->t_idFinal])
                         ->where('fc_tipo', 'm')
                         ->where(function ($query) {
@@ -78,7 +79,9 @@ class facturacion extends Model
                                 ->orWhere('fc_estDocFis', 'FACTURA_GENERADO');
                         })
                         ->count();
-                    $facVehiculo = facturacion::where('ca_idUsu', $turnoOrigin->t_idUsuario)
+
+                    $facVehiculo = facturacion::
+                        where('ca_idUsu', $turnoOrigin->t_idUsuario)
                         ->whereBetween('id', [$turnoOrigin->t_idFacturaIncio, $turnoOrigin->t_idFinal])
                         ->where('fc_tipo', 'v')
                         ->where(function ($query) {
@@ -86,6 +89,7 @@ class facturacion extends Model
                                 ->orWhere('fc_estDocFis', 'FACTURA_GENERADO');
                         })
                         ->count();
+
                     $RP = bitacReinPrin::where('ca_idUsu', $turnoOrigin->t_idUsuario)
                         ->whereBetween('id_factura', [$turnoOrigin->t_idFacturaIncio, $turnoOrigin->t_idFinal])->pluck('id_factura');
                     $totaBs = ($facMoto * env('ENT_COSTO_MOTO')) + ($facVehiculo * env('ENT_COSTO_AUTO'));
@@ -98,7 +102,6 @@ class facturacion extends Model
                     return response()->json(['status' => 'OK', 'message' => 'Factura Anulada, Turno Actualizado'], 200);
                 }
                 if ($turnoOrigin->fc_itTurno == null) {
-
                     return response()->json(['status' => 'NOK', 'message' => 'Factura exede limite'], 200);
                 }
             }
@@ -113,8 +116,6 @@ class facturacion extends Model
         } catch (\Throwable $th) {
             return response()->json(['status' => 'NOK', 'message' => 'Error de consulta'], 404);
         }
-
-
 
         $pdf = new Dompdf();
         $pdf->loadHtml(view('reporte.reporte_4', ['data' => $data]));
