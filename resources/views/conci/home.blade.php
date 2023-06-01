@@ -29,27 +29,36 @@
                     </form>
                 </div>
                 <hr>
+                <p>
+                    Total Facturas En DB-Facturador: <br>
+                    Total Facturas En DB-Peaje: <br>
+                    Total Facturas Observadas: <br>
+                    Factura Inicial: ### | Factura Final: ### 
+                </p>
                 <div class="table-responsive">
                     <table id="example2" class="table table-striped table-bordered">
                         <thead>
                             <tr>
-                                <th>Name</th>
-                                <th>Position</th>
-                                <th>Office</th>
-                                <th>Age</th>
-                                <th>Start date</th>
-                                <th>Salary</th>
+                                <th>ID</th>
+                                <th># FACTURA</th>
+                                <th>Codigos</th>
+                                <th>CODIGO PRODUCTO</th>
+                                <th>MONTO</th>
+                                <th>FECHA</th>
                             </tr>
                         </thead>
-                        <tbody></tbody>
+                        <tbody id="table_conciliacion">
+                            <tr>
+                                <td colspan="6" style="text-align: center">-------#------</td>
+                            </tr>
+                        </tbody>
                         <tfoot>
                             <tr>
-                                <th>Name</th>
-                                <th>Position</th>
-                                <th>Office</th>
-                                <th>Age</th>
-                                <th>Start date</th>
-                                <th>Salary</th>
+                                <th>ID</th>
+                                <th>Codigos</th>
+                                <th>CODIGO PRODUCTO</th>
+                                <th>MONTO</th>
+                                <th>FECHA</th>
                             </tr>
                         </tfoot>
                     </table>

@@ -23,32 +23,42 @@ class conciController extends Controller
         if ($validator->fails()) {
             return response()->json(['status' => 'NOK'], 401);
         }
-        $count = 0;
+        $countObs = 0;
         $countTotal = 0;
         $dataObs = [];
-        $fac1 = DB::connection('sqlsrv_clic')->table('sfe_documento_fiscal as df')
+        $facInicial = 0;
+        $facFinal = 0;
+        DB::connection('sqlsrv_clic')->table('sfe_documento_fiscal as df')
+            ->select('df.id', 'df.numero_factura', 'ddf.id_sfe_documento_fiscal', 'df.fecha_emision', 'ddf.codigo_producto_sfe')
             ->join('sfe_detalle_documento_fiscal  as ddf', 'df.id', 'ddf.id_sfe_documento_fiscal')
-            ->whereBetween('df.fecha_emision', ['2023-05-01', '2023-05-30'])
+            ->whereBetween('df.fecha_emision', [$request->input('f1'), $request->input('f2')])
             ->where(function ($query) {
                 $query->where('ddf.codigo_producto_sfe', '99106')
                     ->orWhere('ddf.codigo_producto_sfe', '99102');
             })
-            // ->where('df.id', '<', '212400')
+            ->where(function ($query) {
+                $query->where('df.estado_documento_fiscal', 'FACTURA_GENERADO')
+                    ->orWhere('df.estado_documento_fiscal', 'VERIFICADO');
+            })
             ->orderBy('df.id', 'asc')
-            ->chunk(500, function ($query) use (&$count, &$dataObs, &$countTotal) {
+            ->chunk(500, function ($query) use (&$countObs, &$countTotal, &$dataObs, &$facInicial, &$facFinal) {
                 foreach ($query as $key => $value) {
                     $f = facturacion::where('fc_numFac', intval($value->numero_factura))->first() ?? '#';
                     $countTotal += 1;
+                    ($facInicial == 0) ? $facInicial = $value->numero_factura : $facFinal = $value->numero_factura;
                     if ($f == '#') {
-                        $count = $count + 1;
+                        $countObs = $countObs + 1;
                         array_push($dataObs, $value);
                     }
                 }
             });
-
-
-
-        // return datatables()->toJson($fac1);
-        return response()->json(['status' => 'OK', 'data' => $count, 'obs' => $dataObs, 'countTotal' => $countTotal], 200);
+        return response()->json([
+            'status' => 'OK',
+            'countObs' => $countObs,
+            'countTotal' => $countTotal,
+            'facInicial' => $facInicial,
+            'facFinal' => $facFinal,
+            'dataObs' => $dataObs,
+        ], 200);
     }
 }

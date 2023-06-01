@@ -1,38 +1,39 @@
 const new_api_1 = new api_1('#form_conci_1', 'url');
 async function query_data_1(data = '') {
     const datos = downFormData('#form_conci_1', 'url')
-    const response= await new_api_1.conciliacion_1(datos)
-    console.log(response);
+    const response = await new_api_1.conciliacion_1(datos)
+    if (response.status != 'OK') {
+        notif(4, 'Error en conciliacion de facturas')
+        return
+    }
+    notif(1, 'Proceso Concluido.')
+
+    document.querySelector('#').innerHTML(` 
+    <p>
+        Total Facturas En DB-Facturador:${response.countTotal} <br>
+        Total Facturas En DB-Peaje: <br>
+        Total Facturas Observadas:${response.countObs} <br>
+        Factura Inicial: ${response.facInicial} | Factura Final: ${response.facFinal} 
+    </p>
+    `)
+
+    document.querySelector('#table_conciliacion').innerHTML(
+        response.dataObs.map(function (p, i) {
+            return h =
+                ` <tr>
+                <td style="text-align: center">${p.id}</td>
+                <td style="text-align: ">${p.numero_factura}</td>
+                <td style="text-align: left">
+                    ${p.estado_documento_fiscal} <br>
+                    ${p.codigo_integracion}<br>
+                    ${p.cufd} <br>
+                    ${p.cuf} 
+                </td>
+                <td style="text-align: ">${p.codigo_producto_sfe}</td>
+                <td style="text-align: ">Bs.- ${p.monto_total}</td>
+                <td style="text-align: ">${p.fecha_emision}</td>
+            </tr>
+            `
+        }).join(' ')
+    )
 }
-
-
-
-
-
-
-
-
-
-
-// $(document).ready(function () {
-//     // const table = $('#example2').DataTable({
-//     //     lengthChange: false,
-//     //     buttons: ['copy', 'excel', 'pdf', 'print']
-//     // });
-//     // table.buttons().container()
-//     //     .appendTo('#example2_wrapper .col-md-6:eq(0)');
-// });
-// document.querySelector('#form_conci_1').addEventListener('submit', e => {
-//     e.preventDefault();
-//     const table = $('#example2').DataTable({
-//         // serverSide: true,
-//         processing: true,
-//         lengthChange: false,
-//         buttons: ['copy', 'excel', 'pdf', 'print']
-//     });
-//     table.buttons().container()
-//         .appendTo('#example2_wrapper .col-md-6:eq(0)');
-//     table.ajax.url('conciliacion/filtro_1' + downFormData('#form_conci_1', 'url')).load();
-// })
-
-
