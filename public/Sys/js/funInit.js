@@ -203,3 +203,29 @@ callVisorPdf = (pdfCod64) => {
         return 'fail'
     }
 }
+
+function downFormData(id, tipo) {
+    const form = document.querySelector(id);
+    const datos = Object.fromEntries(new FormData(form));
+    const text = JSON.stringify(datos);
+    let response = ''; // Cambio const a let
+    const params = new URLSearchParams();
+    switch (tipo) {
+        case 'tex':
+            response = text;
+            break;
+        case 'obj':
+            response = datos;
+            break;
+        case 'url':
+            for (const key in datos) {
+                params.append(key, datos[key]);
+            }
+            response = '?' + params.toString();
+            break;
+        default:
+            response = 'no data'
+            break;
+    }
+    return response;
+}

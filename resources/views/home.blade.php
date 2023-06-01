@@ -415,6 +415,8 @@
     <!--app JS-->
     <script src="{{ asset('js/app.js') }}"></script>
     <script src="{{ asset('Sys/js/funInit.js') }}"></script>
+    <script src="{{ asset('Sys/js/api.js') }}"></script>
+    <script src="{{ asset('Sys/js/conciFac.js') }}"></script>
     {{-- <script src="{{asset('sonner/resources/js/funInit.js')}}"></script> --}}
 
 </body>

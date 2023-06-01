@@ -4,7 +4,8 @@
         <div class="card">
             <div class="card-body">
                 <div class="row">
-                    <form class="row g-3 needs-validation" id="form_conci_1" onsubmit="event.preventDefault();procesar_1(this)">
+                    <form class="row g-3 needs-validation" id="form_conci_1"
+                        onsubmit="event.preventDefault();query_data_1()">
                         <div class="col-md-2">
                             <label for="validationCustomUsername" class="form-label">Fecha inicio</label>
                             <div class="input-group has-validation"> <span class="input-group-text"
@@ -56,4 +57,4 @@
             </div>
         </div>
     </div>
-    <script src="{{ asset('Sys/js/conciFac.js') }}"></script>
+    {{-- <script src="{{ asset('Sys/js/conciFac.js') }}"></script> --}}

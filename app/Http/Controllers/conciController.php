@@ -24,28 +24,31 @@ class conciController extends Controller
             return response()->json(['status' => 'NOK'], 401);
         }
         $count = 0;
+        $countTotal = 0;
         $dataObs = [];
         $fac1 = DB::connection('sqlsrv_clic')->table('sfe_documento_fiscal as df')
             ->join('sfe_detalle_documento_fiscal  as ddf', 'df.id', 'ddf.id_sfe_documento_fiscal')
-            ->whereBetween('df.fecha_emision', ['2023-05-01', '2023-05-02'])
+            ->whereBetween('df.fecha_emision', ['2023-05-01', '2023-05-30'])
             ->where(function ($query) {
                 $query->where('ddf.codigo_producto_sfe', '99106')
                     ->orWhere('ddf.codigo_producto_sfe', '99102');
             })
+            // ->where('df.id', '<', '212400')
             ->orderBy('df.id', 'asc')
-            ->chunk(500, function ($query) use (&$count, &$dataObs) {
+            ->chunk(500, function ($query) use (&$count, &$dataObs, &$countTotal) {
                 foreach ($query as $key => $value) {
-                    $count = $count + 1;
-                    // $f = facturacion::where('fc_numFac', intval($value->numero_factura))->first() ?? '#';
-                    // if ($f == '#') {
-                    //     array_push($dataObs, $value);
-                    // }
+                    $f = facturacion::where('fc_numFac', intval($value->numero_factura))->first() ?? '#';
+                    $countTotal += 1;
+                    if ($f == '#') {
+                        $count = $count + 1;
+                        array_push($dataObs, $value);
+                    }
                 }
             });
 
 
 
-
-        return response()->json(['status' => 'OK', 'data' => $count, 'obs' => $dataObs], 200);
+        // return datatables()->toJson($fac1);
+        return response()->json(['status' => 'OK', 'data' => $count, 'obs' => $dataObs, 'countTotal' => $countTotal], 200);
     }
 }
