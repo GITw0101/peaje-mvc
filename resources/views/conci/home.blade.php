@@ -4,12 +4,12 @@
         <div class="card">
             <div class="card-body">
                 <div class="row">
-                    <form class="row g-3 needs-validation" onsubmit="event.preventDefault();procesar_1(this)">
+                    <form class="row g-3 needs-validation" id="form_conci_1" onsubmit="event.preventDefault();procesar_1(this)">
                         <div class="col-md-2">
                             <label for="validationCustomUsername" class="form-label">Fecha inicio</label>
                             <div class="input-group has-validation"> <span class="input-group-text"
                                     id="inputGroupPrepend"><i class="bx bx-calendar-alt"></i></span>
-                                <input type="date" class="form-control" id="f1"
+                                <input type="date" class="form-control" id="f1" name="f1"
                                     aria-describedby="inputGroupPrepend" required>
                             </div>
                         </div>
@@ -17,7 +17,7 @@
                             <label for="validationCustomUsername" class="form-label">Fecha Final</label>
                             <div class="input-group has-validation"> <span class="input-group-text"
                                     id="inputGroupPrepend"><i class="bx bx-calendar-alt"></i></span>
-                                <input type="date" class="form-control" id="f2"
+                                <input type="date" class="form-control" id="f2" name="f2"
                                     aria-describedby="inputGroupPrepend" required>
                             </div>
                         </div>
