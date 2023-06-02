@@ -22,7 +22,6 @@ async function query_data_1(data = '') {
             response.dataObs.map(function (p, i) {
                 return h =
                     ` <tr>
-                <td style="text-align: center">${p.id}</td>
                 <td style="text-align: ">${parseInt(p.numero_factura)}</td>
                 <td style="text-align: "><button class="btn btn-sm btn-danger" onclick=" fun_queryDataFac(${parseInt(p.numero_factura)})"> <i class=" fa fa-circle"></i> ? </button> </td>
                 <td style="text-align: left">

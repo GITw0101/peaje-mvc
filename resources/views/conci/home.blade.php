@@ -39,7 +39,6 @@
                     <table id="example2" class="table table-striped table-bordered">
                         <thead>
                             <tr>
-                                <th>ID</th>
                                 <th># FACTURA</th>
                                 <th><i class="bx bx-link-external"></i></th>
                                 <th>Codigos</th>
