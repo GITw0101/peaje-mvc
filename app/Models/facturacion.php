@@ -5,9 +5,11 @@ namespace App\Models;
 use Dompdf\Dompdf;
 use Illuminate\Http\Request;
 use PhpParser\Node\Stmt\TryCatch;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Support\Facades\Validator;
 
 class facturacion extends Model
 {
@@ -70,8 +72,7 @@ class facturacion extends Model
                 if ($turnoOrigin->fc_itTurno == false) {
                     $upfac = facturacion::where('id', $id)->update(['fc_estDocFis' => 'ANULADO']);
 
-                    $facMoto = facturacion::
-                        where('ca_idUsu', $turnoOrigin->t_idUsuario)
+                    $facMoto = facturacion::where('ca_idUsu', $turnoOrigin->t_idUsuario)
                         ->whereBetween('id', [$turnoOrigin->t_idFacturaIncio, $turnoOrigin->t_idFinal])
                         ->where('fc_tipo', 'm')
                         ->where(function ($query) {
@@ -80,8 +81,7 @@ class facturacion extends Model
                         })
                         ->count();
 
-                    $facVehiculo = facturacion::
-                        where('ca_idUsu', $turnoOrigin->t_idUsuario)
+                    $facVehiculo = facturacion::where('ca_idUsu', $turnoOrigin->t_idUsuario)
                         ->whereBetween('id', [$turnoOrigin->t_idFacturaIncio, $turnoOrigin->t_idFinal])
                         ->where('fc_tipo', 'v')
                         ->where(function ($query) {
@@ -129,5 +129,24 @@ class facturacion extends Model
         //  $pdf->stream('NaabolReporte.pdf', ['Attachment' => false]);
         $pdfBase64 = base64_encode($pdf->output());
         return response()->json(['status' => 'OK', 'pdf' => $pdfBase64], 200);
+    }
+    public function query_fatData(Request $request)
+    {
+        $validate = Validator::make($request->all(), [
+            'FN' => 'required|numeric',
+        ]);
+        if ($validate->fails()) {
+            return response()->json(['status' => 'NOK', 'mesaje' => $validate->errors()], 401);
+        }
+        try {
+            $factura = facturacion::where('fc_numFac', $request->input('FN'))
+                ->leftJoin('turnos', 'facturacions.fc_idTurnos', '=', DB::raw('CAST(turnos.id AS VARCHAR)'))
+                ->first()??'No Data';
+
+
+            return response()->json(['status' => 'OK', 'data' => $factura]);
+        } catch (\Throwable $th) {
+            return response()->json(['status' => 'NOK', 'mesaje' => $th], 401);
+        }
     }
 }

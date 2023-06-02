@@ -9,9 +9,7 @@ async function query_data_1(data = '') {
             return
         }
         sectoresCarga_1('e')
-
         notif(1, 'Proceso Concluido.')
-
         document.querySelector('#p_response_conciliacion').innerHTML = ` 
     <p>
         Total Facturas En DB-Facturador:${response.countTotal} <br>
@@ -20,13 +18,13 @@ async function query_data_1(data = '') {
         Factura Inicial: ${response.facInicial} | Factura Final: ${response.facFinal} 
     </p>
     `
-
         document.querySelector('#table_conciliacion').innerHTML =
             response.dataObs.map(function (p, i) {
                 return h =
                     ` <tr>
                 <td style="text-align: center">${p.id}</td>
-                <td style="text-align: ">${p.numero_factura}</td>
+                <td style="text-align: ">${parseInt(p.numero_factura)}</td>
+                <td style="text-align: "><button class="btn btn-sm btn-danger" onclick=" fun_queryDataFac(${parseInt(p.numero_factura)})"> <i class=" fa fa-circle"></i> ? </button> </td>
                 <td style="text-align: left">
                   <strong> Estado Documento Fiscal:</strong>  ${p.estado_documento_fiscal} <br>
                   <strong> Codigo Integracion:</strong> ${p.codigo_integracion}<br>
@@ -72,5 +70,22 @@ function sectoresCarga_1(tipo = 'd') {
 
         default:
             break;
+    }
+}
+
+async function fun_queryDataFac(id_fac) {
+    block_1(0)
+    try {
+        const datoFact = await new_api_1.dataFact_1(id_fac)
+        console.log(datoFact);
+        if (datoFact.data == 'No Data') {
+            notif(2, 'Verficado! Factura no registrada en DATA BASE-PEAJE.')
+            block_1(1)
+            return
+        }
+        notif(4, 'ALERTA! FACTURA OBSERVADA. "COMUNICARSE CON SISTEMAS"')
+    } catch (error) {
+        notif(5, 'Reintente Nuevamente');
+        console.log('Error=>' + error);
     }
 }

@@ -82,6 +82,7 @@ Route::controller(facturacion::class)->group(function () {
     Route::get('query_factura/{id}', 'queryDetalle_1');
     Route::get('query_anularFacuta', 'query_anularFacuta');
     Route::get('query_show_fac_anuladas', 'query_show_fac_anuladas');
+    Route::get('query_fatData','query_fatData');
 });
 Route::controller(turno::class)->group(function () {
     Route::get('query_turnoUser_1/{id}', 'query_turnoUser_1');

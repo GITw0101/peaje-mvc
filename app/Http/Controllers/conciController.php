@@ -43,7 +43,8 @@ class conciController extends Controller
                 'ddf.codigo_producto_sfe'
             )
             ->join('sfe_detalle_documento_fiscal  as ddf', 'df.id', 'ddf.id_sfe_documento_fiscal')
-            ->whereBetween('df.fecha_emision', [$request->input('f1'), $request->input('f2')])
+            ->whereDate('df.fecha_emision', '>=' ,$request->input('f1'))
+            ->whereDate('df.fecha_emision', '<=' ,$request->input('f2'))
             ->where(function ($query) {
                 $query->where('ddf.codigo_producto_sfe', '99106')
                     ->orWhere('ddf.codigo_producto_sfe', '99102');
@@ -53,7 +54,7 @@ class conciController extends Controller
                     ->orWhere('df.estado_documento_fiscal', 'VERIFICADO');
             })
             ->orderBy('df.id', 'asc')
-            ->chunk(500, function ($query) use (&$countObs, &$countTotal, &$dataObs, &$facInicial, &$facFinal,&$countPeaje) {
+            ->chunk(500, function ($query) use (&$countObs, &$countTotal, &$dataObs, &$facInicial, &$facFinal, &$countPeaje) {
                 foreach ($query as $key => $value) {
                     $f = facturacion::where('fc_numFac', intval($value->numero_factura))->first() ?? '#';
                     $countTotal += 1;
@@ -62,7 +63,7 @@ class conciController extends Controller
                         $countObs = $countObs + 1;
                         array_push($dataObs, $value);
                     } else {
-                        $countPeaje +=1;
+                        $countPeaje += 1;
                     }
                 }
             });

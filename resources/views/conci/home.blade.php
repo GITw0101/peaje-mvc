@@ -41,6 +41,7 @@
                             <tr>
                                 <th>ID</th>
                                 <th># FACTURA</th>
+                                <th><i class="bx bx-link-external"></i></th>
                                 <th>Codigos</th>
                                 <th>CODIGO PRODUCTO</th>
                                 <th>MONTO</th>
@@ -52,15 +53,6 @@
                                 <td colspan="6" style="text-align: center">-------#------</td>
                             </tr>
                         </tbody>
-                        <tfoot>
-                            <tr>
-                                <th>ID</th>
-                                <th>Codigos</th>
-                                <th>CODIGO PRODUCTO</th>
-                                <th>MONTO</th>
-                                <th>FECHA</th>
-                            </tr>
-                        </tfoot>
                     </table>
                 </div>
             </div>
