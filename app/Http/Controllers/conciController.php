@@ -25,11 +25,23 @@ class conciController extends Controller
         }
         $countObs = 0;
         $countTotal = 0;
+        $countPeaje = 0;
         $dataObs = [];
         $facInicial = 0;
         $facFinal = 0;
         DB::connection('sqlsrv_clic')->table('sfe_documento_fiscal as df')
-            ->select('df.id', 'df.numero_factura', 'ddf.id_sfe_documento_fiscal', 'df.fecha_emision', 'ddf.codigo_producto_sfe')
+            ->select(
+                'df.id',
+                'df.numero_factura',
+                'ddf.id_sfe_documento_fiscal',
+                'df.fecha_emision',
+                'df.codigo_integracion',
+                'df.cufd',
+                'df.cuf',
+                'df.monto_total',
+                'df.estado_documento_fiscal',
+                'ddf.codigo_producto_sfe'
+            )
             ->join('sfe_detalle_documento_fiscal  as ddf', 'df.id', 'ddf.id_sfe_documento_fiscal')
             ->whereBetween('df.fecha_emision', [$request->input('f1'), $request->input('f2')])
             ->where(function ($query) {
@@ -41,7 +53,7 @@ class conciController extends Controller
                     ->orWhere('df.estado_documento_fiscal', 'VERIFICADO');
             })
             ->orderBy('df.id', 'asc')
-            ->chunk(500, function ($query) use (&$countObs, &$countTotal, &$dataObs, &$facInicial, &$facFinal) {
+            ->chunk(500, function ($query) use (&$countObs, &$countTotal, &$dataObs, &$facInicial, &$facFinal,&$countPeaje) {
                 foreach ($query as $key => $value) {
                     $f = facturacion::where('fc_numFac', intval($value->numero_factura))->first() ?? '#';
                     $countTotal += 1;
@@ -49,6 +61,8 @@ class conciController extends Controller
                     if ($f == '#') {
                         $countObs = $countObs + 1;
                         array_push($dataObs, $value);
+                    } else {
+                        $countPeaje +=1;
                     }
                 }
             });
@@ -59,6 +73,7 @@ class conciController extends Controller
             'facInicial' => $facInicial,
             'facFinal' => $facFinal,
             'dataObs' => $dataObs,
+            'countPeaje' => $countPeaje,
         ], 200);
     }
 }

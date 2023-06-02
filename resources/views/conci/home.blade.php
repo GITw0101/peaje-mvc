@@ -22,18 +22,18 @@
                                     aria-describedby="inputGroupPrepend" required>
                             </div>
                         </div>
-                        <div class="col-md-2" style="position:relative">
+                        <div class="col-md-2" style="position:relative" id="sec_btn_1" >
                             <button class="btn btn-danger btn-sm" style="position:absolute; bottom:0;">Realizar
                                 Conciliación</button>
                         </div>
                     </form>
                 </div>
                 <hr>
-                <p>
+                <p id="p_response_conciliacion">
                     Total Facturas En DB-Facturador: <br>
                     Total Facturas En DB-Peaje: <br>
                     Total Facturas Observadas: <br>
-                    Factura Inicial: ### | Factura Final: ### 
+                    Factura Inicial: ### | Factura Final: ###
                 </p>
                 <div class="table-responsive">
                     <table id="example2" class="table table-striped table-bordered">
