@@ -54,7 +54,7 @@ class turno extends Model
     public function query_searchFac(Request $request)
     {
         $factura = facturacion::where('fc_numFac', $request->Input('num'))
-            ->whereDate('facturacions.created_at', $request->input('fec'))
+            // ->whereDate('facturacions.created_at', $request->input('fec'))
             ->join('users as u', 'u.id', 'facturacions.ca_idUsu')
             ->select('facturacions.*', 'u.name')
             ->first()

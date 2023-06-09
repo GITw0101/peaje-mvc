@@ -249,7 +249,7 @@ codFacturaAnulacion = 0
 BuscarFac = () => {
     numFac = document.querySelector('#a_numFac').value;
     fecFac = document.querySelector('#a_fechaFac').value;
-    fetch('query_searchFac?' + 'num=' + numFac + '&fec=' + fecFac)
+    fetch('query_searchFac?' + 'num=' + numFac )
         .then((response) => response.json())
         .then((data) => showRespFac(data))
         .catch((error) => console.log(error))
