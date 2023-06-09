@@ -3,11 +3,12 @@
 namespace App\Models;
 
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Eloquent\Model;
 use Symfony\Component\Console\Input\Input;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class turno extends Model
 {
@@ -55,8 +56,11 @@ class turno extends Model
     {
         $factura = facturacion::where('fc_numFac', $request->Input('num'))
             // ->whereDate('facturacions.created_at', $request->input('fec'))
+            ->leftJoin('turnos as t', function ($join) {
+                $join->on('facturacions.fc_idTurnos', '=', DB::raw('CAST(t.id AS varchar)'));
+            })
             ->join('users as u', 'u.id', 'facturacions.ca_idUsu')
-            ->select('facturacions.*', 'u.name')
+            ->select('facturacions.*', 'u.name','t.id as turno')
             ->first()
             ?? 'no-data';
         return response(['data' => $factura], 200);
