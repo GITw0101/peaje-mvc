@@ -193,7 +193,7 @@
                                     <div class="d-flex align-items-center">
                                         <div class="tab-icon"><i class='bx bx-microphone font-18 me-1'></i>
                                         </div>
-                                        <div class="tab-title">Anulacion</div>
+                                        <div class="tab-title">Factura \ Anulacion</div>
                                     </div>
                                 </a>
                             </li>
@@ -261,7 +261,9 @@
                                 <div class=" row">
                                     <div class="col-3">
                                         <input class=" form-control" type="number" id="a_numFac">
-                                        <button class="btn btn-block btn-danger btn-sm" onclick="BuscarFac()"><i
+                                        {{-- <input class=" form-control" type="date" id="a_fechaFac"> --}}
+                                        <hr>
+                                        <button class="btn btn-block btn-danger btn-sm " onclick="BuscarFac()"><i
                                                 class="bx bx-search"></i>
                                             Buscar</button>
                                     </div>

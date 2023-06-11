@@ -56,11 +56,11 @@ class turno extends Model
     {
         $factura = facturacion::where('fc_numFac', $request->Input('num'))
             // ->whereDate('facturacions.created_at', $request->input('fec'))
+            ->leftJoin('turnos as t', function ($join) {
+                $join->on('facturacions.fc_idTurnos', '=', DB::raw('CAST(t.id AS varchar)'));
+            })
             ->join('users as u', 'u.id', 'facturacions.ca_idUsu')
-            // ->leftJoin('turnos as t', 'facturacions.fc_idTurnos', 't.id')
-            // ->leftJoin("turnos as t", DB::raw('CAST(facturacions.fc_idTurnos AS varchar) = t.id'))
-            ->leftJoin('turnos', 'facturacions.fc_idTurnos', '=', DB::raw('CAST(turnos.id AS VARCHAR)'))
-            ->select('facturacions.*', 'u.name','u.CodUser')
+            ->select('facturacions.*', 'u.name','t.id as turno')
             ->first()
             ?? 'no-data';
         return response(['data' => $factura], 200);
