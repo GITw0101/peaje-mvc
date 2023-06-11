@@ -3,11 +3,12 @@
 namespace App\Models;
 
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Eloquent\Model;
 use Symfony\Component\Console\Input\Input;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class turno extends Model
 {
@@ -54,9 +55,12 @@ class turno extends Model
     public function query_searchFac(Request $request)
     {
         $factura = facturacion::where('fc_numFac', $request->Input('num'))
-            ->whereDate('facturacions.created_at', $request->input('fec'))
+            // ->whereDate('facturacions.created_at', $request->input('fec'))
             ->join('users as u', 'u.id', 'facturacions.ca_idUsu')
-            ->select('facturacions.*', 'u.name')
+            // ->leftJoin('turnos as t', 'facturacions.fc_idTurnos', 't.id')
+            // ->leftJoin("turnos as t", DB::raw('CAST(facturacions.fc_idTurnos AS varchar) = t.id'))
+            ->leftJoin('turnos', 'facturacions.fc_idTurnos', '=', DB::raw('CAST(turnos.id AS VARCHAR)'))
+            ->select('facturacions.*', 'u.name','u.CodUser')
             ->first()
             ?? 'no-data';
         return response(['data' => $factura], 200);

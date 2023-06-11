@@ -248,8 +248,7 @@ genReport = (tipo = 1) => {
 codFacturaAnulacion = 0
 BuscarFac = () => {
     numFac = document.querySelector('#a_numFac').value;
-    fecFac = document.querySelector('#a_fechaFac').value;
-    fetch('query_searchFac?' + 'num=' + numFac + '&fec=' + fecFac)
+    fetch('query_searchFac?' + 'num=' + numFac)
         .then((response) => response.json())
         .then((data) => showRespFac(data))
         .catch((error) => console.log(error))
@@ -266,7 +265,8 @@ showRespFac = (dat) => {
     var html = `
         Numero de Factura: <strong>${dat.data.fc_numFac}</strong><br>
         Fecha: <strong>${dat.data.fc_fechaEmi}</strong><br>
-        Usuario: <strong>${dat.data.name}</strong><br>
+        Turno: <strong>T-${dat.data.fc_idTurnos}</strong><br>
+        Usuario: <strong>${dat.data.name}</strong> | CodUsu:${dat.data.CodUser}<br>
         Detalle: <strong>${(dat.data.fc_tipo == 'm') ? 'Moto' : 'Auto'}</strong><br>
         Detalle: <strong ${estFac}>${dat.data.fc_estDocFis}</strong><br>
     `;

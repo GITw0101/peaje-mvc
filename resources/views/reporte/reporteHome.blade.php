@@ -261,8 +261,6 @@
                                 <div class=" row">
                                     <div class="col-3">
                                         <input class=" form-control" type="number" id="a_numFac">
-                                        <input class=" form-control" type="date" id="a_fechaFac">
-                                        <hr>
                                         <button class="btn btn-block btn-danger btn-sm" onclick="BuscarFac()"><i
                                                 class="bx bx-search"></i>
                                             Buscar</button>
