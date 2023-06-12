@@ -30,7 +30,6 @@
 </style>
 <div class="page-content">
     <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4">
-
         <div class="col">
             <div class="card radius-10 bg-gradient-moonlit">
                 <div class="card-body">
@@ -113,205 +112,296 @@
         </div>
 
     </div>
-    <!--end row-->
     <div class="row">
-
-        <div class="col-12 col-lg-6 col-xl-2 d-flex">
-            <div class="card radius-10 w-100">
-                <div class="card-header border-bottom bg-transparent">
-                    <div class="d-flex align-items-center">
-                        <div>
-                            <h5 class="mb-0">Personal Registrado</h5>
+        <div class=" col-sm-12 col-lg-12 col-xl-6">
+            <div class="card">
+                <div class=" card-header">
+                    <select name="" id="" class=" form-control form-control-sm"
+                        onchange="selct_turnos(this.value)">
+                        <option selected disabled>Seleccione Personal</option>
+                        @foreach ($data['users'] as $u)
+                            <option value="{{ $u->id }}">Cod: {{ $u->CodUser }} |
+                                <strong>{{ $u->name }}</strong>
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="card-body">
+                    <ul class="nav nav-tabs nav-primary" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link active" data-bs-toggle="tab" href="#primaryhome" role="tab"
+                                aria-selected="true">
+                                <div class="d-flex align-items-center">
+                                    <div class="tab-icon"><i class='bx bx-home font-18 me-1'></i>
+                                    </div>
+                                    <div class="tab-title">TURNOS</div>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link" data-bs-toggle="tab" href="#primaryprofile" role="tab"
+                                aria-selected="false">
+                                <div class="d-flex align-items-center">
+                                    <div class="tab-icon"><i class='bx bx-user-pin font-18 me-1'></i>
+                                    </div>
+                                    <div class="tab-title">GRAFICO</div>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="tab-content">
+                        <div class="tab-pane fade show active" id="primaryhome" role="tabpanel"
+                            style="overflow: auto; max-height: 300px;">
+                            <table class="table ">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">COD</th>
+                                        <th scope="col">CARRIL</th>
+                                        <th scope="col">FECHA</th>
+                                        <th scope="col">#F.:I/F</th>
+                                        <th scope="col">TOTAL</th>
+                                        <th scope="col">DETALLE</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="selct_turnos">
+                                    <tr>
+                                        <th scope="row">---</th>
+                                        <td>---</td>
+                                        <td>---</td>
+                                        <td>---</td>
+                                        <td>---</td>
+                                        <td>---</td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
-                        <div class="dropdown options ms-auto">
-                            <div class="dropdown-toggle dropdown-toggle-nocaret" data-bs-toggle="dropdown">
-                                <i class='bx bx-dots-horizontal-rounded'></i>
-                            </div>
+                        <div class="tab-pane fade" id="primaryprofile" role="tabpanel">
+                            <div id="cabezeraTab1Grafico"></div>
+                            <div id="grafico1"></div>
+                        </div>
+                        <div class="tab-pane fade" id="primarycontact" role="tabpanel">
+                            <p>Etsy mixtape wayfarers, ethical wes anderson tofu before they sold out mcsweeney's
+                                organic lomo retro fanny pack lo-fi farm-to-table readymade. Messenger bag gentrify
+                                pitchfork tattooed craft beer, iphone skateboard locavore carles etsy salvia banksy
+                                hoodie helvetica. DIY synth PBR banksy irony. Leggings gentrify squid 8-bit cred
+                                pitchfork. Williamsburg banh mi whatever gluten-free, carles pitchfork biodiesel fixie
+                                etsy retro mlkshk vice blog. Scenester cred you probably haven't heard of them, vinyl
+                                craft beer blog stumptown. Pitchfork sustainable tofu synth chambray yr.</p>
                         </div>
                     </div>
                 </div>
-                <ul class="list-group list-group-flush review-list">
-                    @foreach ($data['users'] as $u)
-                        <li class="list-group-item bg-transparent">
-                            <div class="d-flex align-items-center">
-                                <div class=" align-items-center" aling="rigth">
-                                    <button class="btn btn-facebook right"
-                                        onclick="selct_turnos({{ $u->id }})"><i
-                                            class="bx bx-arrow-to-right"></i></button>
-                                </div>
-                                <div class="ms-3">
-                                    <h6 class="mb-0">Cod: {{ $u->CodUser }} <span style="font-size: 11px">|
-                                            IdSis:{{ $u->id }}</span>
-                                    </h6>
-                                    <p class="mb-0 small-font" id="datU-{{ $u->id }}">{{ $u->name }}
-                                    </p>
-                                </div>
-                            </div>
-                        </li>
-                    @endforeach
-                </ul>
             </div>
         </div>
-        <div class="col-12 col-lg-6 col-xl-6 d-flex">
-            <div class="col">
-                <div class="card">
-                    <div class="card-body">
-                        <ul class="nav nav-tabs nav-success" role="tablist">
-                            <li class="nav-item" role="presentation">
-                                <a class="nav-link active" data-bs-toggle="tab" href="#tab1" role="tab"
-                                    aria-selected="true">
-                                    <div class="d-flex align-items-center">
-                                        <div class="tab-icon"><i class='bx bx-home font-18 me-1'></i>
-                                        </div>
-                                        <div class="tab-title">Detalle de turnos</div>
+        <div class=" col-sm-12 col-lg-12 col-xl-6">
+            <div class=" card">
+                <div class=" card-body">
+                    <div class=" row">
+                        <div class=" col-12 row">
+                            <p>Reporte genral de turnos </p>
+                            <div class="input-group">
+                                <button class="btn btn-dark btn-sm btn-block" onclick="genReport()">Reporte de
+                                    turnos</button>
+                                <input type="date" aria-label="First name" id="inp_report_f1"
+                                    class="form-control form-control-sm">
+                                <input type="date" aria-label="First name" id="inp_report_f2"
+                                    class="form-control form-control-sm">
+                            </div>
+                            <hr>
+                            <p>Informa de Facturas Anuladas</p>
+                            <div class="input-group">
+                                <button class="btn btn-dark btn-sm" onclick="query_reportAnulacionFact()">R.
+                                    F./Anuladas</button>
+                                <input type="date" aria-label="First name" id="inp_report_A_f1"
+                                    class="form-control form-control-sm">
+                                <input type="date" aria-label="First name" id="inp_report_A_f2"
+                                    class="form-control form-control-sm">
+                            </div>
+                            <hr>
+                            <p style="color: red">Anulacion de Facturas</p>
+                            <div class="input-group">
+                                <button class="btn btn-danger btn-sm" onclick="BuscarFac()"><i
+                                        class=" bx bx-search"></i>Buscar
+                                    Facturas</button>
+                                <input type="number" aria-label="First name" id="a_numFac"
+                                    class="form-control form-control-sm">
+                                <button class="btn btn-danger btn-sm" onclick="AnularFac()"><i
+                                        class=" bx bx-band-aid"></i> Anular
+                                    Factura</button>
+                            </div>
+                            <hr>
+                            <p id="contFacAnulacion">
+                                Numero de Factura: <strong>---</strong><br>
+                                Fecha: <strong>---</strong><br>
+                                Usuario: <strong>---</strong><br>
+                                Turno: <strong>---</strong><br>
+                                Detalle: <strong>---</strong><br>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row" hidden>
+    <div class="col-12 col-lg-6  d-flex">
+        <div class="card radius-10 w-100">
+            <div class="card-header border-bottom bg-transparent">
+                <div class="d-flex align-items-center">
+                    <div>
+                        <h5 class="mb-0">Personal Registrado</h5>
+                    </div>
+                    <div class="dropdown options ms-auto">
+                        <div class="dropdown-toggle dropdown-toggle-nocaret" data-bs-toggle="dropdown">
+                            <i class='bx bx-dots-horizontal-rounded'></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <ul class="list-group list-group-flush review-list">
+                @foreach ($data['users'] as $u)
+                    <li class="list-group-item bg-transparent">
+                        <div class="d-flex align-items-center">
+                            <div class=" align-items-center" aling="rigth">
+                                <button class="btn btn-facebook right" onclick="selct_turnos({{ $u->id }})"><i
+                                        class="bx bx-arrow-to-right"></i></button>
+                            </div>
+                            <div class="ms-3">
+                                <h6 class="mb-0">Cod: {{ $u->CodUser }} <span style="font-size: 11px">|
+                                        IdSis:{{ $u->id }}</span>
+                                </h6>
+                                <p class="mb-0 small-font" id="datU-{{ $u->id }}">{{ $u->name }}
+                                </p>
+                            </div>
+                        </div>
+                    </li>
+                @endforeach
+            </ul>
+        </div>
+    </div>
+    <div class="col-12 col-lg-6  d-flex">
+        <div class="col">
+            <div class="card">
+                <div class="card-body">
+                    <ul class="nav nav-tabs nav-success" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link active" data-bs-toggle="tab" href="#tab1" role="tab"
+                                aria-selected="true">
+                                <div class="d-flex align-items-center">
+                                    <div class="tab-icon"><i class='bx bx-home font-18 me-1'></i>
                                     </div>
-                                </a>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <a class="nav-link" data-bs-toggle="tab" href="#tab2" role="tab"
-                                    aria-selected="false">
-                                    <div class="d-flex align-items-center">
-                                        <div class="tab-icon"><i class='bx bx-user-pin font-18 me-1'></i>
-                                        </div>
-                                        <div class="tab-title">Grafico</div>
-                                    </div>
-                                </a>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <a class="nav-link" data-bs-toggle="tab" href="#tab3" role="tab"
-                                    aria-selected="false">
-                                    <div class="d-flex align-items-center">
-                                        <div class="tab-icon"><i class='bx bx-user-pin font-18 me-1'></i>
-                                        </div>
-                                        <div class="tab-title">Exportar / Imprimir</div>
-                                    </div>
-                                </a>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <a class="nav-link" data-bs-toggle="tab" href="#tab4" role="tab"
-                                    aria-selected="false">
-                                    <div class="d-flex align-items-center">
-                                        <div class="tab-icon"><i class='bx bx-microphone font-18 me-1'></i>
-                                        </div>
-                                        <div class="tab-title">Factura \ Anulacion</div>
-                                    </div>
-                                </a>
-                            </li>
-                        </ul>
-                        <div class="tab-content py-3">
-                            <div class="tab-pane fade show active" id="tab1" role="tabpanel">
-                                <div id="cabezeraTab1Turno"></div>
-
-                                <div class="tabla-scroll_1">
-                                    <table class=" table  table-striped ">
-                                        <thead>
-                                            <tr>
-                                                <th scope="col">COD</th>
-                                                <th scope="col">CARRIL</th>
-                                                <th scope="col">FECHA</th>
-                                                <th scope="col">#F.:I/F</th>
-                                                <th scope="col">TOTAL</th>
-                                                <th scope="col">DETALLE</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="selct_turnos">
-                                            <tr>
-                                                <th scope="row">---</th>
-                                                <td>---</td>
-                                                <td>---</td>
-                                                <td>---</td>
-                                                <td>---</td>
-                                                <td>---</td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-
+                                    <div class="tab-title">Detalle de turnos</div>
                                 </div>
+                            </a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link" data-bs-toggle="tab" href="#tab2" role="tab"
+                                aria-selected="false">
+                                <div class="d-flex align-items-center">
+                                    <div class="tab-icon"><i class='bx bx-user-pin font-18 me-1'></i>
+                                    </div>
+                                    <div class="tab-title">Grafico</div>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link" data-bs-toggle="tab" href="#tab3" role="tab"
+                                aria-selected="false">
+                                <div class="d-flex align-items-center">
+                                    <div class="tab-icon"><i class='bx bx-user-pin font-18 me-1'></i>
+                                    </div>
+                                    <div class="tab-title">Exportar / Imprimir</div>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link" data-bs-toggle="tab" href="#tab4" role="tab"
+                                aria-selected="false">
+                                <div class="d-flex align-items-center">
+                                    <div class="tab-icon"><i class='bx bx-microphone font-18 me-1'></i>
+                                    </div>
+                                    <div class="tab-title">Factura \ Anulacion</div>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="tab-content py-3">
+                        <div class="tab-pane fade show active" id="tab1" role="tabpanel">
+                            <div id="cabezeraTab1Turno"></div>
+
+                            <div class="tabla-scroll_1">
+                                <table class=" table  table-striped ">
+
+                                </table>
+
                             </div>
-                            <div class="tab-pane fade" id="tab2" role="tabpanel">
-                                <div id="cabezeraTab1Grafico"></div>
-                                <div id="grafico1"></div>
-                            </div>
-                            <div class="tab-pane fade" id="tab3" role="tabpanel">
-                                <div class=" row">
-                                    <div class=" col-6 row">
-                                        <div class=" col-6">
-                                            <p>Fecha Inicial</p>
-                                            <input class=" form-control" type="date" id="inp_report_f1">
-                                        </div>
-                                        <div class=" col-6">
-                                            <p>Fecha Inicial</p>
-                                            <input class=" form-control" type="date" id="inp_report_f2">
-                                        </div>
-                                        <button class=" btn btn-block btn-facebook btn-sm"
-                                            onclick="genReport()">Visualizar</button>
-                                        <button class=" btn btn-block btn-danger btn-sm"
-                                            onclick="query_reportAnulacionFact()">Visualizar Reporte de FACTURAS
-                                            ANULADAS</button>
+                        </div>
+                        <div class="tab-pane fade" id="tab2" role="tabpanel">
+
+                        </div>
+                        <div class="tab-pane fade" id="tab3" role="tabpanel">
+                            <div class=" row">
+                                <div class=" col-6 row">
+                                    <div class=" col-6">
+                                        <p>Fecha Inicial</p>
+                                        <input class=" form-control" type="date" id="inp_report_f1">
                                     </div>
                                     <div class=" col-6">
-                                        <input class=" form-control" type="date" id="inp_report_dia">
-                                        <button class="btn btn-facebook" onclick="genReport(2)">Visualizar reporte de
-                                            turnos diario</button>
+                                        <p>Fecha Inicial</p>
+                                        <input class=" form-control" type="date" id="inp_report_f2">
                                     </div>
+                                    <button class=" btn btn-block btn-facebook btn-sm"
+                                        onclick="genReport()">Visualizar</button>
+                                    <button class=" btn btn-block btn-danger btn-sm"
+                                        onclick="query_reportAnulacionFact()">Visualizar Reporte de FACTURAS
+                                        ANULADAS</button>
+                                </div>
+                                <div class=" col-6">
+                                    <input class=" form-control" type="date" id="inp_report_dia">
+                                    <button class="btn btn-facebook" onclick="genReport(2)">Visualizar reporte de
+                                        turnos diario</button>
                                 </div>
                             </div>
-                            <div class="tab-pane fade" id="tab4" role="tabpanel">
-                                <p>Ingrese la Fecha y Numero de Factura</p>
-                                <div class=" row">
-                                    <div class="col-3">
-                                        <input class=" form-control" type="number" id="a_numFac">
-                                        {{-- <input class=" form-control" type="date" id="a_fechaFac"> --}}
-                                        <hr>
-                                        <button class="btn btn-block btn-danger btn-sm " onclick="BuscarFac()"><i
-                                                class="bx bx-search"></i>
-                                            Buscar</button>
-                                    </div>
-                                    <div class="col-9">
-                                        <p id="contFacAnulacion">
-                                            Numero de Factura: <strong>---</strong><br>
-                                            Fecha: <strong>---</strong><br>
-                                            Usuario: <strong>---</strong><br>
-                                            Turno: <strong>---</strong><br>
-                                            Detalle: <strong>---</strong><br>
-                                        </p>
-                                        <hr>
-                                        <button class="btn btn-danger btn-sm" onclick="AnularFac()">Confirmar
-                                            Anulación</button>
-                                    </div>
+                        </div>
+                        <div class="tab-pane fade" id="tab4" role="tabpanel">
+                            <p>Ingrese la Fecha y Numero de Factura</p>
+                            <div class=" row">
+                                <div class="col-3">
+                                    <input class=" form-control" type="number" id="a_numFac">
+                                    {{-- <input class=" form-control" type="date" id="a_fechaFac"> --}}
+                                    <hr>
+                                    <button class="btn btn-block btn-danger btn-sm " onclick="BuscarFac()"><i
+                                            class="bx bx-search"></i>
+                                        Buscar</button>
+                                </div>
+                                <div class="col-9">
+                                    <p id="contFacAnulacion">
+                                        Numero de Factura: <strong>---</strong><br>
+                                        Fecha: <strong>---</strong><br>
+                                        Usuario: <strong>---</strong><br>
+                                        Turno: <strong>---</strong><br>
+                                        Detalle: <strong>---</strong><br>
+                                    </p>
+                                    <hr>
+                                    <button class="btn btn-danger btn-sm" onclick="AnularFac()">Confirmar
+                                        Anulación</button>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-
         </div>
-        <div class="col-12 col-lg-6 col-xl-4 d-flex">
-            <div class="card">
-                <div class="card-body ">
-                    <table class="table table-striped table-list-factura" style="width: 500px" id="histFact">
-                        <thead class="table-light">
-                            <tr>
-                                <th>FECHA</th>
-                                <th>TIPO</th>
-                                <th>URL</th>
-                                <th>#</th>
-                                <th>EST</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                        </tbody>
-                    </table>
-                </div>
+
+    </div>
+    <div class="col-12 col-lg-6  d-flex">
+        <div class="card">
+            <div class="card-body ">
+
             </div>
         </div>
-
     </div>
-    <div class="card radius-10">
-
-    </div>
-
+</div>
 </div>
 <div class="modal fade" id="md_pdf1" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-xl">
@@ -327,6 +417,31 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                 <button type="button" class="btn btn-primary">Save changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="md_facturas_list" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Facturas Emitidas</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <table class="table table-striped table-list-factura" id="histFact">
+                    <thead class="table-light">
+                        <tr>
+                            <th>FECHA</th>
+                            <th>TIPO</th>
+                            <th>URL</th>
+                            <th>#</th>
+                            <th>EST</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
