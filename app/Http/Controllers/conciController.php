@@ -43,8 +43,9 @@ class conciController extends Controller
                 'ddf.codigo_producto_sfe'
             )
             ->join('sfe_detalle_documento_fiscal  as ddf', 'df.id', 'ddf.id_sfe_documento_fiscal')
-            ->whereDate('df.fecha_emision', '>=' ,$request->input('f1'))
-            ->whereDate('df.fecha_emision', '<=' ,$request->input('f2'))
+            // ->whereDate('df.fecha_emision', '>=', $request->input('f1'))
+            // ->whereDate('df.fecha_emision', '<=', $request->input('f2'))
+            ->whereBetween('df.fecha_emision', [$request->input('f1'), $request->input('f2').'23:59'])
             ->where(function ($query) {
                 $query->where('ddf.codigo_producto_sfe', '99106')
                     ->orWhere('ddf.codigo_producto_sfe', '99102');

@@ -216,28 +216,31 @@
                                 <input type="date" aria-label="First name" id="inp_report_A_f2"
                                     class="form-control form-control-sm">
                             </div>
-                            <hr>
-                            <p style="color: red">Anulacion de Facturas</p>
-                            <div class="input-group">
-                                <button class="btn btn-danger btn-sm" onclick="BuscarFac()"><i
-                                        class=" bx bx-search"></i>Buscar
-                                    Facturas</button>
-                                <input type="number" aria-label="First name" id="a_numFac"
-                                    class="form-control form-control-sm">
-                                <button class="btn btn-danger btn-sm" onclick="AnularFac()"><i
-                                        class=" bx bx-band-aid"></i> Anular
-                                    Factura</button>
-                            </div>
-                            <hr>
-                            <p id="contFacAnulacion">
-                                Numero de Factura: <strong>---</strong><br>
-                                Fecha: <strong>---</strong><br>
-                                Usuario: <strong>---</strong><br>
-                                Turno: <strong>---</strong><br>
-                                Detalle: <strong>---</strong><br>
-                            </p>
                         </div>
                     </div>
+                </div>
+            </div>
+            <div class=" card">
+                <div class=" card-body">
+                    <p style="color: red">Anulacion de Facturas</p>
+                    <div class="input-group">
+                        <button class="btn btn-danger btn-sm" onclick="BuscarFac()"><i
+                                class=" bx bx-search"></i>Buscar
+                            Facturas</button>
+                        <input type="number" aria-label="First name" id="a_numFac"
+                            class="form-control form-control-sm">
+                        <button class="btn btn-danger btn-sm" onclick="AnularFac()"><i class=" bx bx-band-aid"></i>
+                            Anular
+                            Factura</button>
+                    </div>
+                    <hr>
+                    <p id="contFacAnulacion">
+                        Numero de Factura: <strong>---</strong><br>
+                        Fecha: <strong>---</strong><br>
+                        Usuario: <strong>---</strong><br>
+                        Turno: <strong>---</strong><br>
+                        Detalle: <strong>---</strong><br>
+                    </p>
                 </div>
             </div>
         </div>

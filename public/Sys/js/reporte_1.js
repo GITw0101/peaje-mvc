@@ -326,8 +326,8 @@ async function fetchAnuladas(data) {
 
 
 function query_reportAnulacionFact() {
-    fi = document.getElementById('inp_report_f1').value;
-    ff = document.getElementById('inp_report_f2').value;
+    fi = document.getElementById('inp_report_A_f1').value;
+    ff = document.getElementById('inp_report_A_f2').value;
     if (fi == '' || ff == '') {
         notif(2, 'Info!. Complete rango de Fechas')
         return
