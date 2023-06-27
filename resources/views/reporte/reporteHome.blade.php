@@ -212,7 +212,7 @@
                                 <button class="btn btn-dark btn-sm" onclick="query_reportAnulacionFact()">R.
                                     F./Anuladas</button>
                                 <input type="date" aria-label="First name" id="inp_report_A_f1"
-                                    class="form-control form-control-sm">
+                                    class="form-control form-control-sm">n
                                 <input type="date" aria-label="First name" id="inp_report_A_f2"
                                     class="form-control form-control-sm">
                             </div>
