@@ -184,6 +184,25 @@
                             accesskey="W">FACTURAR MOTO</button>
                     </div>
                 </div>
+                <div class="col">
+                    <div class="card radius-10 bg-gradient-moonlit">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div>
+                                    <p class="mb-0 text-white" id="cantMo">Sindicato</p>
+                                    <h4 class="my-1 text-white" id="text_fact_sind" style="font-size: 1em">
+                                        <strong style="font-size: 2em"> Total: {{ $sindCant }}</strong><br>
+                                        NRO.FAC.: {{$sindFacNum }}
+                                    </h4>
+                                </div>
+                                <div class="text-white ms-auto font-35"><i class='bx bx-cycling' id="ico_mot"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <button class=" btn btn-block btn-warning" onclick="btn_emFac('C')" id="btn_fac_sindicato"
+                            accesskey="W">FACTURAR SINDICATO</button>
+                    </div>
+                </div>
                 <div class="col" id="miDiv">
                     <div class="card-body">
                         <h5 class="card-title">Ultimas Facturas Emitidas</h5>

@@ -66,6 +66,21 @@ class TarifaController extends Controller
                     ->orWhere('fc_estDocFis', 'FACTURA_GENERADO');
             })
             ->first()['fc_numFac'] ?? "---";
+        $sindCant = facturacion::where('ca_idUsu', Auth::user()->id)
+            ->where('id', '>', $idUltimaFactura)
+            ->where('fc_tipo', 's')->where(function ($query) {
+                $query->where('fc_estDocFis', 'VERIFICADO')
+                    ->orWhere('fc_estDocFis', 'FACTURA_GENERADO');
+            })
+            ->count('id');
+        $sindFacNum = facturacion::where('ca_idUsu', Auth::user()->id)
+            ->latest('created_at')
+            ->where('id', '>', $idUltimaFactura)
+            ->where('fc_tipo', 's')->where(function ($query) {
+                $query->where('fc_estDocFis', 'VERIFICADO')
+                    ->orWhere('fc_estDocFis', 'FACTURA_GENERADO');
+            })
+            ->first()['fc_numFac'] ?? "---";
         $ultimasFacturas = facturacion::latest('created_at')
             ->where('ca_idUsu', Auth::user()->id)
             ->select('fc_idDoc', 'fc_numFac', 'fc_tipo')
@@ -81,6 +96,8 @@ class TarifaController extends Controller
             "vehiFacNum" => $vehiFacNum,
             "motoCant" => $motoCant,
             "motoFacNum" => $motoFacNum,
+            "sindCant" => $sindCant,
+            "sindFacNum" => $sindFacNum,
             "ultimas" => $ultimasFacturas,
         ];
         return response()->view('tarifa.home', $datos);

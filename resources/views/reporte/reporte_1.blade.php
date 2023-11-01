@@ -91,13 +91,18 @@
     <table style="width: 100%;border-collapse:collapse">
         <thead class="datos_cabezera">
             <tr class="cont_tableHead1">
-                <th colspan="2"></th>
+                <th colspan="3"></th>
                 <th colspan="2">MOTOS - Bs.- {{ env('ENT_COSTO_MOTO') }}</th>
                 <th colspan="2">AUTOS - Bs.- {{ env('ENT_COSTO_AUTO') }}</th>
+                <th colspan="2">SINDICATO - Bs.- {{ env('ENT_COSTO_SIND') }}</th>
+
             </tr>
             <tr>
                 <th>CARRIL</th>
+                <th>FECHA</th>
                 <th>USUARIO</th>
+                <th>CANTIDAD</th>
+                <th>EFECTIVO</th>
                 <th>CANTIDAD</th>
                 <th>EFECTIVO</th>
                 <th>CANTIDAD</th>
@@ -110,6 +115,8 @@
             $ta2 = 0;
             $tm1 = 0;
             $tm2 = 0;
+            $ts1 = 0;
+            $ts2 = 0;
             $usu = null;
             ?>
 
@@ -117,11 +124,13 @@
                 @if ($usu != $t->ca_idUsu)
                     @if (!is_null($usu))
                         <tr style="background-color: black;color:white">
-                            <td colspan="2">TOTAL BS.- </td>
+                            <td colspan="3">TOTAL BS.- </td>
                             <td>{{ $tm1 }}</td>
                             <td>Bs.- {{ $tm2 }}</td>
                             <td>{{ $ta1 }}</td>
                             <td>Bs.- {{ $ta2 }}</td>
+                            <td>{{ $ts1 }}</td>
+                            <td>Bs.- {{ $ts2 }}</td>
                         </tr>
                     @endif
                     <?php
@@ -129,16 +138,21 @@
                     $ta2 = 0;
                     $tm1 = 0;
                     $tm2 = 0;
+                    $ts1 = 0;
+                    $ts2 = 0;
                     $usu = $t->ca_idUsu;
                     ?>
                 @endif
                 <tr>
                     <td>{{ $t->t_carril }}</td>
+                    <td>{{ $t->fecha_1 }}</td>
                     <td>{{ $t->name }}</td>
                     <td>{{ $t->motoCant }}</td>
                     <td>Bs.- {{ $t->motoTotal }}</td>
                     <td>{{ $t->autoCant }}</td>
                     <td>Bs.- {{ $t->autoTotal }}</td>
+                    <td>{{ $t->sindCant }}</td>
+                    <td>Bs.- {{ $t->sindTotal }}</td>
                 </tr>
 
                 <?php
@@ -146,25 +160,33 @@
                 $ta2 += intval($t->autoTotal);
                 $tm1 += intval($t->motoCant);
                 $tm2 += intval($t->motoTotal);
+                $ts1 += intval($t->sindCant);
+                $ts2 += intval($t->sindTotal);
+                
                 ?>
             @endforeach
             @if (!is_null($usu))
                 <tr style="background-color: black;color:white">
-                    <td colspan="2">TOTAL BS.- </td>
+                    <td colspan="3">TOTAL BS.- </td>
                     <td>{{ $tm1 }}</td>
                     <td>Bs.- {{ $tm2 }}</td>
                     <td>{{ $ta1 }}</td>
                     <td>Bs.- {{ $ta2 }}</td>
+                    <td>{{ $ts1 }}</td>
+                    <td>Bs.- {{ $ts2 }}</td>
                 </tr>
             @endif
         </tbody>
+        <hr>
         <tfoot class="datos_1">
             <tr style="background-color: black;color:white">
-                <td colspan="2">TOTAL</td>
+                <td colspan="3" >RECAUDACIÓN TOTAL: </td>
                 <td>{{ $TM_1 }}</td>
                 <td>Bs.- {{ $TM_2 }}</td>
                 <td>{{ $TA_1 }}</td>
                 <td>Bs.- {{ $TA_2 }}</td>
+                <td>{{ $TS_1 }}</td>
+                <td>Bs.- {{ $TS_2 }}</td>
             </tr>
         </tfoot>
     </table>

@@ -107,21 +107,36 @@ function entFac_1(data, tipo) {
     // $('#ico_car').attr('class', 'bx bx-car');
     // $('#ico_mot').attr('class', 'bx bx-cycling');
     if (tipo == 'A') {
-        $('#text_fact_auto').html(`<strong style="font-size: 2em"> Total:${data['cantidad']} </strong><br>
-        NRO.FAC.: ${data['nrofactura']}`);
     } else {
-        $('#text_fact_moto').html(`<strong style="font-size: 2em"> Total:${data['cantidad']} </strong><br>
-        NRO.FAC.: ${data['nrofactura']}`);
+    }
+    switch (tipo) {
+        case "A":
+            $('#text_fact_auto').html(`<strong style="font-size: 2em"> Total:${data['cantidad']} </strong><br>
+            NRO.FAC.: ${data['nrofactura']}`);
+            break;
+        case "B":
+            $('#text_fact_moto').html(`<strong style="font-size: 2em"> Total:${data['cantidad']} </strong><br>
+                NRO.FAC.: ${data['nrofactura']}`);
+            break;
+        case "C":
+            $('#text_fact_sind').html(`<strong style="font-size: 2em"> Total:${data['cantidad']} </strong><br>
+                NRO.FAC.: ${data['nrofactura']}`);
+            break;
+
     }
 }
 blockOnOff = (est, tipo) => {
     est_btnAuto = document.getElementById('btn_fac_auto');
     est_btnMoto = document.getElementById('btn_fac_moto');
+    est_btnSindicato = document.getElementById('btn_fac_sindicato');
+
     (est == 0) ? jsShowWindowLoad() : $("#WindowLoad").remove();
     (tipo == "A" && est == 0) ? est_btnAuto.disabled = true : est_btnAuto.disabled = false;
     (tipo == "A" && est == 0) ? $('#ico_car').attr('class', 'icono bx bx-sync') : $('#ico_car').attr('class', 'bx bx-car');
     (tipo == "B" && est == 0) ? est_btnMoto.disabled = true : est_btnMoto.disabled = false;
     (tipo == "B" && est == 0) ? $('#ico_mot').attr('class', 'icono bx bx-sync') : $('#ico_mot').attr('class', 'bx bx-cycling');
+    (tipo == "C" && est == 0) ? est_btnSindicato.disabled = true : est_btnSindicato.disabled = false;
+    (tipo == "C" && est == 0) ? $('#ico_mot').attr('class', 'icono bx bx-sync') : $('#ico_mot').attr('class', 'bx bx-cycling');
 }
 
 histFact = (idFfac, nroFac, tipo) => {

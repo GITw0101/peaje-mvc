@@ -181,7 +181,8 @@
                 "render": function(data, type, full, meta) {
                     return ttbody =
                         'VEHICULOS:' + full.vehiculo + '<br/> ' +
-                        'MOTOS: ' + full.moto + '<br/> '
+                        'MOTOS: ' + full.moto + '<br/> '+
+                        'SINDICATO: ' + full.sind + '<br/> '
                 }
             },
             {

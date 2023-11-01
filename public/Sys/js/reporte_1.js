@@ -43,8 +43,12 @@ table = $('#histFact').DataTable({
             text = '---'
             if (full.fc_tipo == 'm') {
                 text = 'moto'
-            } if (full.fc_tipo == 'v') {
+            } 
+            if (full.fc_tipo == 'v') {
                 text = 'Auto'
+            }
+            if (full.fc_tipo == 's') {
+                text = 'Sindicato'
             }
             return text
         }
@@ -268,7 +272,7 @@ showRespFac = (dat) => {
         Numero de Factura: <strong>${dat.data.fc_numFac}</strong><br>
         Fecha: <strong>${dat.data.fc_fechaEmi}</strong><br>
         Usuario: <strong>${dat.data.name}</strong><br>
-        Tipo: <strong>${(dat.data.fc_tipo == 'm') ? 'Moto' : 'Auto'}</strong><br>
+        Tipo: <strong>${(dat.data.fc_tipo == 'm') ? 'Moto' : (dat.data.fc_tipo==='s')?'Sindicato':'Auto'}</strong><br>
         Turno: <strong> T-${dat.data.turno ?? '#'}</strong><br>
         Detalle: <strong ${estFac}>${dat.data.fc_estDocFis}</strong><br>
     `;

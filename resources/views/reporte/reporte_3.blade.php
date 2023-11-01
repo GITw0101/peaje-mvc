@@ -61,7 +61,12 @@
         - MOTOS: <br>
         * Total Facturas: {{ $tm }}<br>
         * Total Bs.- {{ $tm * env('ENT_COSTO_MOTO') }}<br>
-        TOTAL RECAUDADO: {{ $ta * env('ENT_COSTO_AUTO') + $tm * env('ENT_COSTO_MOTO') }}<br>
+        <br>
+        -SINDICATO: <br>
+        * Total Facturas: {{ $ts }}<br>
+        * Total Bs.- {{ $ts * env('ENT_COSTO_SIND') }}<br>
+
+        TOTAL RECAUDADO: {{ ($ta * env('ENT_COSTO_AUTO')) + ($tm * env('ENT_COSTO_MOTO'))+($ts*env('ENT_COSTO_SIND')) }}<br>
     </div>
     </p>
     <hr>

@@ -37,8 +37,8 @@ class turno extends Model
             } else {
                 $turnos[$key]['data'] = ($value->t_data != null) ? get_object_vars(json_decode($value->t_data)) : ['vehiculo' => 0, 'moto' => 0];
             }
-            $moto = ($turnos[$key]['data']['moto'] ?? 0) * (env('ENT_COSTO_MOTO') ?? 1);
-            $vehiculo = ($turnos[$key]['data']['vehiculo'] ?? 0) * (env('ENT_COSTO_AUTO') ?? 1);
+            $moto = intval($turnos[$key]['data']['moto'] ?? 0) * intval(env('ENT_COSTO_MOTO') ?? 1);
+            $vehiculo = intval($turnos[$key]['data']['vehiculo'] ?? 0) * intval(env('ENT_COSTO_AUTO') ?? 1);
 
             $data[$key]['datmoto'] = ($turnos[$key]['data']['moto'] ?? 0) . '-> Bs.- ' . $moto;
             $data[$key]['datauto'] = ($turnos[$key]['data']['vehiculo'] ?? 0) . '-> Bs.- ' . $vehiculo;

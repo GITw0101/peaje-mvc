@@ -35,6 +35,12 @@ class FacturacionController extends Controller
     {
         $costo_auto = env('ENT_COSTO_AUTO');
         $cost_moto = env('ENT_COSTO_MOTO');
+        $cost_sind=env('ENT_COSTO_SIND');
+        $costo= new stdClass();
+        $costo->A=["cod"=>99102,"costo"=>env('ENT_COSTO_AUTO'),"desc"=>"PEAJE AUTO","abreviacion"=>"v"];//auto
+        $costo->B=["cod"=>99106,"costo"=>env('ENT_COSTO_MOTO'),"desc"=>"PEAJE MOTO","abreviacion"=>"m"];//moto
+        $costo->C=["cod"=>99111,"costo"=>env('ENT_COSTO_SIND'),"desc"=>"PEAJE SINDICATO","abreviacion"=>"s"];//sindicato
+
         $sucursal = env('ENT_SUCURSAL');
         $urlClick = env('ENT_URL') . "clic-core/facturas/recibir-sincrono";
         $urlClick_obtenerPdf = env('ENT_URL') . "clic-core/facturas/";
@@ -64,18 +70,19 @@ class FacturacionController extends Controller
             "metodoPago" => "1",
             "codigoMoneda" => "BOB",
             "tipoCambio" => 1,
-            "montoTotalMoneda" => ($tipo == 'A') ? $costo_auto : $cost_moto,
-            "montoTotal" => ($tipo == 'A') ? $costo_auto : $cost_moto,
-            "montoTotalSujetoIva" => ($tipo == 'A') ? $costo_auto : $cost_moto,
+            // "montoTotalMoneda" => ($tipo == 'A') ? $costo_auto : $cost_moto,
+            "montoTotalMoneda" => $costo->$tipo['costo'],
+            "montoTotal" => $costo->$tipo['costo'],
+            "montoTotalSujetoIva" => $costo->$tipo['costo'],
             "usuario" => Auth::user()->name,
             "identificadorFormato" => "preValoradaRollo"
         ];
         $detalle = [
-            "codigoProducto" => ($tipo == 'A') ? 99102 : 99106,
-            "descripcion" => ($tipo == 'A') ? "PEAJE AUTOS" : "PEAJE MOTO",
+            "codigoProducto" => $costo->$tipo['cod'],
+            "descripcion" => $costo->$tipo['desc'],
             "cantidad" => 1,
-            "precioUnitario" => ($tipo == 'A') ? $costo_auto : $cost_moto,
-            "subtotal" => ($tipo == 'A') ? $costo_auto : $cost_moto,
+            "precioUnitario" => $costo->$tipo['costo'],
+            "subtotal" => $costo->$tipo['costo'],
             "montoDescuentoDetalle" => null,
             "codigoDetalleTransaccion" => 1,
             "codigoUnidadMedida" => "58"
@@ -89,7 +96,6 @@ class FacturacionController extends Controller
                 "detalle" => $det
             ]
         ];
-
 
         try {
             // todo ------ factura
@@ -130,27 +136,24 @@ class FacturacionController extends Controller
                 $fac->ca_est = 1;
                 $fac->ca_idUsu = Auth::user()->id;
                 $fac->ca_tipo = 'create';
-                $fac->fc_tipo = ($tipo == 'A') ? 'v' : 'm';
+                $fac->fc_tipo = $costo->$tipo['abreviacion'];
                 $res = $fac->save();
                 if (!$res) {
                     return response()->json(['mesanje' => 'Error.Latencia en servidor'], 401);
                 }
-                $idUltimaFactura = turno::where('t_idUsuario', Auth::user()->id)->latest('id')->where('t_idFinal', '!=', null)->where('t_idFinal', '!=', '')->value('t_idFinal') ?? 0;
-                if ($tipo == "A")
-                    $cantidadFacturas = facturacion::where('ca_idUsu', Auth::user()->id)
-                        ->where('fc_tipo', 'v')
-                        ->where('id', '>', $idUltimaFactura)
-                        ->where(function ($query) {
-                            $query->where('fc_estDocFis', 'VERIFICADO')
-                                ->orWhere('fc_estDocFis', 'FACTURA_GENERADO');
-                        })
-                        ->count('id');
-                else {
-                    $cantidadFacturas = facturacion::where('ca_idUsu', Auth::user()->id)->where('fc_tipo', 'm')->where(function ($query) {
+                $idUltimaFactura = turno::where('t_idUsuario', Auth::user()->id)
+                ->latest('id')
+                ->where('t_idFinal', '!=', null)
+                ->where('t_idFinal', '!=', '')
+                ->value('t_idFinal') ?? 0;
+                $cantidadFacturas = facturacion::where('ca_idUsu', Auth::user()->id)
+                    ->where('fc_tipo', $costo->$tipo['abreviacion'])
+                    ->where('id', '>', $idUltimaFactura)
+                    ->where(function ($query) {
                         $query->where('fc_estDocFis', 'VERIFICADO')
-                            ->orWhere('fc_estDocFis', 'FACTURA_GENERADO');
-                    })->where('id', '>', $idUltimaFactura)->count('id');
-                }
+                        ->orWhere('fc_estDocFis', 'FACTURA_GENERADO');
+                    })
+                    ->count('id');
                 $response = [
                     "status" => $response->status(),
                     "idFactura" => $facEmitida->idDocumento,

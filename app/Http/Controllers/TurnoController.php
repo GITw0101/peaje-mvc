@@ -124,7 +124,23 @@ class TurnoController extends Controller
             ->count('id');
         $facMoto = facturacion::where('ca_idUsu', Auth::user()->id)
             ->where('fc_tipo', 'm')
-            ->where('id', '>', $idUltimaFactura)
+            ->where('fc_idTurnos', '=',  $verTurno['id']) 
+            ->where(function ($query) {
+                $query->where('fc_estDocFis', 'VERIFICADO')
+                    ->orWhere('fc_estDocFis', 'FACTURA_GENERADO');
+            })
+            ->count('id');
+        $facSind = facturacion::where('ca_idUsu', Auth::user()->id)
+            ->where('fc_tipo', 's')
+            ->where('fc_idTurnos', '=',  $verTurno['id'])   
+            ->where(function ($query) { 
+                $query->where('fc_estDocFis', 'VERIFICADO')
+                    ->orWhere('fc_estDocFis', 'FACTURA_GENERADO');
+            })
+            ->count('id');
+        $facSind = facturacion::where('ca_idUsu', Auth::user()->id)
+            ->where('fc_tipo', 's')
+            ->where('fc_idTurnos', '=',  $verTurno['id']) 
             ->where(function ($query) {
                 $query->where('fc_estDocFis', 'VERIFICADO')
                     ->orWhere('fc_estDocFis', 'FACTURA_GENERADO');
@@ -136,12 +152,13 @@ class TurnoController extends Controller
             'facReim' => $RP,
             'vehiculo' => $facVehiculo,
             'moto' => $facMoto,
+            'sind'=>$facSind,
         ];
         $make =  turno::find($verTurno['id']);
         // $make->t_idUsuario = Auth::user()->id;
         $make->t_idFacturaIncio = $emitidaPrimera;
         $make->t_idFinal = $emitidaUltima;
-        $make->t_Total = (intval($facVehiculo) * env('ENT_COSTO_AUTO')) + (intval($facMoto) * env('ENT_COSTO_MOTO'));
+        $make->t_Total = (intval($facVehiculo) * env('ENT_COSTO_AUTO')) + (intval($facMoto) * env('ENT_COSTO_MOTO')) + (intval($facSind)*env('ENT_COSTO_SIND'));
         $make->ca_est = 1;
         $make->ca_idUsu = Auth::user()->id;
         $make->ca_tipo = 'create';
@@ -171,6 +188,7 @@ class TurnoController extends Controller
             }
             $turnos[$key]['vehiculo'] = $turno_data['vehiculo'] ?? '-';
             $turnos[$key]['moto'] = $turno_data['moto'] ?? '-';
+            $turnos[$key]['sind'] = $turno_data['sind'] ?? '-';
             $turnos[$key]['RI'] = (isset($turno_data['facReim'])) ? count($turno_data['facReim']) : 'noData';
             $turnos[$key]['HORA'] = Carbon::parse($value->created_at)->format('d-m-Y H:i');
             $turnos[$key]['HORA_2'] = Carbon::parse($value->updated_at)->format('d-m-Y H:i');
@@ -196,7 +214,8 @@ class TurnoController extends Controller
         $fac_f = facturacion::where('id', intval($turno->t_idFinal))->value('fc_numFac');
         $tota_v_TU = $turno_data['vehiculo'];
         $tota_m_TU = $turno_data['moto'];
-        $totalRec = $tota_m_TU + $tota_v_TU;
+        $tota_s_TU = $turno_data['sind']??0;
+        $totalRec = $tota_m_TU + $tota_v_TU + $tota_s_TU;
         $carril = $turno->t_carril ?? '---';
 
         if (isset($turno_data['facReim'])) {
@@ -218,6 +237,7 @@ class TurnoController extends Controller
             'ff' => $fac_f,
             'ta' => $tota_v_TU,
             'tm' => $tota_m_TU,
+            'ts' => $tota_s_TU,
             'user' => $user,
             'fecha' => Carbon::parse($turno->created_at)->format('d-m-Y h:i:s'),
             'cr' => $carril,
