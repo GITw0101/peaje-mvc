@@ -33,13 +33,14 @@ class FacturacionController extends Controller
      */
     public function emicionFac($tipo)
     {
+        $tipoDocumentoFiscal=env('tipoDocumentoFiscal');
         $costo_auto = env('ENT_COSTO_AUTO');
         $cost_moto = env('ENT_COSTO_MOTO');
         $cost_sind=env('ENT_COSTO_SIND');
         $costo= new stdClass();
-        $costo->A=["cod"=>99102,"costo"=>env('ENT_COSTO_AUTO'),"desc"=>"PEAJE AUTO","abreviacion"=>"v"];//auto
-        $costo->B=["cod"=>99106,"costo"=>env('ENT_COSTO_MOTO'),"desc"=>"PEAJE MOTO","abreviacion"=>"m"];//moto
-        $costo->C=["cod"=>99111,"costo"=>env('ENT_COSTO_SIND'),"desc"=>"PEAJE SINDICATO","abreviacion"=>"s"];//sindicato
+        $costo->A=["cod"=>99854,"costo"=>env('ENT_COSTO_AUTO'),"desc"=>"PEAJE AUTOMOVIL","abreviacion"=>"v"];//auto
+        $costo->B=["cod"=>99855,"costo"=>env('ENT_COSTO_MOTO'),"desc"=>"PEAJE MOTOCICLETA","abreviacion"=>"m"];//moto
+        $costo->C=["cod"=>99869,"costo"=>env('ENT_COSTO_SIND'),"desc"=>"PEAJE SINDICATO","abreviacion"=>"s"];//sindicato
 
         $sucursal = env('ENT_SUCURSAL');
         $urlClick = env('ENT_URL') . "clic-core/facturas/recibir-sincrono";
@@ -57,8 +58,8 @@ class FacturacionController extends Controller
             "atributosAdicionalesGeneral" => []
         ];
         $cabecera = [
-            "tipoDocumentoFiscal" => 1,
-            "tipoDocumentoSector" => "23",
+            "tipoDocumentoFiscal" =>  $tipoDocumentoFiscal,
+            "tipoDocumentoSector" => "36",
             "codigoExcepcion" => null,
             "tipoEmision" => 1,
             "fechaEmision" => null,
@@ -73,9 +74,9 @@ class FacturacionController extends Controller
             // "montoTotalMoneda" => ($tipo == 'A') ? $costo_auto : $cost_moto,
             "montoTotalMoneda" => $costo->$tipo['costo'],
             "montoTotal" => $costo->$tipo['costo'],
-            "montoTotalSujetoIva" => $costo->$tipo['costo'],
-            "usuario" => Auth::user()->name,
-            "identificadorFormato" => "preValoradaRollo"
+            "montoTotalSujetoIva" => 0,//$costo->$tipo['costo']
+            "usuario" => "PP".Auth::user()->name,
+            "identificadorFormato" => "preValoradaSDCFRollo"
         ];
         $detalle = [
             "codigoProducto" => $costo->$tipo['cod'],
@@ -139,7 +140,7 @@ class FacturacionController extends Controller
                 $fac->fc_tipo = $costo->$tipo['abreviacion'];
                 $res = $fac->save();
                 if (!$res) {
-                    return response()->json(['mesanje' => 'Error.Latencia en servidor'], 401);
+                    return response()->json(['mesanje' => 'Error. conexion interna DB'], 401);
                 }
                 $idUltimaFactura = turno::where('t_idUsuario', Auth::user()->id)
                 ->latest('id')
@@ -164,7 +165,9 @@ class FacturacionController extends Controller
                 ];
                 return response()->json($response, 200);
             } else {
-                return response()->json(['mesanje' => 'Error.Latencia en servidor'], 401);
+                $facEmitidaFail = json_decode($response->body());
+
+                return response()->json(['mesanje' => 'Error.Latencia en servidor CLIC'.$facEmitidaFail->mensaje], 401);
             }
         } catch (RequestException $e) {
             // Manejar errores de solicitud HTTP

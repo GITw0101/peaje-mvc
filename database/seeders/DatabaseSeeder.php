@@ -15,10 +15,10 @@ class DatabaseSeeder extends Seeder
         // \App\Models\User::factory(10)->create();
 
         \App\Models\User::factory()->create([
-            'CodUser' => 'LACM',
-            'name' => 'Leidi Andrea Caseres Maruja',
-            'email' => 'LACM@gmaiil.com',
-            'password' => bcrypt("12345"),
+            'CodUser' => 'admin',
+            'name' => 'administrador sistemas',
+            'email' => 'sis@gmaiil.com',
+            'password' => bcrypt("n44peaje"),
             'tipo' => 1
         ]);
     }
